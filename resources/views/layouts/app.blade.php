@@ -56,7 +56,8 @@
         console.log("{{ $routeName }}");
         console.log("{{ $route }}");
     </script>
-{{--     <script>
+    {{--
+    <script>
         let tiempoInactividad = 1 * 60 * 1000; // 15 minutos
         let temporizador;
 
@@ -319,17 +320,15 @@
                                                         @endif
                                                     </a>
                                                 </li>
-                                                <li class="menu-item"  id="menuGenerarTicket"  aria-haspopup="true">
-                                                    <a href="{{ route('tickets.catalogo-tickets') }}"
-                                                        class="menu-link">
+                                                <li class="menu-item" id="menuGenerarTicket" aria-haspopup="true">
+                                                    <a href="{{ route('tickets.catalogo-tickets') }}" class="menu-link">
                                                         <i class="menu-bullet menu-bullet-dot">
                                                             <span></span>
                                                         </i>
                                                         <span class="menu-text">Generar Ticket</span>
                                                     </a>
                                                 <li class="menu-item" id="menuTicketHistorial" aria-haspopup="true">
-                                                    <a href="{{ route('tickets.historial-tickets') }}"
-                                                        class="menu-link">
+                                                    <a href="{{ route('tickets.historial-tickets') }}" class="menu-link">
                                                         <i class="menu-bullet menu-bullet-dot">
                                                             <span></span>
                                                         </i>
@@ -1206,65 +1205,63 @@
                                                     </li>
                                                 @endif
 
-                                                    <li class="menu-item menu-item-submenu" aria-haspopup="true"
-                                                        data-menu-toggle="hover" id="menuSeguimientoSiniestros">
-                                                        <a href="javascript:;" class="menu-link menu-toggle">
-                                                            <i class="flaticon-tabs menu-icon"></i>
-                                                            <span class="menu-text">Seguimiento de siniestros</span>
-                                                            <i class="menu-arrow"></i>
-                                                        </a>
-                                                        <div class="menu-submenu">
-                                                            <i class="menu-arrow"></i>
-                                                            <ul class="menu-subnav">
-                                                                <li class="menu-item menu-item-parent" aria-haspopup="true">
-                                                                    <span class="menu-link">
-                                                                        <span class="menu-text">Seguimiento de siniestros</span>
-                                                                    </span>
-                                                                </li>
-                                                                {{-- @if (in_array("123", Session::get('permisos'))) --}}
-                                                                    <li class="menu-item" aria-haspopup="true"
-                                                                        id="menuListadoHdi">
-                                                                        <a href="{{ route('siniestro.catalogohdi') }}"
-                                                                            class="menu-link">
-                                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                                <span></span>
-                                                                            </i>
-                                                                            <span class="menu-text">HDI</span>
-                                                                        </a>
-                                                                    </li>
-                                                                {{-- @endif --}}
+                                                <li class="menu-item menu-item-submenu" aria-haspopup="true"
+                                                    data-menu-toggle="hover" id="menuSeguimientoSiniestros">
+                                                    <a href="javascript:;" class="menu-link menu-toggle">
+                                                        <i class="flaticon-tabs menu-icon"></i>
+                                                        <span class="menu-text">Seguimiento de siniestros</span>
+                                                        <i class="menu-arrow"></i>
+                                                    </a>
+                                                    <div class="menu-submenu">
+                                                        <i class="menu-arrow"></i>
+                                                        <ul class="menu-subnav">
+                                                            <li class="menu-item menu-item-parent" aria-haspopup="true">
+                                                                <span class="menu-link">
+                                                                    <span class="menu-text">Seguimiento de siniestros</span>
+                                                                </span>
+                                                            </li>
+                                                            {{-- @if (in_array("123", Session::get('permisos'))) --}}
+                                                            <li class="menu-item" aria-haspopup="true" id="menuListadoHdi">
+                                                                <a href="{{ route('siniestro.catalogohdi') }}"
+                                                                    class="menu-link">
+                                                                    <i class="menu-bullet menu-bullet-dot">
+                                                                        <span></span>
+                                                                    </i>
+                                                                    <span class="menu-text">HDI</span>
+                                                                </a>
+                                                            </li>
+                                                            {{-- @endif --}}
 
 
-                                                                {{-- @if (in_array("123", Session::get('permisos'))) --}}
-                                                                    <li class="menu-item" aria-haspopup="true"
-                                                                        id="menuListadoDina">
-                                                                        <a href="{{ route('siniestro.catalogodina') }}"
-                                                                            class="menu-link">
-                                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                                <span></span>
-                                                                            </i>
-                                                                            <span class="menu-text">DINA</span>
-                                                                        </a>
-                                                                    </li>
-                                                                {{-- @endif --}}
+                                                            {{-- @if (in_array("123", Session::get('permisos'))) --}}
+                                                            <li class="menu-item" aria-haspopup="true" id="menuListadoDina">
+                                                                <a href="{{ route('siniestro.catalogodina') }}"
+                                                                    class="menu-link">
+                                                                    <i class="menu-bullet menu-bullet-dot">
+                                                                        <span></span>
+                                                                    </i>
+                                                                    <span class="menu-text">DINA</span>
+                                                                </a>
+                                                            </li>
+                                                            {{-- @endif --}}
 
-                                                                {{-- @if (in_array("123", Session::get('permisos'))) --}}
-                                                                    <li class="menu-item" aria-haspopup="true"
-                                                                        id="menuListadoSicurezza">
-                                                                        <a href="{{ route('siniestro.catalogosicurezza') }}"
-                                                                            class="menu-link">
-                                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                                <span></span>
-                                                                            </i>
-                                                                            <span class="menu-text">SICUREZZA</span>
-                                                                        </a>
-                                                                    </li>
-                                                                {{-- @endif --}}
+                                                            {{-- @if (in_array("123", Session::get('permisos'))) --}}
+                                                            <li class="menu-item" aria-haspopup="true"
+                                                                id="menuListadoSicurezza">
+                                                                <a href="{{ route('siniestro.catalogosicurezza') }}"
+                                                                    class="menu-link">
+                                                                    <i class="menu-bullet menu-bullet-dot">
+                                                                        <span></span>
+                                                                    </i>
+                                                                    <span class="menu-text">SICUREZZA</span>
+                                                                </a>
+                                                            </li>
+                                                            {{-- @endif --}}
 
 
-                                                            </ul>
-                                                        </div>
-                                                    </li>
+                                                        </ul>
+                                                    </div>
+                                                </li>
 
 
                                             </ul>
@@ -1304,6 +1301,31 @@
                                                                                 <span></span>
                                                                             </i>
                                                                             <span class="menu-text">Listado de requisiciones</span>
+                                                                        </a>
+                                                                    </li>
+                                                                @endif
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                    <li class="menu-item menu-item-submenu" aria-haspopup="true"
+                                                        data-menu-toggle="hover" id="tesoreria">
+                                                        <a href="javascript:;" class="menu-link menu-toggle">
+                                                            <i class="flaticon2-browser-2 menu-icon"></i>
+                                                            <span class="menu-text">Tesoreria</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <i class="menu-arrow"></i>
+                                                            <ul class="menu-subnav">
+                                                                @if (in_array("131", Session::get('permisos')))
+                                                                    <li class="menu-item" aria-haspopup="true"
+                                                                        id="menuListadoRequisicionesFinanzas">
+                                                                        <a href="{{ route('tesoreria.listado-facturas') }}"
+                                                                            class="menu-link">
+                                                                            <i class="menu-bullet menu-bullet-dot">
+                                                                                <span></span>
+                                                                            </i>
+                                                                            <span class="menu-text">Facturas Visto Bueno</span>
                                                                         </a>
                                                                     </li>
                                                                 @endif
@@ -1472,8 +1494,9 @@
                                 {{-- END: DIRECCIÓN DE SEMINUEVOS --}}
 
 
-                                @if (in_array("387", Session::get('permisos')) )
-                                    <li  id="menuDireccionSistemas" class="menu-item menu-item-submenu" aria-haspopup="true" data-menu-toggle="hover">
+                                @if (in_array("387", Session::get('permisos')))
+                                    <li id="menuDireccionSistemas" class="menu-item menu-item-submenu" aria-haspopup="true"
+                                        data-menu-toggle="hover">
                                         <a href="javascript:;" class="menu-link menu-toggle">
                                             <i class="flaticon-notepad menu-icon"></i>
                                             <span class="menu-text">Dirección de Sistemas</span>
@@ -1483,8 +1506,7 @@
                                             <i class="menu-arrow"></i>
                                             <ul class="menu-subnav">
                                                 @if (in_array("387", Session::get('permisos')))
-                                                    <li class="menu-item" aria-haspopup="true"
-                                                        id="menuInventarioSistemas">
+                                                    <li class="menu-item" aria-haspopup="true" id="menuInventarioSistemas">
                                                         <a href="{{ route('sistemas.catalogoinventario') }}" class="menu-link">
                                                             <i class="menu-bullet menu-bullet-dot">
                                                                 <span></span>
@@ -1496,15 +1518,15 @@
 
 
                                                 {{-- @if (in_array("391", Session::get('permisos'))) --}}
-                                                    <li class="menu-item" aria-haspopup="true"
-                                                        id="menuDireccionSistemas_submenu_resguardo">
-                                                        <a href="{{ route('resguardo.catalogoresguardo') }}" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Resguardos</span>
-                                                        </a>
-                                                    </li>
+                                                <li class="menu-item" aria-haspopup="true"
+                                                    id="menuDireccionSistemas_submenu_resguardo">
+                                                    <a href="{{ route('resguardo.catalogoresguardo') }}" class="menu-link">
+                                                        <i class="menu-bullet menu-bullet-dot">
+                                                            <span></span>
+                                                        </i>
+                                                        <span class="menu-text">Resguardos</span>
+                                                    </a>
+                                                </li>
 
                                                 {{-- @endif --}}
 

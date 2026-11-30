@@ -132,3 +132,5 @@
 		Route::get('/conversiones/{id}', [App\Http\Controllers\Licitacion\ConversionesController::class, 'listado'])->name('conversiones.listado');
 		Route::post('/conversiones-guardardocumento', [App\Http\Controllers\Licitacion\ConversionesController::class, 'guardarDocumento'])->name('conversiones.guardarDocumento');
 		Route::post('/conversiones-eliminar-documento', [App\Http\Controllers\Licitacion\ConversionesController::class, 'eliminarDocumento'])->name('conversiones.eliminarDocumento');
+
+	

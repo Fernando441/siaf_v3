@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'sistema_externo' => [
+        'url' => env('SISTEMA_EXTERNO_URL'),
+        'user' => env('SISTEMA_EXTERNO_USER'),
+        'password' => env('SISTEMA_EXTERNO_PASSWORD'),
+    ],
+
 ];
