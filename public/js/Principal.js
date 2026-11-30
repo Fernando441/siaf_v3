@@ -1093,6 +1093,23 @@ var Principal = (function () {
         }
 
 
+        function activeMenuGerenciaSeminuevos() {
+            $("#menuDireccionSeminuevos").addClass("menu-item-active");
+            $("#menuDireccionSeminuevos").addClass("menu-item-open");
+        }
+
+        //rutas para el menu de seminuevos
+        if (routeName.includes("seminuevos")) {
+            switch (routeName) {
+                case "seminuevos.vehiculosdisponibles":
+                    activeMenuGerenciaSeminuevos();
+                    $("#menuDireccionSeminuevos_disponibles").addClass("menu-item-active");
+                    break;
+
+            }
+        }
+
+
 
 
         if (routeName.includes("taller.clientes.solicitaratencion")) {

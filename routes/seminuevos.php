@@ -19,3 +19,8 @@
 	Route::get('/catalogo-unidad-apartado-editar/{unidad}', [App\Http\Controllers\Unidad\SeminuevosController::class, 'apartadoEditar'])->name('seminuevos.catalogoApartadoEditar')->middleware('permission:unidad-venta');
 	Route::post('/catalogo-unidad-apartado-guardar', [App\Http\Controllers\Unidad\SeminuevosController::class, 'apartadoGuardar'])->name('seminuevos.catalogoApartadoGuardar')->middleware('permission:unidad-venta');
 	Route::post('/catalogo-unidad-apartado-facturacion-guardar', [App\Http\Controllers\Unidad\SeminuevosController::class, 'apartadoFacturacionGuardar'])->name('seminuevos.catalogoApartadoFacturacionGuardar')->middleware('permission:unidad-venta');
+
+
+
+	// V E H I C U L O S  D I S P O N I B L E S
+	Route::get('/catalogo-vehiculos-disponibles', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vehiculosdisponibles'])->name('seminuevos.vehiculosdisponibles');

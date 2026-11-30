@@ -162,24 +162,17 @@
         </table>
 
 
-        <table class="table" cellpadding="8" style="overflow:wrap" >
+        <table width="100%" cellpadding="5" style="margin-top: 10px;">
             <thead>
                 <tr>
-                    <th class="table_header" width="100%" colspan="8" style="text-align: center;" ><strong>COMENTARIOS</strong></th>
+                    <th class="table_header" width="33%" colspan="3" style="text-align: center;" ><strong>COMENTARIOS</strong></th>
                 </tr>
                 
             </thead>
             <tbody>
-
                 <tr>
-                    <td width="100%" colspan="8" style="text-align: justify;">
-                        <span>
-                            
-                        </span>
-                    </td>
+                    <td ><strong></strong></td>
                 </tr>
-
-               
             </tbody>
         </table>
 
