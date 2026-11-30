@@ -1458,25 +1458,15 @@
                                             <ul class="menu-subnav">
                                                 @if (in_array("9", Session::get('permisos')))
                                                     <li class="menu-item" aria-haspopup="true"
-                                                        id="menuDireccionSeminuevos_submenu_inventario_vehiculos">
-                                                        <a href="{{ route('seminuevos.catalogo_vehi') }}" class="menu-link">
+                                                        id="menuDireccionSeminuevos_disponibles">
+                                                        <a href="{{ route('seminuevos.vehiculosdisponibles') }}" class="menu-link">
                                                             <i class="menu-bullet menu-bullet-dot">
                                                                 <span></span>
                                                             </i>
-                                                            <span class="menu-text">Inventario de Vehículos</span>
+                                                            <span class="menu-text">Inventario de vehículos</span>
                                                         </a>
                                                     </li>
                                                 @endif
-
-                                                <li class="menu-item" aria-haspopup="true"
-                                                    id="menuDireccionSeminuevos_submenu_vehiculos_venta">
-                                                    <a href="{{ route('seminuevos.catalogoUnidadVenta') }}" class="menu-link">
-                                                        <i class="menu-bullet menu-bullet-dot">
-                                                            <span></span>
-                                                        </i>
-                                                        <span class="menu-text">Vehículos en Venta</span>
-                                                    </a>
-                                                </li>
                                                 <li class="menu-item" aria-haspopup="true"
                                                     id="_menuDireccionSeminuevos_partado">
                                                     <a href="{{ route('seminuevos.catalogoUnidadVentaApartado') }}"
@@ -1484,9 +1474,20 @@
                                                         <i class="menu-bullet menu-bullet-dot">
                                                             <span></span>
                                                         </i>
-                                                        <span class="menu-text">Vehículos Apartados</span>
+                                                        <span class="menu-text">Vehículos apartados</span>
                                                     </a>
                                                 </li>
+
+                                                <li class="menu-item" aria-haspopup="true"
+                                                    id="menuDireccionSeminuevos_submenu_vehiculos_venta">
+                                                    <a href="{{ route('seminuevos.catalogoUnidadVenta') }}" class="menu-link">
+                                                        <i class="menu-bullet menu-bullet-dot">
+                                                            <span></span>
+                                                        </i>
+                                                        <span class="menu-text">Vehículos en venta</span>
+                                                    </a>
+                                                </li>
+
                                             </ul>
                                         </div>
                                     </li>
