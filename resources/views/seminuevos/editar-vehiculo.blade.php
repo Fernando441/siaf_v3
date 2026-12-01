@@ -233,13 +233,13 @@
                                 <div class="col-lg-4">
                                     <label>Fecha apartado</label>
                                     <div class="input-group">
-                                        <input type="datetime-local" name="fecha_apartado" id="fecha_apartado" class="form-control specialCharts" value="{{ $unidad->nombre_cliente }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
+                                        <input type="datetime-local" name="fecha_apartado" id="fecha_apartado" class="form-control specialCharts" value="{{ $unidad->fecha_apartado }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
                                     <label>Fecha pago</label>
                                     <div class="input-group">
-                                        <input type="datetime-local" name="fecha_pago" id="fecha_pago" class="form-control specialCharts" value="{{ $unidad->correo_cliente }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
+                                        <input type="datetime-local" name="fecha_pago" id="fecha_pago" class="form-control specialCharts" value="{{ $unidad->fecha_pago }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
                                     </div>
                                 </div>
                             </div>

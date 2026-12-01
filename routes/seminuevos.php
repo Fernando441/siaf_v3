@@ -34,5 +34,8 @@
 
 	// V E H I C U L O S  A P A R T A D O S
 	Route::get('/catalogo-vehiculos-apartados', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vehiculosapartados'])->name('seminuevos.vehiculosapartados');
+	Route::get('/ver-vehiculo-apartado/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vervehiculoapartado'])->name('seminuevos.vervehiculoapartado');
+	Route::get('/editar-vehiculo-apartado/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editarvehiculoapartado'])->name('seminuevos.editarvehiculoapartado');
+	Route::post('/edit-vehiculo-apartado', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editvehiculoapartado'])->name('seminuevos.editvehiculoapartado');
 
 

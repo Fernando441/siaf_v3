@@ -1463,10 +1463,17 @@
                                                             <i class="menu-bullet menu-bullet-dot">
                                                                 <span></span>
                                                             </i>
-                                                            <span class="menu-text">Inventario de vehículos</span>
+                                                            <span class="menu-text">Vehículos disponibles</span>
                                                         </a>
                                                     </li>
                                                 @endif
+                                                @php
+                                                    $notificaciones = \App\Models\Seminuevos\SeminuevosVenta::where('seminuevos_venta_estatus_id', 3)
+                                                        ->get();
+
+                                                    $apartados = $notificaciones->count();
+                                                @endphp
+
                                                 <li class="menu-item" aria-haspopup="true"
                                                     id="_menuDireccionSeminuevos_partado">
                                                     <a href="{{ route('seminuevos.vehiculosapartados') }}"
@@ -1474,17 +1481,30 @@
                                                         <i class="menu-bullet menu-bullet-dot">
                                                             <span></span>
                                                         </i>
-                                                        <span class="menu-text">Vehículos apartados</span>
+                                                        <span class="menu-text">Vehículos apartados</span>@if ($apartados > 0) <span class="label font-weight-bold label-outline-danger label-inline"> {{ $apartados }}
+                                                </span>
+                                            @endif
+
                                                     </a>
                                                 </li>
 
                                                 <li class="menu-item" aria-haspopup="true"
                                                     id="menuDireccionSeminuevos_submenu_vehiculos_venta">
-                                                    <a href="{{ route('seminuevos.catalogoUnidadVenta') }}" class="menu-link">
+                                                    <a href="" class="menu-link">
                                                         <i class="menu-bullet menu-bullet-dot">
                                                             <span></span>
                                                         </i>
-                                                        <span class="menu-text">Vehículos en venta</span>
+                                                        <span class="menu-text">Vehículos vendidos</span>
+                                                    </a>
+                                                </li>
+
+                                                <li class="menu-item" aria-haspopup="true"
+                                                    id="menuDireccionSeminuevos_contacto">
+                                                    <a href="" class="menu-link">
+                                                        <i class="menu-bullet menu-bullet-dot">
+                                                            <span></span>
+                                                        </i>
+                                                        <span class="menu-text">Contacto</span>
                                                     </a>
                                                 </li>
 

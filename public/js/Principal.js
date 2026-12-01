@@ -1113,6 +1113,14 @@ var Principal = (function () {
                     activeMenuGerenciaSeminuevos();
                     $("#_menuDireccionSeminuevos_partado").addClass("menu-item-active");
                     break;
+                case "seminuevos.vervehiculoapartado":
+                    activeMenuGerenciaSeminuevos();
+                    $("#_menuDireccionSeminuevos_partado").addClass("menu-item-active");
+                    break;
+                case "seminuevos.editarvehiculoapartado":
+                    activeMenuGerenciaSeminuevos();
+                    $("#_menuDireccionSeminuevos_partado").addClass("menu-item-active");
+                    break;
 
             }
         }

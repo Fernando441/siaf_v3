@@ -219,4 +219,116 @@ class SeminuevosAdminController extends Controller
         return view('seminuevos.vehiculos-apartados', compact('vehiculos_apartados'));
     }
 
+    public function vervehiculoapartado($id_unidad)
+    {
+        $unidad = SeminuevosVenta::where('id', $id_unidad)->first();
+        $documentos = SeminuevosTipoPago::get();
+        $estatus = SeminuevosEstatus::get();
+        $fotografias = SeminuevosVentaFotografia::where('seminuevos_venta_id', $id_unidad)->get();
+
+        //tipo de documentos en formato json
+        $cadenaTipoDocumento = "";
+        foreach ($documentos as $documento) {
+            $cadenaTipoDocumento .= '"' . $documento->id . '":"' . $documento->tipo_evidencia . '",';
+        }
+        $cadenaTipoDocumento = '{' . rtrim($cadenaTipoDocumento, ',') . '}';
+
+        $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
+
+        return view('seminuevos.ver-vehiculo-apartado', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));         
+    }
+
+    public function editarvehiculoapartado($id_unidad)
+    {
+        $unidad = SeminuevosVenta::where('id', $id_unidad)->first();
+        $documentos = SeminuevosTipoPago::get();
+        $estatus = SeminuevosEstatus::get();
+        $fotografias = SeminuevosVentaFotografia::where('seminuevos_venta_id', $id_unidad)->get();
+
+        //tipo de documentos en formato json
+        $cadenaTipoDocumento = "";
+        foreach ($documentos as $documento) {
+            $cadenaTipoDocumento .= '"' . $documento->id . '":"' . $documento->tipo_evidencia . '",';
+        }
+        $cadenaTipoDocumento = '{' . rtrim($cadenaTipoDocumento, ',') . '}';
+
+        $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
+
+        return view('seminuevos.editar-vehiculo-apartado', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));        
+    }
+
+    public function editvehiculoapartado(Request $request)
+    {
+        $data_upd = [
+            'seminuevos_venta_estatus_id' => $request->seminuevos_venta_estatus_id,
+            'contrato' => $request->contrato,
+            'contrato_act' => $request->contrato_act,
+            'economico' => $request->economico,
+            'serie' => $request->serie,
+            'vehiculo' => $request->vehiculo,
+            'modelo' => $request->modelo,
+            'placas' => $request->placas,
+            'estado' => $request->estado,
+            'transmision' => $request->transmision,
+            'kilometraje' => $request->kilometraje,
+            'color' => $request->color,
+            'pasajeros' => $request->pasajeros,
+            'puertas' => $request->puertas,
+            'descripcion' => $request->descripcion,
+            'precio_publico' => $request->precio_publico,
+            'precio_cliente' => $request->precio_cliente,
+            'nombre_cliente' => $request->nombre_cliente,
+            'correo_cliente' => $request->correo_cliente,
+            'telefono_cliente' => $request->telefono_cliente,
+            'fecha_apartado' => $request->fecha_apartado,
+            'fecha_pago' => $request->fecha_pago,
+            'iduserUpdated' =>auth()->user()->id,
+            'updated_at' =>date('Y-m-d H:i:s')
+        ];
+
+        SeminuevosVenta::where('id', $request->id_unidad)->update($data_upd);
+
+
+        $colIdDocumento = $request->id_documento;
+        $colIdMonto = $request->monto;
+        
+        if ($request->hasfile('archivo')) {
+            $archivos = $request->file('archivo');
+            foreach ($archivos as $indice => $archivo) {
+                $archivoNombre = $archivo->hashName();
+                $mimeType = $archivo->getMimeType();
+                Storage::putFileAs('seminuevos/' . $request->id_unidad, $archivo, $archivoNombre);
+                $data = [
+                    'seminuevos_venta_id' => $request->id_unidad,
+                    'seminuevos_tipo_pago_id' => $colIdDocumento[$indice],
+                    'documento' => $archivoNombre,
+                    'monto'=> $colIdMonto[$indice],
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'iduserCreated' => auth()->user()->id,
+                ];
+                SeminuevosEvidenciaPago::insert($data);
+            }
+        }
+
+        $unidad = Unidad::find($request->id);
+        if ($request->hasfile('foto')) {
+            $archivos = $request->file('foto');
+            foreach ($archivos as $indice => $archivo) {
+                $archivoNombre = $archivo->hashName();
+                $mimeType = $archivo->getMimeType();
+                Storage::putFileAs('seminuevos/' . $request->id_unidad, $archivo, $archivoNombre);
+                $data = [
+                    'seminuevos_venta_id' => $request->id_unidad,
+                    'fotografia' => $archivoNombre,
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'iduserCreated' => auth()->user()->id,
+                ];
+                SeminuevosVentaFotografia::insert($data);
+            }
+        }
+
+        session()->flash('success', 'La información se modifico correctamente');
+        return redirect()->route('seminuevos.vehiculosapartados');        
+    }
+
 }
