@@ -42,6 +42,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapTicketsRoutes();
         $this->mapSistemasRoutes();
         $this->mapSiniestroRoutes();
+        $this->mapTesoreriaRoutes();
     }
 
     protected function mapApiRoutes()
@@ -209,5 +210,13 @@ class RouteServiceProvider extends ServiceProvider
             ->prefix('Siniestro')
             ->namespace($this->namespace . '\Siniestro')
             ->group(base_path('routes/siniestro.php'));             
+    }
+
+    protected function mapTesoreriaRoutes()
+    {
+        Route::middleware('web')
+            ->prefix('Tesoreria')
+            ->namespace($this->namespace . '\Tesoreria')
+            ->group(base_path('routes/tesoreria.php'));   
     }
 }
