@@ -54,6 +54,19 @@ class SeminuevosController extends Controller
         return view('unidades.seminuevos.catalogo-unidades', compact('ubicaciones', 'marcas', 'modelos', 'estatus', 'contratos'));
     }
 
+    public function verinicio()
+    {
+        return view('seminuevos.inicio');
+    }
+    public function contacto()
+    {
+        return view('seminuevos.contacto');
+    }
+    public function nosotros()
+    {
+        return view('seminuevos.nosotros');
+    }
+
     public function unidaddatatable(Request $request)
     {
 
@@ -129,7 +142,7 @@ class SeminuevosController extends Controller
             ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
             ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
             ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-            ->whereIn("unidad.id_status_delete", [1,2])
+            ->whereIn("unidad.id_status_delete", [1, 2])
             ->orderBy($order_column_name, $order_column_dir)
             ->skip($start)
             ->take($rowperpage)
@@ -179,7 +192,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.folio", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -229,7 +242,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.id_ubicacion", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -278,7 +291,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.id_marca", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -327,7 +340,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.id_modelo", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -376,7 +389,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.placa", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -425,7 +438,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.no_serie", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -474,7 +487,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.id_status", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -523,7 +536,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.proyectos_id", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -572,7 +585,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.unidad_year", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -621,7 +634,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.numero_economico", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -670,7 +683,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.clave_vehicular", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -719,7 +732,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.no_tarjeta_circulacion", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -768,7 +781,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.no_poliza_seguro", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
@@ -818,7 +831,7 @@ class SeminuevosController extends Controller
                 ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                 ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                 ->leftjoin("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                ->whereIn("unidad.id_status_delete", [1,2])
+                ->whereIn("unidad.id_status_delete", [1, 2])
                 ->orderBy($order_column_name, $order_column_dir)
                 ->skip($start)
                 ->take($rowperpage)
@@ -891,7 +904,7 @@ class SeminuevosController extends Controller
             $ver = $active->id;
         }
 
-        $bitacora_unidad = UnidadMovimientos::select('unidad_movimientos.id', 'unidad_movimientos.fecha_asignacion', 'unidad_movimientos.fecha_salida', 'as.asignacion', 'pr.no_folio', 'pr.id_contrato', 'pr.titulo_servicio', 'uu.ubicacion','uts.tipo_asignacion', 'unidad_movimientos.asignacion_id')
+        $bitacora_unidad = UnidadMovimientos::select('unidad_movimientos.id', 'unidad_movimientos.fecha_asignacion', 'unidad_movimientos.fecha_salida', 'as.asignacion', 'pr.no_folio', 'pr.id_contrato', 'pr.titulo_servicio', 'uu.ubicacion', 'uts.tipo_asignacion', 'unidad_movimientos.asignacion_id')
             ->leftjoin("unidad_asignacion as as", "as.id", "unidad_movimientos.asignacion_id")
             ->leftjoin("proyectos as pr", "pr.id", "unidad_movimientos.proyectos_id")
             ->leftjoin("ubicacion_unidad as uu", "uu.id", "unidad_movimientos.ubicacion_id")
@@ -901,7 +914,7 @@ class SeminuevosController extends Controller
             ->get();
 
 
-        $unidad_movimiento = AsignacionRegistroUnidad::select('unidad_registro_asignacion.id', 'unidad_registro_asignacion.unidad_id', 'mu.nombre_marca', 'un.folio', 'mou.nombre_modelo','un.unidad_year','un.no_serie','un.placa', 'unidad_registro_asignacion.proyectos_id', 'unidad_registro_asignacion.op_asignacion', 'unidad_registro_asignacion.fecha_asignacion', 'uta.tipo_asignacion', 'use.name', "unidad_registro_asignacion.licitaciones_id", 'pro.titulo_servicio', 'pro.no_folio', 'uu.ubicacion')
+        $unidad_movimiento = AsignacionRegistroUnidad::select('unidad_registro_asignacion.id', 'unidad_registro_asignacion.unidad_id', 'mu.nombre_marca', 'un.folio', 'mou.nombre_modelo', 'un.unidad_year', 'un.no_serie', 'un.placa', 'unidad_registro_asignacion.proyectos_id', 'unidad_registro_asignacion.op_asignacion', 'unidad_registro_asignacion.fecha_asignacion', 'uta.tipo_asignacion', 'use.name', "unidad_registro_asignacion.licitaciones_id", 'pro.titulo_servicio', 'pro.no_folio', 'uu.ubicacion')
             ->leftjoin("unidad as un", "un.id", "unidad_registro_asignacion.unidad_id")
             ->leftjoin("marca_unidad as mu", "mu.id", "un.id_marca")
             ->leftjoin("modelo_unidad as mou", "mou.id", '=', "un.id_modelo")
@@ -969,7 +982,7 @@ class SeminuevosController extends Controller
             ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
             ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
             ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-            ->whereIn("unidad.id_status_delete", [1,2])
+            ->whereIn("unidad.id_status_delete", [1, 2])
             ->where("uv.id_status_delete", 1)
             ->orderBy("unidad.folio", "asc")
             ->get();
@@ -1076,9 +1089,9 @@ class SeminuevosController extends Controller
             ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
             ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
             ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-            ->whereIn("unidad.id_status_delete", [1,2])
+            ->whereIn("unidad.id_status_delete", [1, 2])
             ->where("uv.id_status_delete", 1)
-            ->whereIn("uv.vendido", [0,1])
+            ->whereIn("uv.vendido", [0, 1])
             ->orderBy($order_column_name, $order_column_dir)
             ->skip($start)
             ->take($rowperpage)
@@ -1125,7 +1138,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.folio", '=', $valor)
                         ->whereIn("uv.id_status_delete", 1)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -1172,7 +1185,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.id_ubicacion", '=', $valor)
                         ->where("uv.id_status_delete", 1)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -1219,7 +1232,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.id_marca", '=', $valor)
                         ->where("uv.id_status_delete", 1)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -1266,7 +1279,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.id_modelo", '=', $valor)
                         ->where("uv.id_status_delete", 1)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -1313,7 +1326,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.placa", '=', $valor)
                         ->where("uv.id_status_delete", 1)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -1363,7 +1376,7 @@ class SeminuevosController extends Controller
                         ->where("unidad.id_status_delete", 1)
                         // ->where("unidad.no_serie", '=', $valor)
                         ->where('unidad.no_serie', 'like', '%' . $valor . '%')
-                        ->whereIn("uv.id_status_delete", [1,2])
+                        ->whereIn("uv.id_status_delete", [1, 2])
                         ->orderBy($order_column_name, $order_column_dir)
                         ->skip($start)
                         ->take($rowperpage)
@@ -1408,7 +1421,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.id_status", '=', $valor)
                         ->where("uv.id_status_delete", 1)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -1455,7 +1468,7 @@ class SeminuevosController extends Controller
                         ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                         ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                         ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                        ->whereIn("unidad.id_status_delete", [1,2])
+                        ->whereIn("unidad.id_status_delete", [1, 2])
                         ->where("unidad.proyectos_id", '=', $valor)
                         ->where("uv.id_status_delete", 1)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -1502,7 +1515,7 @@ class SeminuevosController extends Controller
                 ->leftjoin("status_unidad as st", "st.id", '=', "unidad.id_status")
                 ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
                 ->join("unidad_venta as uv", "uv.id_unidad", '=', "unidad.id")
-                ->whereIn("unidad.id_status_delete", [1,2])
+                ->whereIn("unidad.id_status_delete", [1, 2])
                 ->where("uv.id_status_delete", 1)
                 ->orderBy($order_column_name, $order_column_dir)
                 ->skip($start)
@@ -1969,7 +1982,7 @@ class SeminuevosController extends Controller
             ->leftjoin("proyectos as pr", "pr.id", '=', "unidad.proyectos_id")
             ->leftjoin("users as uvend", "uvend.id", '=', "seminuevos_apartado.vendedor_user_id")
             ->leftjoin("seminuevos_apartado_facturacion as saf", "saf.id_seminuevos_apartado", '=', "seminuevos_apartado.id")
-            ->whereIn("unidad.id_status_delete", [1,2])
+            ->whereIn("unidad.id_status_delete", [1, 2])
             ->where("uv.id_status_delete", 1)
             ->where("seminuevos_apartado.dias_apartado", '>', 0)
             ->where("seminuevos_apartado.activo", 1)
@@ -2027,7 +2040,7 @@ class SeminuevosController extends Controller
             ->where('seminuevos_apartado.id', $unidad)
             ->first();
 
-        return view('unidades.seminuevos.catalogo-unidades-apartado-editar', compact( 'apartados'));
+        return view('unidades.seminuevos.catalogo-unidades-apartado-editar', compact('apartados'));
     }
 
     public function apartadoGuardar(Request $request)
