@@ -146,3 +146,9 @@
 
     //EvidenciaSiniestroHDI
     Route::get('/evidencia-hdi/{id}', [App\Http\Controllers\Archivo\ArchivoController::class, 'evidenciahdi'])->name('archivo.evidenciahdi');
+
+    //SeminuevosFotografia
+    Route::get('/fotografia-seminuevos/{id}', [App\Http\Controllers\Archivo\ArchivoController::class, 'fotografiaseminuevos'])->name('archivo.fotografiaseminuevos');
+
+    //SeminuevosEvidenciaPago
+    Route::get('/evidencia-pago-seminuevos/{id}', [App\Http\Controllers\Archivo\ArchivoController::class, 'evidenciapagoseminuevos'])->name('archivo.evidenciapagoseminuevos');

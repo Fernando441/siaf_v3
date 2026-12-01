@@ -9,6 +9,22 @@
 @endpush
 
 @section('content')
+    <style>
+        .monto_venta_publico{
+            font-size: 14px;
+            font-weight:bold;
+            background-color: #5bff52;
+        }
+
+        .monto_venta_cliente{
+            font-size: 14px;
+            font-weight:bold;
+            background-color: #5bff52;
+        }
+
+    </style>
+    
+
     <div class="d-flex flex-row">
 
     <!--begin::List-->
@@ -51,10 +67,10 @@
                                         </div>
                                     </div>
                                     <div class="card-body">
-                                        <a href="/layout/Carga Masiva Alta de Clientes.csv">Layout para la carga masiva</a>
+                                        <a href="/layout/Carga Masiva Vehiculos Venta.csv">Layout para la carga masiva</a>
                                         <div class="row">
                                             <div class="col-lg-10">
-                                                <form class="form" action="{{ route('cliente.cargamasivauser') }}"
+                                                <form class="form" action="{{ route('seminuevos.cargamasivaunidades') }}"
                                                     method="post" id="submit_carga" enctype="multipart/form-data"
                                                     content="text/html; charset=utf-8">
                                                     @csrf
@@ -96,7 +112,7 @@
                                     <th>Placas</th>
                                     <th>Estado</th>
                                     <th>Contrato</th>
-                                    <th>Estatus</th>
+                                    {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
                                   <th class="text-center">Opciones</th>
@@ -104,23 +120,47 @@
                                 </thead>
 
                                 <tbody>
-{{--                                   @foreach($vehiculos_pendientes as $unid)
-                                    <tr>
-                                      <td>{{ $unid->rfc }}</td>
-                                      <td>{{ $unid->razon_social }}</td>
-                                      <td>{{ $unid->alias }}</td>
-                                      <td>{{ $unid->calle_numero }}</td>
-                                      <td>{{ $unid->colonia }}</td>
-                                      <td>{{ $unid->municipio_nombre }}</td>
-                                      <td>{{ $unid->estado_nombre }}</td>
-                                      <td>{{ $unid->codigo_postal }}</td>
-                                      <td><span style="color: red;">{{ $unid->motivo_desactivar }}</span></td>
+                                    @foreach($vehiculos_pendientes as $unid)
+                                        <tr>
+                                            <td>{{ $unid->serie }}</td>
+                                            <td>{{ $unid->economico }}</td>
+                                            <td>{{ $unid->vehiculo }}</td>
+                                            <td>{{ $unid->modelo }}</td>
+                                            <td>{{ $unid->placas }}</td>
+                                            <td>{{ $unid->estado }}</td>
+                                            <td>{{ $unid->contrato }}</td>
+{{--                                             <td>
+                                                @if($unid->seminuevos_venta_estatus_id == 1)
+                                                    Venta Cliente
+                                                @else
+                                                    Venta Publico
+                                                @endif
 
-                                      <td class="text-center">
-                                        <a class="btn btn-sm btn-clean btn-hover-icon-success btn-icon activar-cliente" data-id="{{ $unid->id }}" data-nombre="{{ $unid->rfc }}" data-toggle="tooltip" data-theme="dark" title="Activar Cliente" ><i class="flaticon2-reply "></i></a>
-                                      </td>
-                                    </tr>
-                                  @endforeach --}}
+                                            </td> --}}
+                                            <td>
+                                                @if($unid->seminuevos_venta_estatus_id == 2)
+                                                    <span class="label font-weight-bold monto_venta_publico label-inline" style="width: 80px;!important">${{  number_format($unid->precio_publico, 2, '.', ','); }}</span>
+                                                    
+                                                @else
+                                                    ${{  number_format($unid->precio_publico, 2, '.', ','); }}
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($unid->seminuevos_venta_estatus_id == 1)
+                                                    <span class="label font-weight-bold monto_venta_cliente label-inline" style="width: 80px;!important">${{  number_format($unid->precio_cliente, 2, '.', ','); }}</span>
+                                                    
+                                                @else
+                                                    ${{  number_format($unid->precio_cliente, 2, '.', ','); }}
+                                                @endif
+                                            </td>
+
+                                            <td class="text-center">
+                                                <a href="{{ route('seminuevos.vervehiculoseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
+
+                                                <a href="{{ route('seminuevos.editarvehiculo',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
 
                                 <tfoot>
@@ -132,7 +172,7 @@
                                     <th>Placas</th>
                                     <th>Estado</th>
                                     <th>Contrato</th>
-                                    <th>Estatus</th>
+                                    {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
                                   <th class="text-center">Opciones</th>

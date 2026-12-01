@@ -1105,6 +1105,22 @@ var Principal = (function () {
                     activeMenuGerenciaSeminuevos();
                     $("#menuDireccionSeminuevos_disponibles").addClass("menu-item-active");
                     break;
+                case "seminuevos.editarvehiculo":
+                    activeMenuGerenciaSeminuevos();
+                    $("#menuDireccionSeminuevos_disponibles").addClass("menu-item-active");
+                    break;
+                case "seminuevos.vehiculosapartados":
+                    activeMenuGerenciaSeminuevos();
+                    $("#_menuDireccionSeminuevos_partado").addClass("menu-item-active");
+                    break;
+                case "seminuevos.vervehiculoapartado":
+                    activeMenuGerenciaSeminuevos();
+                    $("#_menuDireccionSeminuevos_partado").addClass("menu-item-active");
+                    break;
+                case "seminuevos.editarvehiculoapartado":
+                    activeMenuGerenciaSeminuevos();
+                    $("#_menuDireccionSeminuevos_partado").addClass("menu-item-active");
+                    break;
 
             }
         }
