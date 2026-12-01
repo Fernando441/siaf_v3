@@ -1469,7 +1469,7 @@
                                                 @endif
                                                 <li class="menu-item" aria-haspopup="true"
                                                     id="_menuDireccionSeminuevos_partado">
-                                                    <a href="{{ route('seminuevos.catalogoUnidadVentaApartado') }}"
+                                                    <a href="{{ route('seminuevos.vehiculosapartados') }}"
                                                         class="menu-link">
                                                         <i class="menu-bullet menu-bullet-dot">
                                                             <span></span>

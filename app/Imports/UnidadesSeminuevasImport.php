@@ -29,13 +29,33 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
         foreach ($rows as $row){
             
             $unidad = SeminuevosVenta::where('serie', $row['serie'])->first();
-            dd($row);
-            if($unidad != null)
+            
+            $precio_cliente = $row['precio_cliente'] ?? '';
+            $precio_cliente = $precio_cliente !== ''
+                ? number_format((float) str_replace(['$', '.', ' '], '', $precio_cliente), 2, '.', '')
+                : '0.00';
+
+            $precio_publico = $row['precio_publico'] ?? '';
+            $precio_publico = $precio_publico !== ''
+                ? number_format((float) str_replace(['$', '.', ' '], '', $precio_publico), 2, '.', '')
+                : '0.00';
+
+            // dd($row);
+            if($unidad == null)
             {
                 $data = [
-                    'equipamiento' => $row['serie'],
-                    'unidad_id' => $this->unidad,
-                    'equipamiento_pendiente' => 0,
+                    'contrato' => $row['contrato'],
+                    'contrato_act' => $row['contrato_act'],
+                    'economico' => $row['economico'],
+                    'serie' => $row['serie'],
+                    'vehiculo' => $row['vehiculo'],
+                    'modelo' => $row['modelo'],
+                    'placas' => $row['placas'],
+                    'estado' => $row['estado'],
+                    'transmision' => $row['transmision'],
+                    'precio_publico' => $precio_publico,
+                    'precio_cliente' => $precio_cliente,
+                    'seminuevos_venta_estatus_id' => 1,
                     'iduserCreated' =>auth()->user()->id,
                     'iduserUpdated' =>auth()->user()->id,
                     'created_at' =>date('Y-m-d H:i:s'),
@@ -43,20 +63,29 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                 ];
 
                 SeminuevosVenta::insert($data);
-            }else{
 
+            }else{
+                $data_upd = [
+                    'contrato' => $row['contrato'],
+                    'contrato_act' => $row['contrato_act'],
+                    'economico' => $row['economico'],
+                    'serie' => $row['serie'],
+                    'vehiculo' => $row['vehiculo'],
+                    'modelo' => $row['modelo'],
+                    'placas' => $row['placas'],
+                    'estado' => $row['estado'],
+                    'transmision' => $row['transmision'],
+                    'precio_publico' => $precio_publico,
+                    'precio_cliente' => $precio_cliente,
+                    'iduserUpdated' =>auth()->user()->id,
+                    'updated_at' =>date('Y-m-d H:i:s')
+                ];
+
+                SeminuevosVenta::where('id', $unidad->id)->update($data_upd);
             }
         }
 
-        // $dato ="Existe";
-        // $data_unidad = [
-        //     'op_equipamiento' => 1,
-        //     'iduserUpdated' => auth()->user()->id,
-        //     'updated_at' => date('Y-m-d H:i:s')
 
-        // ];
-
-        // Unidad::where('id', $this->unidad)->update($data_unidad);
 
         session()->flash('success', 'La información se cargo correctamente');
         return redirect()->route('seminuevos.vehiculosdisponibles');

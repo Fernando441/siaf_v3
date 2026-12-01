@@ -71,6 +71,9 @@ use App\Models\Siniestros\SiniestroSicurezzaEvidencia;
 use App\Models\Siniestros\SiniestroDinaEvidencia;
 use App\Models\Siniestros\SiniestroHdiEvidencia;
 
+use App\Models\Seminuevos\SeminuevosVentaFotografia;
+use App\Models\Seminuevos\SeminuevosEvidenciaPago;
+
 class ArchivoController extends Controller
 {
     public function __construct()
@@ -800,5 +803,31 @@ class ArchivoController extends Controller
         }else{
             return abort('403');
         }        
+    }
+
+    public function fotografiaseminuevos(Request $request)
+    {
+        $user = auth()->user();
+        $id = $request->id;
+        $documento = SeminuevosVentaFotografia::findOrFail($id);
+        $existeArchivo = Storage::exists('seminuevos/'.$documento->seminuevos_venta_id.'/'.$documento->fotografia);
+        if($user && $documento && $existeArchivo) {
+            return Storage::download('seminuevos/'.$documento->seminuevos_venta_id.'/'.$documento->fotografia, $documento->fotografia, ['Content-Disposition'=>'inline; filename="'.$documento->fotografia.'"']);
+        }else{
+            return abort('403');
+        }  
+    }
+
+    public function evidenciapagoseminuevos(Request $request)
+    {
+        $user = auth()->user();
+        $id = $request->id;
+        $documento = SeminuevosEvidenciaPago::findOrFail($id);
+        $existeArchivo = Storage::exists('seminuevos/'.$documento->seminuevos_venta_id.'/'.$documento->documento);
+        if($user && $documento && $existeArchivo) {
+            return Storage::download('seminuevos/'.$documento->seminuevos_venta_id.'/'.$documento->documento, $documento->documento, ['Content-Disposition'=>'inline; filename="'.$documento->documento.'"']);
+        }else{
+            return abort('403');
+        }         
     }
 }

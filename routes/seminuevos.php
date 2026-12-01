@@ -25,3 +25,14 @@
 	// V E H I C U L O S  D I S P O N I B L E S
 	Route::get('/catalogo-vehiculos-disponibles', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vehiculosdisponibles'])->name('seminuevos.vehiculosdisponibles');
 	Route::post('/cargamasiva-vehiculos', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'cargamasivaunidades'])->name('seminuevos.cargamasivaunidades');
+	Route::get('/editar-vehiculo-disponible/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editarvehiculo'])->name('seminuevos.editarvehiculo');
+	Route::post('/edit-vehiculo', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editvehiculo'])->name('seminuevos.editvehiculo');
+	Route::post('/delete-evidencia-seminuevo', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'deleteevidenciasem'])->name('seminuevos.deleteevidenciasem');
+	Route::post('/delete-fotografia-seminuevo', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'deletefotoseminuevo'])->name('seminuevos.deletefotoseminuevo');
+	Route::get('/ver-vehiculo-disponible/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vervehiculoseminuevo'])->name('seminuevos.vervehiculoseminuevo');
+
+
+	// V E H I C U L O S  A P A R T A D O S
+	Route::get('/catalogo-vehiculos-apartados', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vehiculosapartados'])->name('seminuevos.vehiculosapartados');
+
+
