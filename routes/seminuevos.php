@@ -24,3 +24,4 @@
 
 	// V E H I C U L O S  D I S P O N I B L E S
 	Route::get('/catalogo-vehiculos-disponibles', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vehiculosdisponibles'])->name('seminuevos.vehiculosdisponibles');
+	Route::post('/cargamasiva-vehiculos', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'cargamasivaunidades'])->name('seminuevos.cargamasivaunidades');

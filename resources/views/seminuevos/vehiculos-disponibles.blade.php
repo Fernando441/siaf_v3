@@ -51,10 +51,10 @@
                                         </div>
                                     </div>
                                     <div class="card-body">
-                                        <a href="/layout/Carga Masiva Alta de Clientes.csv">Layout para la carga masiva</a>
+                                        <a href="/layout/Carga Masiva Vehiculos Venta.csv">Layout para la carga masiva</a>
                                         <div class="row">
                                             <div class="col-lg-10">
-                                                <form class="form" action="{{ route('cliente.cargamasivauser') }}"
+                                                <form class="form" action="{{ route('seminuevos.cargamasivaunidades') }}"
                                                     method="post" id="submit_carga" enctype="multipart/form-data"
                                                     content="text/html; charset=utf-8">
                                                     @csrf

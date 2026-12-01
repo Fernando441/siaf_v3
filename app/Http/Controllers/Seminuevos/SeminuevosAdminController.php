@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 use App\Services\Folio;
-use Maatwebsite\Excel\Facades\Excel;
 
 use App\Models\User;
 use App\Models\Rol;
@@ -34,6 +33,8 @@ use Mpdf\Mpdf;
 use Mpdf\Output\Destination;
 use Illuminate\Support\Facades\File;
 
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\UnidadesSeminuevasImport;
 
 class SeminuevosAdminController extends Controller
 {
@@ -52,6 +53,15 @@ class SeminuevosAdminController extends Controller
         $vehiculos_disponibles = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->get();
 
         return view('seminuevos.vehiculos-disponibles', compact('vehiculos_pendientes', 'vehiculos_disponibles'));
+    }
+
+    public function cargamasivaunidades(Request $request)
+    {
+
+        Excel::import(new UnidadesSeminuevasImport(), $request->file('file_carga'));
+
+        session()->flash('success', 'Se importó correctamente el archivo.');
+        return redirect()->route('seminuevos.vehiculosdisponibles');
     }
 
 }
