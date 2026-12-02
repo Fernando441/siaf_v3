@@ -40,17 +40,37 @@ class VentaSeminuevosClienteController extends Controller
     {
         $this->middleware('auth')->except([
             'busquedaseminuevos',
+            'verinicio',
+            'CatalogoUnidades',
+            'contacto',
+            'nosotros',
             'unidadventa'
         ]);
 
         $this->folio = $folio;
 
     }
+    public function verinicio()
+    {
+        return view('seminuevos.inicio');
+    }
+    public function CatalogoUnidades()
+    {
+        return view('seminuevos.catalogo-unidades');
+    }
+    public function contacto()
+    {
+        return view('seminuevos.contacto');
+    }
+    public function nosotros()
+    {
+        return view('seminuevos.nosotros');
+    }
 
     public function busquedaseminuevos()
     {
 
-        return view('seminuevos.busqueda-unidades');
+        return view('seminuevos.catalogo-unidades');
     }
 
     public function unidadventa($id)

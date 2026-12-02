@@ -311,14 +311,14 @@
     <!-- NAVBAR -->
     <header class="header">
         <nav class="navbar">
-            <a href="{{ url('seminuevos/inicio') }}" class="logo">
+            <a href="{{ route('seminuevos.inicio') }}" class="logo">
                 Jet<span>Van</span>
             </a>
             <ul class="nav-links">
-                <li><a href="{{ url('seminuevos/inicio') }}">Inicio</a></li>
-                <li><a href="{{ url('seminuevos/inicio') }}#vehiculos">Nosotros</a></li>
+                <li><a href="{{ route('seminuevos.inicio') }}">Inicio</a></li>
+                <li><a href="{{ route('seminuevos.nosotros') }}">Nosotros</a></li>
             </ul>
-            <a href="{{ url('/busqueda-unidades') }}" class="btn-green">
+            <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn-green">
                 Ver inventario
             </a>
         </nav>

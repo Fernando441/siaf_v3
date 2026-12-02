@@ -666,17 +666,17 @@
   <!-- NAVEGACION -->
   <header class="header">
     <nav class="navbar">
-      <a href="{{ url('seminuevos/inicio') }}" class="logo">
+      <a href="{{ route('seminuevos.inicio') }}" class="logo">
         Jet<span>Van</span>
       </a>
       <ul class="nav-links">
-        <li><a href="{{ url('seminuevos/inicio') }}">Inicio</a></li>
-        <li><a href="{{ url('seminuevos/nosotros') }}">Nosotros</a></li>
+        <li><a href="{{ route('seminuevos.inicio') }}">Inicio</a></li>
+        <li><a href="{{ route('seminuevos.nosotros') }}">Nosotros</a></li>
         <!-- <li><a href="#beneficios">Beneficios</a></li>
         <li><a href="#vehiculos">Vehículos</a></li> -->
-        <li><a href="{{ url('seminuevos/contacto') }}">Contacto</a></li>
+        <li><a href="{{ route('seminuevos.contacto') }}">Contacto</a></li>
       </ul>
-      <a href="{{ url('seminuevos/contacto') }}" class="btn btn-green">
+      <a href="{{ route('seminuevos.contacto') }}" class="btn btn-green">
         Escribenos
       </a>
     </nav>
@@ -707,7 +707,7 @@
           Calidad, confianza y opciones para cada estilo de vida.
         </p>
         <div class="hero-actions">
-          <a href="{{ url('seminuevos/nosotros') }}" class="btn btn-green">
+          <a href="{{ route('seminuevos.nosotros') }}" class="btn btn-green">
             Conócenos
           </a>
         </div>
@@ -884,12 +884,12 @@
         </div>
         <div class="footer-links">
           <h3>Navegación</h3>
-          <a href="{{ url('seminuevos/inicio') }}">Inicio</a>
-          <a href="{{ url('seminuevos/nosotros') }}">Nosotros</a>
+          <a href="{{ route('seminuevos.inicio') }}">Inicio</a>
+          <a href="{{ route('seminuevos.nosotros') }}">Nosotros</a>
         </div>
         <div class="footer-links">
           <h3>Contacto</h3>
-          <a href="{{ url('seminuevos/contacto') }}">Contáctanos</a>
+          <a href="{{ route('seminuevos.contacto') }}">Contáctanos</a>
         </div>
       </div>
       <div class="footer-bottom">

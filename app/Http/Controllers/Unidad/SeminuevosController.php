@@ -54,19 +54,6 @@ class SeminuevosController extends Controller
         return view('unidades.seminuevos.catalogo-unidades', compact('ubicaciones', 'marcas', 'modelos', 'estatus', 'contratos'));
     }
 
-    public function verinicio()
-    {
-        return view('seminuevos.inicio');
-    }
-    public function contacto()
-    {
-        return view('seminuevos.contacto');
-    }
-    public function nosotros()
-    {
-        return view('seminuevos.nosotros');
-    }
-
     public function unidaddatatable(Request $request)
     {
 

@@ -569,358 +569,219 @@
 </head>
 
 <body>
-
-
     <!-- NAVBAR -->
-
     <header class="header">
         <nav class="navbar">
-
-            <a href="{{ url('seminuevos/inicio') }}" class="logo">
+            <a href="{{ route('seminuevos.inicio') }}" class="logo">
                 Jet<span>Van</span>
             </a>
-
             <ul class="nav-links">
-                <li><a href="{{ url('seminuevos/inicio') }}">Inicio</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#servicios">Qué hacemos</a></li>
-                <li><a href="#valores">Nuestros valores</a></li>
+                <li><a href="{{ route('seminuevos.inicio') }}">Inicio</a></li>
+                <li><a href="{{ route('seminuevos.contacto') }}">Contacto</a></li>
             </ul>
-
-            <a href="{{ url('/busqueda-unidades') }}" class="btn-green">
+            <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn-green">
                 Ver inventario
             </a>
-
         </nav>
     </header>
-
-
     <!-- HERO -->
-
     <section class="about-hero">
-
         <p class="tag">CONOCE JETVAN</p>
-
         <h1>
             Somos <span>JetVan</span>
         </h1>
-
         <p>
             Somos una empresa comprometida con ofrecer soluciones
             de movilidad a través de vehículos que se adapten
             a las necesidades de nuestros clientes.
         </p>
-
         <div class="hero-line"></div>
-
     </section>
-
-
     <!-- QUIENES SOMOS -->
-
     <section class="about-section" id="nosotros">
-
         <div class="about-image">
             <img src="https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=1000&q=80"
                 alt="Vehículos JetVan">
         </div>
-
         <div class="about-text">
-
             <p class="section-tag">QUIÉNES SOMOS</p>
-
             <h2>
                 Conectamos tus necesidades con las mejores
                 <span>soluciones de movilidad.</span>
             </h2>
-
             <p>
                 En JetVan trabajamos para ofrecer alternativas
                 de movilidad mediante una selección de vehículos
                 que respondan a diferentes necesidades.
             </p>
-
             <p>
                 Nuestro compromiso es brindar una experiencia
                 de compra clara, cercana y confiable, acompañando
                 a nuestros clientes durante su proceso de elección.
             </p>
-
         </div>
-
     </section>
-
-
     <!-- A QUE NOS DEDICAMOS -->
-
     <section class="services-section" id="servicios">
-
         <div class="services-container">
-
             <div class="services-heading">
-
                 <span>LO QUE HACEMOS</span>
-
                 <h2>¿A qué nos dedicamos?</h2>
-
                 <p>
                     Trabajamos para ofrecer soluciones de movilidad
                     que se adapten a diferentes necesidades.
                 </p>
-
             </div>
-
             <div class="services-grid">
-
                 <article class="service-card">
-
                     <div class="service-icon">🚐</div>
-
                     <h3>Comercialización de vehículos</h3>
-
                     <p>
                         Ofrecemos un catálogo de unidades para que
                         nuestros clientes encuentren alternativas
                         de acuerdo con sus necesidades.
                     </p>
-
                 </article>
-
                 <article class="service-card">
-
                     <div class="service-icon">🔎</div>
-
                     <h3>Selección de unidades</h3>
-
                     <p>
                         Ponemos a disposición diferentes opciones
                         de vehículos para facilitar la búsqueda
                         de la unidad adecuada.
                     </p>
-
                 </article>
-
                 <article class="service-card">
-
                     <div class="service-icon">🤝</div>
-
                     <h3>Atención personalizada</h3>
-
                     <p>
                         Acompañamos a nuestros clientes durante
                         su proceso de compra, resolviendo dudas
                         y proporcionando información.
                     </p>
-
                 </article>
-
             </div>
-
         </div>
-
     </section>
-
-
     <!-- MISION Y VISION -->
-
     <section class="mission-section">
-
         <article class="mission-card">
-
             <div class="mission-icon">🎯</div>
-
             <h2>Nuestra misión</h2>
-
             <p>
                 Ofrecer soluciones de movilidad mediante una
                 selección de vehículos y una atención orientada
                 a las necesidades de nuestros clientes, buscando
                 generar confianza y satisfacción en cada experiencia.
             </p>
-
         </article>
-
         <article class="mission-card">
-
             <div class="mission-icon">👁</div>
-
             <h2>Nuestra visión</h2>
-
             <p>
                 Consolidarnos como una empresa reconocida
                 en el sector automotriz por nuestra atención,
                 compromiso y capacidad para ofrecer alternativas
                 de movilidad a nuestros clientes.
             </p>
-
         </article>
-
     </section>
-
-
     <!-- VALORES -->
-
     <section class="values-section" id="valores">
-
         <div class="values-container">
-
             <div class="values-heading">
-
                 <span>NUESTRA IDENTIDAD</span>
-
                 <h2>Los valores que nos representan</h2>
-
             </div>
-
             <div class="values-grid">
-
                 <article class="value-card">
-
                     <div class="icon">🤝</div>
-
                     <h3>Confianza</h3>
-
                     <p>
                         Construimos relaciones basadas en
                         la transparencia y el compromiso.
                     </p>
-
                 </article>
-
                 <article class="value-card">
-
                     <div class="icon">⭐</div>
-
                     <h3>Calidad</h3>
-
                     <p>
                         Buscamos ofrecer una experiencia
                         satisfactoria en cada atención.
                     </p>
-
                 </article>
-
                 <article class="value-card">
-
                     <div class="icon">💡</div>
-
                     <h3>Compromiso</h3>
-
                     <p>
                         Trabajamos con responsabilidad
                         para cumplir con nuestros clientes.
                     </p>
-
                 </article>
-
                 <article class="value-card">
-
                     <div class="icon">🚀</div>
-
                     <h3>Innovación</h3>
-
                     <p>
                         Buscamos mejorar continuamente
                         nuestros servicios y procesos.
                     </p>
-
                 </article>
-
             </div>
-
         </div>
-
     </section>
-
-
     <!-- POR QUE ELEGIRNOS -->
-
     <section class="why-section">
-
         <h2>¿Por qué elegir JetVan?</h2>
-
         <p>
             Queremos que encontrar tu próximo vehículo
             sea una experiencia sencilla.
         </p>
-
         <div class="why-grid">
-
             <article class="why-item">
-
                 <span>01</span>
-
                 <h3>Variedad de unidades</h3>
-
                 <p>
                     Diferentes alternativas para encontrar
                     el vehículo que estás buscando.
                 </p>
-
             </article>
-
             <article class="why-item">
-
                 <span>02</span>
-
                 <h3>Atención cercana</h3>
-
                 <p>
                     Te acompañamos y orientamos durante
                     tu proceso de compra.
                 </p>
-
             </article>
-
             <article class="why-item">
-
                 <span>03</span>
-
                 <h3>Compromiso contigo</h3>
-
                 <p>
                     Trabajamos para ofrecerte información
                     y atención de calidad.
                 </p>
-
             </article>
-
         </div>
-
     </section>
-
-
     <!-- CTA -->
-
     <section class="about-cta">
-
         <h2>
             Encuentra tu próximo <span>vehículo.</span>
         </h2>
-
         <p>
             Explora nuestro inventario y descubre las unidades disponibles.
         </p>
-
-        <a href="{{ url('/busqueda-unidades') }}">
+        <a href="{{ route('seminuevos.catalogo-unidades') }}">
             Explorar inventario →
         </a>
-
     </section>
-
-
     <!-- FOOTER -->
-
     <footer class="footer">
-
         <p>
             © 2026 <span>JetVan</span>.
             Todos los derechos reservados.
         </p>
-
     </footer>
-
-
 </body>
 
 </html>
