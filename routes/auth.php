@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Mail;
 
 // Route::middleware('guest')->group(function () {
 //     //Route::get('register', [RegisteredUserController::class, 'create'])
@@ -84,3 +85,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/busqueda-unidades', [ App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class,'busquedaseminuevos'])->name('busquedaseminuevos');
 
     Route::get('/unidad-venta/{id}', [ App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class,'unidadventa'])->name('unidadventa');
+
+Route::get('/prueba-correo', function () {
+
+    Mail::raw('Este es un correo de prueba desde Laravel', function ($message) {
+        $message->to('destinatario@gmail.com')
+                ->subject('Prueba de envío SIAF');
+    });
+
+    return 'Correo enviado correctamente';
+});
