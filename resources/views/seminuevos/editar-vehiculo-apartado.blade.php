@@ -23,6 +23,7 @@
                 @csrf
                 <input type='hidden' id='tipoArchivo' value='{{ $cadenaTipoDocumento }}'>
                 <input type="hidden" name="id_unidad" id="id_unidad" value="{{ $unidad->id }}">
+                <input type="hidden" name="op_apartado" value="{{ $unidad->op_apartado }}">
                 <div class="card-body">
                     <!--begin::tabs-->
                     <ul class="nav nav-tabs nav-tabs-line">

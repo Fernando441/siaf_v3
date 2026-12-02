@@ -1489,8 +1489,8 @@
                                                 </li>
 
                                                 <li class="menu-item" aria-haspopup="true"
-                                                    id="menuDireccionSeminuevos_submenu_vehiculos_venta">
-                                                    <a href="" class="menu-link">
+                                                    id="menuDireccionSeminuevos_venta">
+                                                    <a href="{{ route('seminuevos.vehiculosvendidos') }}" class="menu-link">
                                                         <i class="menu-bullet menu-bullet-dot">
                                                             <span></span>
                                                         </i>

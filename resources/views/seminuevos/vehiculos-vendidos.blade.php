@@ -1,0 +1,154 @@
+@extends('layouts.app')
+
+@section('title')
+    Inventario de vehiculos vendidos
+@endsection
+
+@push('scripts')
+  <script src="{{ asset('js/seminuevos/CatalogoSeminuevos.js') }}"></script>
+@endpush
+
+@section('content')
+    <style>
+        .monto_venta_publico{
+            font-size: 14px;
+            font-weight:bold;
+            background-color: #5bff52;
+        }
+
+        .monto_venta_cliente{
+            font-size: 14px;
+            font-weight:bold;
+            background-color: #5bff52;
+        }
+
+    </style>
+    
+
+    <div class="d-flex flex-row">
+
+    <!--begin::List-->
+    <div class="flex-row-fluid">
+        <div class="d-flex flex-column flex-grow-1">
+
+            <!--begin::Row-->
+            <div class="row">
+                <div class="col-xl-12">
+
+                <!--begin::Card-->
+                    <div class="card card-custom">
+                        <div class="card-header">
+                            <div class="card-title">
+                      <span class="card-icon">
+                        <i class="flaticon2-file text-primary"></i>
+                      </span>
+                                <h3 class="card-label">Inventario de vehículos vendidos</h3>
+                            </div>
+                            <div class="card-toolbar">
+                                <input type="hidden" id="op_busqueda" value="1">
+                                  
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!--begin: Datatable-->
+                            <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
+                                <thead>
+                                <tr>
+                                    <th>No. Serie</th>
+                                    <th>Económico</th>
+                                    <th>Vehiculo</th>
+                                    <th>Modelo</th>
+                                    <th>Placas</th>
+                                    <th>Estado</th>
+                                    <th>Contrato</th>
+                                    {{-- <th>Estatus</th> --}}
+                                    <th>Precio Publico</th>
+                                    <th>Precio Cliente</th>
+                                  <th class="text-center">Opciones</th>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+                                    @foreach($vehiculos_vendidos as $unid)
+                                        <tr>
+                                            <td>{{ $unid->serie }}</td>
+                                            <td>{{ $unid->economico }}</td>
+                                            <td>{{ $unid->vehiculo }}</td>
+                                            <td>{{ $unid->modelo }}</td>
+                                            <td>{{ $unid->placas }}</td>
+                                            <td>{{ $unid->estado }}</td>
+                                            <td>{{ $unid->contrato }}</td>
+{{--                                             <td>
+                                                @if($unid->seminuevos_venta_estatus_id == 1)
+                                                    Venta Cliente
+                                                @else
+                                                    Venta Publico
+                                                @endif
+
+                                            </td> --}}
+                                            <td>
+                                                @if($unid->op_apartado == 2)
+                                                    <span class="label font-weight-bold monto_venta_publico label-inline" style="width: 80px;!important">${{  number_format($unid->precio_publico, 2, '.', ',') }}</span>
+                                                    
+                                                @else
+                                                    ${{  number_format($unid->precio_publico, 2, '.', ',') }}
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($unid->op_apartado == 1)
+                                                    <span class="label font-weight-bold monto_venta_cliente label-inline" style="width: 80px;!important">${{  number_format($unid->precio_cliente, 2, '.', ',') }}</span>
+                                                    
+                                                @else
+                                                    ${{  number_format($unid->precio_cliente, 2, '.', ',') }}
+                                                @endif
+                                            </td>
+
+                                            <td class="text-center">
+                                                <a href="{{ route('seminuevos.vervehiculovendido', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
+
+                                                <a href="{{ route('seminuevos.editarvehiculovendido',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+
+                                <tfoot>
+                                <tr>
+                                    <th>No. Serie</th>
+                                    <th>Económico</th>
+                                    <th>Vehiculo</th>
+                                    <th>Modelo</th>
+                                    <th>Placas</th>
+                                    <th>Estado</th>
+                                    <th>Contrato</th>
+                                    {{-- <th>Estatus</th> --}}
+                                    <th>Precio Publico</th>
+                                    <th>Precio Cliente</th>
+                                  <th class="text-center">Opciones</th>
+                                </tr>
+                                </tfoot>
+
+                            </table>
+                            <!--end: Datatable-->
+
+                            <input type="hidden" id="datatable_i18n" value="{{ asset('/js/datatables/i18n/es-mx.json') }}">
+
+                        </div>
+                    </div>
+                    <!--end::Card-->
+                    <!--end::Card-->
+                </div>
+
+            </div>
+            <!--end::Row-->
+        </div>
+    </div>
+    <!--end::List-->
+</div>
+
+ <form method="post" id="cli_act_form" action="{{ route('cliente.activarcliente') }}" enctype="multipart/form-data">
+    @csrf
+    <input type="hidden" name="id" id="id_cli_act" value="">
+  </form> 
+
+@endsection

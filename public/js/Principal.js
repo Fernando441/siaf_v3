@@ -1121,7 +1121,19 @@ var Principal = (function () {
                     activeMenuGerenciaSeminuevos();
                     $("#_menuDireccionSeminuevos_partado").addClass("menu-item-active");
                     break;
-
+                case "seminuevos.vehiculosvendidos":
+                    activeMenuGerenciaSeminuevos();
+                    $("#menuDireccionSeminuevos_venta").addClass("menu-item-active");
+                    break;
+                case "seminuevos.vervehiculovendido":
+                    activeMenuGerenciaSeminuevos();
+                    $("#menuDireccionSeminuevos_venta").addClass("menu-item-active");
+                    break;
+                case "seminuevos.editarvehiculovendido":
+                    activeMenuGerenciaSeminuevos();
+                    $("#menuDireccionSeminuevos_venta").addClass("menu-item-active");
+                    break;
+                
             }
         }
 

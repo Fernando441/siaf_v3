@@ -47,7 +47,7 @@ class SeminuevosVenta extends Model
     /**
      * @var array
      */
-    protected $fillable = ['seminuevos_venta_estatus_id', 'contrato', 'contrato_act', 'economico', 'serie', 'vehiculo', 'modelo', 'placas', 'estado', 'kilometraje', 'transmision', 'color', 'pasajeros', 'puertas', 'precio_publico', 'descripcion', 'nombre_cliente', 'correo_cliente', 'precio_cliente', 'telefono_cliente', 'estatus_pago', 'created_at', 'updated_at', 'iduserCreated', 'iduserUpdated'];
+    protected $fillable = ['seminuevos_venta_estatus_id', 'contrato', 'contrato_act', 'economico', 'serie', 'vehiculo', 'modelo', 'placas', 'estado', 'kilometraje', 'transmision', 'color', 'pasajeros', 'puertas', 'precio_publico', 'descripcion', 'nombre_cliente', 'correo_cliente', 'precio_cliente', 'telefono_cliente', 'estatus_pago', 'created_at', 'updated_at', 'iduserCreated', 'iduserUpdated', 'op_apartado'];
 
 
     public function seminuevosVentaEstatus()
