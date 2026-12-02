@@ -56,7 +56,30 @@ class VentaSeminuevosClienteController extends Controller
     }
     public function CatalogoUnidades()
     {
-        return view('seminuevos.catalogo-unidades');
+        $catalogo_unidades = SeminuevosVenta::where('seminuevos_venta_estatus_id', 2)->get();
+        //dd($catalogo_unidades);
+        return view('seminuevos.catalogo-unidades', compact('catalogo_unidades'));
+    }
+    public function VerUnidad($id)
+    {
+        $ver_unidad = SeminuevosVenta::findOrFail($id);
+        //dd($ver_unidad);
+        return view('seminuevos.ver-unidad',compact('ver_unidad'));
+    }
+    public function GuardarFormulario(Request $request)
+    {
+        //dd($request);
+        $data = [
+            'nombre_cliente' =>$request->nombreCompleto,
+            'correo_cliente' =>$request->correoElectronico,
+            'telefono_cliente' =>$request->telefono,
+            'fecha_apartado' => date('Y-m-d H:i:s'),
+            'seminuevos_venta_estatus_id' => 3,
+            'op_apartado' => 2,
+        ];
+        
+        SeminuevosVenta::where('id', $request->id)->update($data);
+        return redirect()->route('seminuevos.catalogo-unidades');
     }
     public function contacto()
     {
@@ -76,6 +99,6 @@ class VentaSeminuevosClienteController extends Controller
     public function unidadventa($id)
     {
 
-        return view('seminuevos.unidad-venta', compact('id') );
+        return view('seminuevos.unidad-venta', compact('id'));
     }
 }
