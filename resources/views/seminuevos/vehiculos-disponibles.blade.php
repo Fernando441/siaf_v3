@@ -139,18 +139,18 @@
                                             </td> --}}
                                             <td>
                                                 @if($unid->seminuevos_venta_estatus_id == 2)
-                                                    <span class="label font-weight-bold monto_venta_publico label-inline" style="width: 80px;!important">${{  number_format($unid->precio_publico, 2, '.', ','); }}</span>
+                                                    <span class="label font-weight-bold monto_venta_publico label-inline" style="width: 80px;!important">${{  number_format($unid->precio_publico, 2, '.', ',') }}</span>
                                                     
                                                 @else
-                                                    ${{  number_format($unid->precio_publico, 2, '.', ','); }}
+                                                    ${{  number_format($unid->precio_publico, 2, '.', ',') }}
                                                 @endif
                                             </td>
                                             <td>
                                                 @if($unid->seminuevos_venta_estatus_id == 1)
-                                                    <span class="label font-weight-bold monto_venta_cliente label-inline" style="width: 80px;!important">${{  number_format($unid->precio_cliente, 2, '.', ','); }}</span>
+                                                    <span class="label font-weight-bold monto_venta_cliente label-inline" style="width: 80px;!important">${{  number_format($unid->precio_cliente, 2, '.', ',') }}</span>
                                                     
                                                 @else
-                                                    ${{  number_format($unid->precio_cliente, 2, '.', ','); }}
+                                                    ${{  number_format($unid->precio_cliente, 2, '.', ',') }}
                                                 @endif
                                             </td>
 

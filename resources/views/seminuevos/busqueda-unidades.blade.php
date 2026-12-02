@@ -676,7 +676,7 @@
         <li><a href="#vehiculos">Vehículos</a></li> -->
         <li><a href="{{ url('seminuevos/contacto') }}">Contacto</a></li>
       </ul>
-      <a href="{{ url('/busqueda-unidades') }}" class="btn btn-green">
+      <a href="{{ url('seminuevos/contacto') }}" class="btn btn-green">
         Escribenos
       </a>
     </nav>
@@ -707,7 +707,7 @@
           Calidad, confianza y opciones para cada estilo de vida.
         </p>
         <div class="hero-actions">
-          <a href="#vehiculos" class="btn btn-green">
+          <a href="{{ url('seminuevos/nosotros') }}" class="btn btn-green">
             Conócenos
           </a>
         </div>
@@ -884,14 +884,12 @@
         </div>
         <div class="footer-links">
           <h3>Navegación</h3>
-          <a href="#inicio">Inicio</a>
-          <a href="#nosotros">Nosotros</a>
-          <a href="#beneficios">Beneficios</a>
-          <a href="#vehiculos">Inventario</a>
+          <a href="{{ url('seminuevos/inicio') }}">Inicio</a>
+          <a href="{{ url('seminuevos/nosotros') }}">Nosotros</a>
         </div>
         <div class="footer-links">
           <h3>Contacto</h3>
-          <a href="#contacto">Contáctanos</a>
+          <a href="{{ url('seminuevos/contacto') }}">Contáctanos</a>
         </div>
       </div>
       <div class="footer-bottom">

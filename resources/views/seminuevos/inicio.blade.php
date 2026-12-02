@@ -857,7 +857,7 @@
                     <a href="{{ url('/busqueda-unidades') }}" class="btn btn-green">
                         Explorar inventario
                     </a>
-                    <a href="#nosotros" class="btn btn-outline">
+                    <a href="{{ url('seminuevos/nosotros') }}" class="btn btn-outline">
                         Conócenos
                     </a>
                 </div>
@@ -890,9 +890,6 @@
                     seminuevos para que encuentres el que mejor se adapte
                     a tus necesidades y preferencias.
                 </p>
-                <a href="inventario.html" class="btn btn-dark">
-                    Conocer vehículos
-                </a>
             </div>
         </section>
 
