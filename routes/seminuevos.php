@@ -7,6 +7,8 @@ Route::get('/inicio', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteCon
 Route::get('/catalogo-unidades', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'CatalogoUnidades'])->name('seminuevos.catalogo-unidades')->middleware('permission:unidad-list');
 Route::get('/contacto', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'contacto'])->name('seminuevos.contacto')->middleware('permission:unidad-list');
 Route::get('/nosotros', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'nosotros'])->name('seminuevos.nosotros')->middleware('permission:unidad-list');
+Route::get('/ver-unidad/{id}', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'VerUnidad'])->name('seminuevos.ver-unidad')->middleware('permission:unidad-list');
+Route::post('/guardar-formulario', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'GuardarFormulario'])->name('seminuevos.guardarFormulario');
 
 
 // Listado De unidades

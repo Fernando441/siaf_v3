@@ -739,129 +739,44 @@
           </button>
         </div>
         <!-- TARJETAS DE VEHICULOS -->
+        <!-- TARJETAS DE VEHICULOS -->
         <div class="cars-grid" id="carsGrid">
-          <!-- VEHICULO 1 -->
-          <div class="car-card" data-serie="VIN-REEMPLAZAR-001">
-            <div class="car-image">
-              <img src="{{ asset('img/seminuevos/car1.jpg') }}" alt="Toyota Corolla">
-              <span class="car-tag">Disponible</span>
-            </div>
-            <div class="car-info">
-              <h3>Toyota Corolla 2026</h3>
-              <div class="car-details">
-                <span>2026</span>
-                <span>Automático</span>
-                <span>Gasolina</span>
+          @forelse($catalogo_unidades as $unidad)
+            <div class="car-card" data-serie="{{ $unidad->serie }}">
+              <div class="car-image">
+                <img src="{{ asset('img/seminuevos/car1.jpg') }}">
+                <span class="car-tag">DISPONIBLE</span>
               </div>
-              <div class="car-price">$420,000 MXN</div>
-              <a href="{{ route('unidadventa', 1) }}" class="car-button">
-                Ver vehículo
-              </a>
-            </div>
-          </div>
-          <!-- VEHICULO 2 -->
-          <div class="car-card" data-serie="VIN-REEMPLAZAR-002">
-            <div class="car-image">
-              <img src="{{ asset('img/seminuevos/car2.jpg') }}" alt="Ford Mustang">
-              <span class="car-tag">Disponible</span>
-            </div>
-            <div class="car-info">
-              <h3>Ford Mustang 2023</h3>
-              <div class="car-details">
-                <span>2023</span>
-                <span>Automático</span>
-                <span>Gasolina</span>
+              <div class="car-info">
+                <h3>
+                  {{ $unidad->vehiculo }}
+                  {{ $unidad->modelo }}
+                </h3>
+                <div class="car-details">
+                  <!-- <span>{{ $unidad->transmision }}</span> -->
+                  <span>{{ $unidad->transmision }}</span>
+                  <!-- <span>{{ $unidad->estado }}</span> -->
+                </div>
+                <div class="car-price">
+                  ${{ number_format($unidad->precio_publico, 2) }} MXN
+                </div>
+                <a href="{{ route('seminuevos.ver-unidad', $unidad->id) }}" class="car-button">
+                  Ver vehículo
+                </a>
               </div>
-              <div class="car-price">$850,000 MXN</div>
-              <a href="{{ route('unidadventa', 2) }}" class="car-button">
-                Ver vehículo
-              </a>
             </div>
-          </div>
-          <!-- VEHICULO 3 -->
-          <div class="car-card" data-serie="VIN-REEMPLAZAR-003">
-            <div class="car-image">
-              <img src="{{ asset('img/seminuevos/car4.jpg') }}" alt="BMW X5">
-              <span class="car-tag">Disponible</span>
+          @empty
+            <div class="no-results" id="noResults">
+              <h3>No encontramos vehículos</h3>
+              <p>
+                Actualmente no hay vehículos disponibles.
+              </p>
             </div>
-            <div class="car-info">
-              <h3>BMW X5 2026</h3>
-              <div class="car-details">
-                <span>2026</span>
-                <span>Automático</span>
-                <span>Gasolina</span>
-              </div>
-              <div class="car-price">$1,250,000 MXN</div>
-              <a href="{{ route('unidadventa', 3) }}" class="car-button">
-                Ver vehículo
-              </a>
-            </div>
-          </div>
-          <!-- VEHICULO 4 -->
-          <div class="car-card" data-serie="VIN-REEMPLAZAR-004">
-            <div class="car-image">
-              <img src="{{ asset('img/seminuevos/no-foto.jpg') }}" alt="Toyota Corolla">
-              <span class="car-tag">Disponible</span>
-            </div>
-            <div class="car-info">
-              <h3>Toyota Corolla 2026</h3>
-              <div class="car-details">
-                <span>2026</span>
-                <span>Automático</span>
-                <span>Gasolina</span>
-              </div>
-              <div class="car-price">$420,000 MXN</div>
-              <a href="{{ route('unidadventa', 1) }}" class="car-button">
-                Ver vehículo
-              </a>
-            </div>
-          </div>
-          <!-- VEHICULO 5 -->
-          <div class="car-card" data-serie="VIN-REEMPLAZAR-005">
-            <div class="car-image">
-              <img src="{{ asset('img/seminuevos/no-foto.jpg') }}" alt="Ford Mustang">
-              <span class="car-tag">Disponible</span>
-            </div>
-            <div class="car-info">
-              <h3>Ford Mustang 2023</h3>
-              <div class="car-details">
-                <span>2023</span>
-                <span>Automático</span>
-                <span>Gasolina</span>
-              </div>
-              <div class="car-price">$850,000 MXN</div>
-              <a href="{{ route('unidadventa', 2) }}" class="car-button">
-                Ver vehículo
-              </a>
-            </div>
-          </div>
-          <!-- VEHICULO 6 -->
-          <div class="car-card" data-serie="VIN-REEMPLAZAR-006">
-            <div class="car-image">
-              <img src="{{ asset('img/seminuevos/no-foto.jpg') }}" alt="BMW X5">
-              <span class="car-tag">Disponible</span>
-            </div>
-            <div class="car-info">
-              <h3>BMW X5 2026</h3>
-              <div class="car-details">
-                <span>2026</span>
-                <span>Automático</span>
-                <span>Gasolina</span>
-              </div>
-              <div class="car-price">$1,250,000 MXN</div>
-              <a href="{{ route('unidadventa', 3) }}" class="car-button">
-                Ver vehículo
-              </a>
-            </div>
-          </div>
-          <!-- MENSAJE SIN RESULTADOS -->
-          <div class="no-results" id="noResults">
-            <h3>No encontramos vehículos</h3>
-            <p>
-              Verifica el número de serie e intenta nuevamente.
-            </p>
-          </div>
+
+          @endforelse
+
         </div>
+
         <!-- PAGINACION -->
         <div class="pagination-container" id="paginationContainer">
           <div class="pagination" id="pagination"></div>
