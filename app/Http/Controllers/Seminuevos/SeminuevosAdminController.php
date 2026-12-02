@@ -50,8 +50,15 @@ class SeminuevosAdminController extends Controller
     {
 
         $vehiculos_pendientes = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)->get();
+        $total_vehiculos = SeminuevosVenta::get();
 
-        return view('seminuevos.vehiculos-disponibles', compact('vehiculos_pendientes'));
+        $vendido_cliente = SeminuevosVenta::where('op_apartado', 1)->where('seminuevos_venta_estatus_id', 4)->get();
+        $vendido_cliente_monto = SeminuevosVenta::where('op_apartado', 1)->where('seminuevos_venta_estatus_id', 4)->sum('precio_cliente');
+        $vendido_publico = SeminuevosVenta::where('op_apartado', 2)->where('seminuevos_venta_estatus_id', 4)->get();
+        $vendido_publico_monto = SeminuevosVenta::where('op_apartado', 1)->where('seminuevos_venta_estatus_id', 4)->sum('precio_publico');
+
+
+        return view('seminuevos.vehiculos-disponibles', compact('vehiculos_pendientes', 'total_vehiculos', 'vendido_cliente', 'vendido_publico', 'vendido_cliente_monto', 'vendido_publico_monto'));
     }
 
     public function cargamasivaunidades(Request $request)
@@ -84,7 +91,7 @@ class SeminuevosAdminController extends Controller
 
     public function editvehiculo(Request $request)
     {
-
+        $unidad = SeminuevosVenta::where('id', $request->id_unidad)->first();
         $data_upd = [
             'seminuevos_venta_estatus_id' => $request->seminuevos_venta_estatus_id,
             'contrato' => $request->contrato,
@@ -108,6 +115,7 @@ class SeminuevosAdminController extends Controller
             'telefono_cliente' => $request->telefono_cliente,
             'fecha_apartado' => $request->fecha_apartado,
             'fecha_pago' => $request->fecha_pago,
+            'op_apartado'=> $unidad->seminuevos_venta_estatus_id,
             'iduserUpdated' =>auth()->user()->id,
             'updated_at' =>date('Y-m-d H:i:s')
         ];
@@ -259,6 +267,7 @@ class SeminuevosAdminController extends Controller
 
     public function editvehiculoapartado(Request $request)
     {
+
         $data_upd = [
             'seminuevos_venta_estatus_id' => $request->seminuevos_venta_estatus_id,
             'contrato' => $request->contrato,
@@ -281,6 +290,7 @@ class SeminuevosAdminController extends Controller
             'correo_cliente' => $request->correo_cliente,
             'telefono_cliente' => $request->telefono_cliente,
             'fecha_apartado' => $request->fecha_apartado,
+            'op_apartado' => $request->op_apartado,
             'fecha_pago' => $request->fecha_pago,
             'iduserUpdated' =>auth()->user()->id,
             'updated_at' =>date('Y-m-d H:i:s')
@@ -329,6 +339,127 @@ class SeminuevosAdminController extends Controller
 
         session()->flash('success', 'La información se modifico correctamente');
         return redirect()->route('seminuevos.vehiculosapartados');        
+    }
+
+    // V  E H I C U L O S   V E N D I D O S   vendidos______________________________________________
+    public function vehiculosvendidos()
+    {
+        $vehiculos_vendidos = SeminuevosVenta::where('seminuevos_venta_estatus_id', 4)->get();
+        
+        return view('seminuevos.vehiculos-vendidos', compact('vehiculos_vendidos'));
+    }
+
+    public function vervehiculovendido($id_unidad)
+    {
+        $unidad = SeminuevosVenta::where('id', $id_unidad)->first();
+        $documentos = SeminuevosTipoPago::get();
+        $estatus = SeminuevosEstatus::get();
+        $fotografias = SeminuevosVentaFotografia::where('seminuevos_venta_id', $id_unidad)->get();
+
+        //tipo de documentos en formato json
+        $cadenaTipoDocumento = "";
+        foreach ($documentos as $documento) {
+            $cadenaTipoDocumento .= '"' . $documento->id . '":"' . $documento->tipo_evidencia . '",';
+        }
+        $cadenaTipoDocumento = '{' . rtrim($cadenaTipoDocumento, ',') . '}';
+
+        $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
+
+        return view('seminuevos.ver-vehiculo-vendido', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));        
+    }
+
+    public function editarvehiculovendido($id_unidad)
+    {
+        $unidad = SeminuevosVenta::where('id', $id_unidad)->first();
+        $documentos = SeminuevosTipoPago::get();
+        $estatus = SeminuevosEstatus::get();
+        $fotografias = SeminuevosVentaFotografia::where('seminuevos_venta_id', $id_unidad)->get();
+
+        //tipo de documentos en formato json
+        $cadenaTipoDocumento = "";
+        foreach ($documentos as $documento) {
+            $cadenaTipoDocumento .= '"' . $documento->id . '":"' . $documento->tipo_evidencia . '",';
+        }
+        $cadenaTipoDocumento = '{' . rtrim($cadenaTipoDocumento, ',') . '}';
+
+        $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
+
+        return view('seminuevos.editar-vehiculo-vendido', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));         
+    }
+
+    public function editvehiculovendido(Request $request)
+    {
+        $data_upd = [
+            'seminuevos_venta_estatus_id' => $request->seminuevos_venta_estatus_id,
+            'contrato' => $request->contrato,
+            'contrato_act' => $request->contrato_act,
+            'economico' => $request->economico,
+            'serie' => $request->serie,
+            'vehiculo' => $request->vehiculo,
+            'modelo' => $request->modelo,
+            'placas' => $request->placas,
+            'estado' => $request->estado,
+            'transmision' => $request->transmision,
+            'kilometraje' => $request->kilometraje,
+            'color' => $request->color,
+            'pasajeros' => $request->pasajeros,
+            'puertas' => $request->puertas,
+            'descripcion' => $request->descripcion,
+            'precio_publico' => $request->precio_publico,
+            'precio_cliente' => $request->precio_cliente,
+            'nombre_cliente' => $request->nombre_cliente,
+            'correo_cliente' => $request->correo_cliente,
+            'telefono_cliente' => $request->telefono_cliente,
+            'fecha_apartado' => $request->fecha_apartado,
+            'op_apartado' => $request->op_apartado,
+            'fecha_pago' => $request->fecha_pago,
+            'iduserUpdated' =>auth()->user()->id,
+            'updated_at' =>date('Y-m-d H:i:s')
+        ];
+
+        SeminuevosVenta::where('id', $request->id_unidad)->update($data_upd);
+
+
+        $colIdDocumento = $request->id_documento;
+        $colIdMonto = $request->monto;
+        
+        if ($request->hasfile('archivo')) {
+            $archivos = $request->file('archivo');
+            foreach ($archivos as $indice => $archivo) {
+                $archivoNombre = $archivo->hashName();
+                $mimeType = $archivo->getMimeType();
+                Storage::putFileAs('seminuevos/' . $request->id_unidad, $archivo, $archivoNombre);
+                $data = [
+                    'seminuevos_venta_id' => $request->id_unidad,
+                    'seminuevos_tipo_pago_id' => $colIdDocumento[$indice],
+                    'documento' => $archivoNombre,
+                    'monto'=> $colIdMonto[$indice],
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'iduserCreated' => auth()->user()->id,
+                ];
+                SeminuevosEvidenciaPago::insert($data);
+            }
+        }
+
+        $unidad = Unidad::find($request->id);
+        if ($request->hasfile('foto')) {
+            $archivos = $request->file('foto');
+            foreach ($archivos as $indice => $archivo) {
+                $archivoNombre = $archivo->hashName();
+                $mimeType = $archivo->getMimeType();
+                Storage::putFileAs('seminuevos/' . $request->id_unidad, $archivo, $archivoNombre);
+                $data = [
+                    'seminuevos_venta_id' => $request->id_unidad,
+                    'fotografia' => $archivoNombre,
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'iduserCreated' => auth()->user()->id,
+                ];
+                SeminuevosVentaFotografia::insert($data);
+            }
+        }
+
+        session()->flash('success', 'La información se modifico correctamente');
+        return redirect()->route('seminuevos.vehiculosvendidos');         
     }
 
 }
