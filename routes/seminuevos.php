@@ -3,9 +3,10 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 
 
-Route::get('/inicio', [App\Http\Controllers\Unidad\SeminuevosController::class, 'verinicio'])->name('seminuevos.inicio')->middleware('permission:unidad-list');
-Route::get('/contacto', [App\Http\Controllers\Unidad\SeminuevosController::class, 'contacto'])->name('seminuevos.contacto')->middleware('permission:unidad-list');
-Route::get('/nosotros', [App\Http\Controllers\Unidad\SeminuevosController::class, 'nosotros'])->name('seminuevos.nosotros')->middleware('permission:unidad-list');
+Route::get('/inicio', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'verinicio'])->name('seminuevos.inicio')->middleware('permission:unidad-list');
+Route::get('/catalogo-unidades', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'CatalogoUnidades'])->name('seminuevos.catalogo-unidades')->middleware('permission:unidad-list');
+Route::get('/contacto', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'contacto'])->name('seminuevos.contacto')->middleware('permission:unidad-list');
+Route::get('/nosotros', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'nosotros'])->name('seminuevos.nosotros')->middleware('permission:unidad-list');
 
 
 // Listado De unidades
