@@ -978,8 +978,7 @@
         <!-- PRESENTACIÓN -->
         <section class="about section-padding" id="nosotros">
             <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85"
-                    alt="Vehículo de JetVan">
+                <img src="{{ asset('img/seminuevos/ImagenFlotilla.jpeg') }}">
             </div>
             <div class="about-content">
                 <span class="section-tag">CONOCE JETVAN</span>

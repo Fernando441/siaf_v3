@@ -739,7 +739,6 @@
           </button>
         </div>
         <!-- TARJETAS DE VEHICULOS -->
-        <!-- TARJETAS DE VEHICULOS -->
         <div class="cars-grid" id="carsGrid">
           @forelse($catalogo_unidades as $unidad)
             <div class="car-card" data-serie="{{ $unidad->serie }}">
@@ -758,7 +757,7 @@
                   <!-- <span>{{ $unidad->estado }}</span> -->
                 </div>
                 <div class="car-price">
-                  ${{ number_format($unidad->precio_publico, 2) }} MXN
+                  ${{ number_format($unidad->precio_publico, 2) }} MX
                 </div>
                 <a href="{{ route('seminuevos.ver-unidad', $unidad->id) }}" class="car-button">
                   Ver vehículo
@@ -766,14 +765,15 @@
               </div>
             </div>
           @empty
-            <div class="no-results" id="noResults">
-              <h3>No encontramos vehículos</h3>
-              <p>
-                Actualmente no hay vehículos disponibles.
-              </p>
-            </div>
+            
 
           @endforelse
+          <div class="no-results" id="noResults" style="display: none;">
+            <h3>No encontramos vehículos</h3>
+            <p>
+              Actualmente no hay vehículos disponibles.
+            </p>
+          </div>
 
         </div>
 
@@ -815,14 +815,17 @@
     </footer>
   </header>
   <!-- JAVASCRIPT: PAGINACION Y BUSQUEDA -->
+
   <script>
     // CONFIGURACION
-    const autosPorPagina = 6;
+    const autosPorPagina = 9;
     let paginaActual = 1;
+
     // OBTENER TODAS LAS TARJETAS
     const tarjetas = Array.from(
       document.querySelectorAll('.car-card')
     );
+
     // ELEMENTOS DEL HTML
     const paginacion = document.getElementById('pagination');
     const paginationInfo = document.getElementById('paginationInfo');
@@ -830,134 +833,210 @@
     const noResults = document.getElementById('noResults');
     const paginationContainer = document.getElementById('paginationContainer');
     const buscador = document.getElementById('busqueda');
+
     // VEHICULOS FILTRADOS
     let autosFiltrados = [...tarjetas];
+
     // =========================
     // MOSTRAR VEHICULOS
     // =========================
     function mostrarAutos() {
+
       const totalPaginas = Math.ceil(
         autosFiltrados.length / autosPorPagina
       );
-      // CORREGIR PAGINA ACTUAL
-      if (paginaActual > totalPaginas) {
-        paginaActual = Math.max(1, totalPaginas);
-      }
+
+      // VALIDAR PAGINA ACTUAL
+      paginaActual = Math.min(
+        Math.max(1, paginaActual),
+        Math.max(1, totalPaginas)
+      );
+
       const inicio = (paginaActual - 1) * autosPorPagina;
       const fin = inicio + autosPorPagina;
+
       // OCULTAR TODAS LAS TARJETAS
       tarjetas.forEach(auto => {
         auto.style.display = 'none';
       });
-      // MOSTRAR VEHICULOS DE LA PAGINA ACTUAL
+
+      // MOSTRAR SOLAMENTE LOS VEHICULOS DE LA PAGINA ACTUAL
       autosFiltrados.slice(inicio, fin).forEach(auto => {
-        auto.style.display = 'block';
+        auto.style.display = '';
       });
+
       // ACTUALIZAR CONTADOR
-      totalAutos.textContent = autosFiltrados.length;
+      if (totalAutos) {
+        totalAutos.textContent = autosFiltrados.length;
+      }
+
       // MENSAJE SIN RESULTADOS
       if (autosFiltrados.length === 0) {
-        noResults.style.display = 'block';
-        paginationContainer.style.display = 'none';
+
+        if (noResults) {
+          noResults.style.display = 'block';
+        }
+
+        if (paginationContainer) {
+          paginationContainer.style.display = 'none';
+        }
+
       } else {
-        noResults.style.display = 'none';
-        paginationContainer.style.display = 'flex';
+
+        if (noResults) {
+          noResults.style.display = 'none';
+        }
+
+        if (paginationContainer) {
+          paginationContainer.style.display = 'flex';
+        }
       }
+
       // CREAR PAGINACION
       crearPaginacion(totalPaginas);
+
       // ACTUALIZAR INFORMACION
       const mostrandoHasta = Math.min(
         fin,
         autosFiltrados.length
       );
-      paginationInfo.textContent = autosFiltrados.length > 0
-        ? `Mostrando ${inicio + 1} - ${mostrandoHasta} de ${autosFiltrados.length} vehículos`
-        : 'No hay vehículos para mostrar';
+
+      if (paginationInfo) {
+        paginationInfo.textContent = autosFiltrados.length > 0
+          ? `Mostrando ${inicio + 1} - ${mostrandoHasta} de ${autosFiltrados.length} vehículos`
+          : 'No hay vehículos para mostrar';
+      }
     }
+
     // =========================
     // CREAR PAGINACION
     // =========================
     function crearPaginacion(totalPaginas) {
+
       paginacion.innerHTML = '';
+
       if (totalPaginas <= 1) {
         return;
       }
+
       // BOTON ANTERIOR
       const anterior = document.createElement('button');
+
       anterior.textContent = '‹';
       anterior.disabled = paginaActual === 1;
       anterior.setAttribute('aria-label', 'Página anterior');
+
       anterior.addEventListener('click', () => {
         cambiarPagina(paginaActual - 1);
       });
+
       paginacion.appendChild(anterior);
+
       // NUMEROS DE PAGINA
       for (let i = 1; i <= totalPaginas; i++) {
+
         const boton = document.createElement('button');
+
         boton.textContent = i;
+
         if (i === paginaActual) {
           boton.classList.add('active');
           boton.setAttribute('aria-current', 'page');
         }
+
         boton.addEventListener('click', () => {
           cambiarPagina(i);
         });
+
         paginacion.appendChild(boton);
       }
+
       // BOTON SIGUIENTE
       const siguiente = document.createElement('button');
+
       siguiente.textContent = '›';
       siguiente.disabled = paginaActual === totalPaginas;
       siguiente.setAttribute('aria-label', 'Página siguiente');
+
       siguiente.addEventListener('click', () => {
         cambiarPagina(paginaActual + 1);
       });
+
       paginacion.appendChild(siguiente);
     }
+
     // =========================
     // CAMBIAR DE PAGINA
     // =========================
     function cambiarPagina(numero) {
+
       const totalPaginas = Math.ceil(
         autosFiltrados.length / autosPorPagina
       );
+
       if (numero < 1 || numero > totalPaginas) {
         return;
       }
+
       paginaActual = numero;
+
       mostrarAutos();
+
       // SUBIR AL CATALOGO
-      document.getElementById('vehiculos').scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+      const vehiculos = document.getElementById('vehiculos');
+
+      if (vehiculos) {
+        vehiculos.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
     }
+
     // =========================
     // BUSCADOR POR NUMERO DE SERIE
     // =========================
     function buscarAutos() {
+
       const texto = buscador.value
         .trim()
         .toLowerCase();
+
       autosFiltrados = tarjetas.filter(auto => {
+
         const serie = (
           auto.getAttribute('data-serie') || ''
         ).toLowerCase();
+
         return serie.includes(texto);
       });
+
       // REINICIAR PAGINACION
       paginaActual = 1;
+
       mostrarAutos();
     }
+
+    // =========================
     // BUSCAR AL PRESIONAR ENTER
-    buscador.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter') {
-        buscarAutos();
-      }
-    });
+    // =========================
+    if (buscador) {
+      buscador.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Enter') {
+          buscarAutos();
+        }
+
+      });
+    }
+
+    // =========================
     // INICIAR CATALOGO
+    // =========================
     mostrarAutos();
+
   </script>
+
 </body>
 
 </html>

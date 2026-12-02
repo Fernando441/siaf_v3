@@ -74,7 +74,8 @@ class VentaSeminuevosClienteController extends Controller
             'correo_cliente' =>$request->correoElectronico,
             'telefono_cliente' =>$request->telefono,
             'fecha_apartado' => date('Y-m-d H:i:s'),
-            'seminuevos_venta_estatus_id' => 3
+            'seminuevos_venta_estatus_id' => 3,
+            'op_apartado' => 2,
         ];
         
         SeminuevosVenta::where('id', $request->id)->update($data);

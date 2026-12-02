@@ -13,12 +13,7 @@
 <body>
 
   <style>
-    /* detalle-auto.css */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -27,14 +22,7 @@
       padding: 20px;
     }
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    
 
 
     .vehicle-container {
@@ -277,47 +265,7 @@
       justify-content: center;
     }
 
-    /* Caja Trade-in */
-    .trade-box {
-      background-color: #f8fafc;
-      border: 1px solid #eef2f6;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-
-    .trade-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .trade-title {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #1f2937;
-    }
-
-    .quote-btn {
-      background-color: #eef4ff;
-      color: #2563eb;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .trade-desc {
-      font-size: 0.76rem;
-      color: #6b7280;
-    }
-
+    
     /* Botón Principal */
     .back-btn {
       width: 10%;
@@ -361,46 +309,7 @@
       text-decoration: underline;
     }
 
-    /* Pie de ficha técnica */
-    .specs-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 4px 0;
-    }
-
-    .spec-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .spec-label {
-      font-size: 0.75rem;
-      color: #6b7280;
-    }
-
-    .spec-value {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #111827;
-    }
-
-    .more-specs-btn {
-      background: none;
-      border: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #374151;
-      cursor: pointer;
-    }
-
-    .more-specs-btn i {
-      color: #2563eb;
-    }
+    
 
     /* Responsivo */
     @media (max-width: 960px) {
@@ -1038,96 +947,7 @@
 
 </body>
 
-<footer class="site-footer">
-  <div class="footer-container">
 
-    <!-- Fila superior: 4 columnas -->
-    <div class="footer-grid">
-
-      <!-- Columna 1: Marca y descripción -->
-      <div class="footer-brand">
-        <a href="#" class="footer-logo">
-          <!-- Puedes reemplazar este span por tu <img> del logo en blanco -->
-          <i class="fa-solid fa-car-side"></i>
-          <span>Jet Van</span>
-        </a>
-        <p class="footer-desc">
-          Compra, vende o financia tu próximo auto con total seguridad, garantía mecánica y atención personalizada en
-          cada paso.
-        </p>
-        <div class="social-links">
-          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-      </div>
-
-      <!-- Columna 2: Navegación -->
-      <div class="footer-col">
-        <h3>Explorar</h3>
-        <ul>
-          <li><a href="#">Catálogo de autos</a></li>
-          <li><a href="#">Seminuevos certificados</a></li>
-          <li><a href="#">Vende o cambia tu auto</a></li>
-          <li><a href="#">Simulador de crédito</a></li>
-          <li><a href="#">Agendar servicio</a></li>
-        </ul>
-      </div>
-
-      <!-- Columna 3: Empresa -->
-      <div class="footer-col">
-        <h3>Empresa</h3>
-        <ul>
-          <li><a href="#">Sobre nosotros</a></li>
-          <li><a href="#">Sucursales y sedes</a></li>
-          <li><a href="#">Preguntas frecuentes</a></li>
-          <li><a href="#">Blog automotriz</a></li>
-          <li><a href="#">Contacto</a></li>
-        </ul>
-      </div>
-
-      <!-- Columna 4: Contacto y Horarios -->
-      <div class="footer-col">
-        <h3>Contacto</h3>
-        <ul class="contact-list">
-          <li>
-            <i class="fa-solid fa-location-dot"></i>
-            <span>Av. Vallarta 4520, Guadalajara, Jal.</span>
-          </li>
-          <li>
-            <i class="fa-solid fa-phone"></i>
-            <span>33 1234 5678</span>
-          </li>
-          <li>
-            <i class="fa-solid fa-envelope"></i>
-            <span>contacto@jetvan.com.mx</span>
-          </li>
-          <li>
-            <i class="fa-regular fa-clock"></i>
-            <span>Lun - Sáb: 9:00 AM - 7:00 PM</span>
-          </li>
-        </ul>
-      </div>
-
-    </div>
-
-    <!-- Línea divisoria -->
-    <hr class="footer-divider">
-
-    <!-- Barra inferior: Copyright y legales -->
-    <div class="footer-bottom">
-      <p class="copyright">© 2026 Jet Van. Todos los derechos reservados.</p>
-      <div class="legal-links">
-        <a href="#">Aviso de privacidad</a>
-        <a href="#">Términos y condiciones</a>
-        <a href="#">Política de cookies</a>
-      </div>
-    </div>
-
-  </div>
-</footer>
 
 <script>
   function toggleSpecs() {
