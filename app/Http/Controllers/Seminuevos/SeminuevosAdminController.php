@@ -257,7 +257,7 @@ class SeminuevosAdminController extends Controller
 
         return response($pdf, 200)
             ->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'inline; filename="Resguardo.pdf"'); 
+            ->header('Content-Disposition', 'inline; filename="Seminuevo-'.$unidad->serie.'.pdf"'); 
     }
 
     // V  E H I C U L O S   A P A R T A D O S   apartados______________________________________________

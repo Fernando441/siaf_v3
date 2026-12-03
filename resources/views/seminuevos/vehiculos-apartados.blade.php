@@ -5,33 +5,40 @@
 @endsection
 
 @push('scripts')
-  <script src="{{ asset('js/seminuevos/CatalogoSeminuevos.js') }}"></script>
-  <script>
-    $(".modal-pdf").on('click', function () {
-      var path = $(this).attr('rel-path');
-      var modal = $("#exampleModalSizeSm");
-      var object_pdf = $("#modal-body");
-      var content = `<object id="object_pdf" type="application/pdf" data="`+path+`" width="100%" height="500" style="height: 85vh;">No Support</object>`;
-      object_pdf.html(content);
-      modal.modal("show");
-    });
-  </script>
+    <script src="{{ asset('js/seminuevos/CatalogoSeminuevos.js') }}"></script>
+    <script>
+        $(".modal-pdf").on('click', function () {
+            var path = $(this).attr('rel-path');
+            var modal = $("#exampleModalSizeSm");
+            var object_pdf = $("#modal-body");
+            var content = `<object id="object_pdf" type="application/pdf" data="`+path+`" width="100%" height="500" style="height: 85vh;">No Support</object>`;
+            object_pdf.html(content);
+            modal.modal("show");
+        });
+    </script>
 @endpush
 
 @section('content')
     <style>
         .monto_venta_publico{
             font-size: 14px;
-            font-weight:bold;
-            background-color: #5bff52;
+            color: #000;
+            display: inline-flex;
+            flex-direction: column;
+            background: #c0ffd8;
+            padding: 8px 12px;
+            border-radius: 8px;
         }
 
         .monto_venta_cliente{
             font-size: 14px;
-            font-weight:bold;
-            background-color: #5bff52;
+            color: #000;
+            display: inline-flex;
+            flex-direction: column;
+            background: #c0ffd8;
+            padding: 8px 12px;
+            border-radius: 8px;
         }
-
     </style>
     
 
@@ -160,17 +167,17 @@
     <!--end::List-->
 </div>
 
- <form method="post" id="cli_act_form" action="{{ route('cliente.activarcliente') }}" enctype="multipart/form-data">
-    @csrf
-    <input type="hidden" name="id" id="id_cli_act" value="">
-  </form> 
+    <form method="post" id="cli_act_form" action="{{ route('cliente.activarcliente') }}" enctype="multipart/form-data">
+        @csrf
+        <input type="hidden" name="id" id="id_cli_act" value="">
+    </form> 
 
     <div class="modal fade" id="exampleModalSizeSm" tabindex="-1" role="dialog" aria-labelledby="exampleModalSizeSm"
         aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Resguardo</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">Seminuevo</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <i aria-hidden="true" class="ki ki-close"></i>
                     </button>

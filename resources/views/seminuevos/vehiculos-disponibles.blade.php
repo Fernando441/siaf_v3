@@ -24,14 +24,22 @@
     <style>
         .monto_venta_publico{
             font-size: 14px;
-            font-weight:bold;
-            background-color: #5bff52;
+            color: #000;
+            display: inline-flex;
+            flex-direction: column;
+            background: #c0ffd8;
+            padding: 8px 12px;
+            border-radius: 8px;
         }
 
         .monto_venta_cliente{
             font-size: 14px;
-            font-weight:bold;
-            background-color: #5bff52;
+            color: #000;
+            display: inline-flex;
+            flex-direction: column;
+            background: #c0ffd8;
+            padding: 8px 12px;
+            border-radius: 8px;
         }
 
     </style>
@@ -378,7 +386,7 @@
                                                <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
                                                         <i class="far fa-file-pdf"></i>
                                                 </button>
-                                                
+
                                                 <a href="{{ route('seminuevos.vervehiculoseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
 
                                                 <a href="{{ route('seminuevos.editarvehiculo',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
@@ -432,7 +440,7 @@
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Resguardo</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">Seminuevo</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <i aria-hidden="true" class="ki ki-close"></i>
                     </button>
