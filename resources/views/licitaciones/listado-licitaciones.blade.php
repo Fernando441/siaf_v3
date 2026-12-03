@@ -4,6 +4,16 @@
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}" />
     <script src="{{ asset('js/licitaciones/GraficasLicitaciones.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    $(".modal-pdf").on('click', function () {
+      var path = $(this).attr('rel-path');
+      var modal = $("#exampleModalSizeSm");
+      var object_pdf = $("#modal-body");
+      var content = `<object id="object_pdf" type="application/pdf" data="`+path+`" width="100%" height="500" style="height: 85vh;">No Support</object>`;
+      object_pdf.html(content);
+      modal.modal("show");
+    });
+  </script>
 @endpush
 @section('title')
     Listado de concursos
@@ -396,6 +406,30 @@
             </div>
         </div>
         <!--end::List-->
+    </div>
+
+
+    <div class="modal fade" id="exampleModalSizeSm" tabindex="-1" role="dialog" aria-labelledby="exampleModalSizeSm"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Resguardo</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i aria-hidden="true" class="ki ki-close"></i>
+                    </button>
+                </div>
+                <div id="modal-body" class="modal-body">
+                    
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn btn-secondary font-weight-bold" data-dismiss="modal"><i
+                            class="la la-times"></i>Cerrar</button>
+                     
+                </div>
+            </div>
+        </div>
     </div>
 
 @endsection

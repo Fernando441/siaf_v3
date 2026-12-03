@@ -1652,7 +1652,6 @@ class LicitacionController extends Controller
         $info = Licitacion::findOrFail($licitacion);
         $documentos = DocumentoLicitacion::where('id_licitacion', $licitacion)->get();
         $publicacion = PublicacionLicitacion::where('status_delete', 1)->get();
-
         $tipo_documento = TipoDocumentoLicitacion::where('id_status_delete', 1)->get();
         $cliente = Cliente::where('id_cliente', $info->cliente)->first();
         $tipo_contratacion = TipoContratacion::find($info->contratacion);
@@ -1678,31 +1677,58 @@ class LicitacionController extends Controller
             'sm.motor',
             'st.transmision'
         )
-            ->leftjoin("segmentos as sg", "sg.id", "licitacion_proposicion_economica.segmento_id")
-            ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "sg.tipo_vehiculo_id")
-            ->leftjoin("segmento_carroceria as sc", "sc.id", "sg.carroceria_id")
-            ->leftjoin("segmento_motor as sm", "sm.id", "sg.motor_id")
-            ->leftjoin("segmento_transmision as st", "st.id", "sg.transmision_id")
+            ->leftJoin("segmentos as sg", "sg.id", "licitacion_proposicion_economica.segmento_id")
+            ->leftJoin("segmento_tipo_vehiculo as tv", "tv.id", "sg.tipo_vehiculo_id")
+            ->leftJoin("segmento_carroceria as sc", "sc.id", "sg.carroceria_id")
+            ->leftJoin("segmento_motor as sm", "sm.id", "sg.motor_id")
+            ->leftJoin("segmento_transmision as st", "st.id", "sg.transmision_id")
             ->where("licitacion_proposicion_economica.licitacion_id", $licitacion)
             ->get();
 
-        $header = view('licitaciones.ver-licitaciones-pdf-header', compact('info'))->render();
-        $footer = view('licitaciones.ver-licitaciones-pdf-footer')->render();
-        $body = view('licitaciones.ver-licitaciones-pdf-body', compact('info', 'cliente', 'tipo_contratacion', 'publicacion', 'segmento'))->render();
+        // Generar vistas HTML
+        $header = view('licitaciones.ver-licitaciones-pdf-header',compact('info'))->render();
+        $footer = view( 'licitaciones.ver-licitaciones-pdf-footer')->render();
+        $body = view('licitaciones.ver-licitaciones-pdf-body',compact('info','cliente','tipo_contratacion','publicacion','segmento'))->render();
 
-        $path = public_path() . '/theme/assets/media/logos/logojetvan-pdf.png';
+        // Ruta del logotipo
+        $path = public_path('theme/assets/media/logos/logojetvan-pdf.png');
+        // Crear directorio temporal
+        $tempDir = storage_path('app/mpdf-temp');
 
-        $mpdf = new Mpdf(['format' => [216, 340]]);
+        if (!file_exists($tempDir)) {
+            mkdir($tempDir, 0775, true);
+        }
+
+        // Configuración mPDF
+        $mpdf = new Mpdf([
+            'format' => [216, 340],
+            'tempDir' => $tempDir
+        ]);
+
         $mpdf->SetDisplayMode('fullpage');
+
         $mpdf->setAutoTopMargin = 'stretch';
         $mpdf->setAutoBottomMargin = 'stretch';
-        $mpdf->SetHTMLHeader($header);
-        $mpdf->SetFooter($footer);
-        $mpdf->WriteHTML($body);
+
+        // Cargar logotipo antes de procesar las vistas
         if (File::exists($path)) {
             $mpdf->imageVars['logo'] = File::get($path);
         }
-        $mpdf->Output();
+
+        // Encabezado y pie de página
+        $mpdf->SetHTMLHeader($header);
+        $mpdf->SetHTMLFooter($footer);
+
+        // Generar PDF
+        $mpdf->WriteHTML($body);
+
+        // Devolver PDF al navegador
+        $pdf = $mpdf->Output('', 'S');
+
+        return response($pdf, 200)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="licitacion.pdf"');
+
 
     }
 

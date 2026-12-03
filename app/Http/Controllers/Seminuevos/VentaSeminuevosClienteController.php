@@ -27,6 +27,7 @@ use App\Models\Unidad\UnidadFotografia;
 use App\Models\Seminuevos\SeminuevosEstatus;
 use App\Models\Seminuevos\SeminuevosVenta;
 use App\Models\Seminuevos\SeminuevosVentaFotografia;
+use App\Models\Seminuevos\SeminuevosContacto;
 
 use Mpdf\Mpdf;
 use Mpdf\Output\Destination;
@@ -44,7 +45,8 @@ class VentaSeminuevosClienteController extends Controller
             'CatalogoUnidades',
             'contacto',
             'nosotros',
-            'unidadventa'
+            'unidadventa',
+            'VerUnidad'
         ]);
 
         $this->folio = $folio;
@@ -57,18 +59,17 @@ class VentaSeminuevosClienteController extends Controller
     public function CatalogoUnidades()
     {
         $catalogo_unidades = SeminuevosVenta::where('seminuevos_venta_estatus_id', 2)->get();
-        //dd($catalogo_unidades);
+
         return view('seminuevos.catalogo-unidades', compact('catalogo_unidades'));
     }
     public function VerUnidad($id)
     {
         $ver_unidad = SeminuevosVenta::findOrFail($id);
-        //dd($ver_unidad);
+
         return view('seminuevos.ver-unidad',compact('ver_unidad'));
     }
     public function GuardarFormulario(Request $request)
     {
-        //dd($request);
         $data = [
             'nombre_cliente' =>$request->nombreCompleto,
             'correo_cliente' =>$request->correoElectronico,

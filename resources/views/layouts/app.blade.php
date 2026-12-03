@@ -1445,7 +1445,7 @@
                                 @endif
 
                                 {{-- INIT: DIRECCIÓN DE SEMINUEVOS --}}
-                                @if (in_array("131", Session::get('permisos')) || in_array("139", Session::get('permisos')) || in_array("365", Session::get('permisos')))
+                                @if (in_array("395", Session::get('permisos')) || in_array("396", Session::get('permisos')) || in_array("397", Session::get('permisos'))|| in_array("399", Session::get('permisos'))|| in_array("399", Session::get('permisos'))|| in_array("400", Session::get('permisos'))|| in_array("401", Session::get('permisos'))|| in_array("402", Session::get('permisos'))  )
                                     <li class="menu-item menu-item-submenu" aria-haspopup="true" data-menu-toggle="hover"
                                         id="menuDireccionSeminuevos">
                                         <a href="javascript:;" class="menu-link menu-toggle">
@@ -1456,7 +1456,7 @@
                                         <div class="menu-submenu">
                                             <i class="menu-arrow"></i>
                                             <ul class="menu-subnav">
-                                                @if (in_array("9", Session::get('permisos')))
+                                                @if (in_array("395", Session::get('permisos')))
                                                     <li class="menu-item" aria-haspopup="true"
                                                         id="menuDireccionSeminuevos_disponibles">
                                                         <a href="{{ route('seminuevos.vehiculosdisponibles') }}" class="menu-link">
@@ -1467,6 +1467,7 @@
                                                         </a>
                                                     </li>
                                                 @endif
+
                                                 @php
                                                     $notificaciones = \App\Models\Seminuevos\SeminuevosVenta::where('seminuevos_venta_estatus_id', 3)
                                                         ->get();
@@ -1474,40 +1475,43 @@
                                                     $apartados = $notificaciones->count();
                                                 @endphp
 
-                                                <li class="menu-item" aria-haspopup="true"
-                                                    id="_menuDireccionSeminuevos_partado">
-                                                    <a href="{{ route('seminuevos.vehiculosapartados') }}"
-                                                        class="menu-link">
-                                                        <i class="menu-bullet menu-bullet-dot">
-                                                            <span></span>
-                                                        </i>
-                                                        <span class="menu-text">Vehículos apartados</span>@if ($apartados > 0) <span class="label font-weight-bold label-outline-danger label-inline"> {{ $apartados }}
-                                                </span>
-                                            @endif
+                                                @if (in_array("398", Session::get('permisos')))
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="_menuDireccionSeminuevos_partado">
+                                                        <a href="{{ route('seminuevos.vehiculosapartados') }}"
+                                                            class="menu-link">
+                                                            <i class="menu-bullet menu-bullet-dot">
+                                                                <span></span>
+                                                            </i>
+                                                            <span class="menu-text">Vehículos apartados</span>@if ($apartados > 0) <span class="label font-weight-bold label-outline-danger label-inline"> {{ $apartados }}
+                                                            </span>@endif
+                                                        </a>
+                                                    </li>
+                                                @endif
 
-                                                    </a>
-                                                </li>
+                                                @if (in_array("400", Session::get('permisos')))
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="menuDireccionSeminuevos_venta">
+                                                        <a href="{{ route('seminuevos.vehiculosvendidos') }}" class="menu-link">
+                                                            <i class="menu-bullet menu-bullet-dot">
+                                                                <span></span>
+                                                            </i>
+                                                            <span class="menu-text">Vehículos vendidos</span>
+                                                        </a>
+                                                    </li>
+                                                @endif
 
-                                                <li class="menu-item" aria-haspopup="true"
-                                                    id="menuDireccionSeminuevos_venta">
-                                                    <a href="{{ route('seminuevos.vehiculosvendidos') }}" class="menu-link">
-                                                        <i class="menu-bullet menu-bullet-dot">
-                                                            <span></span>
-                                                        </i>
-                                                        <span class="menu-text">Vehículos vendidos</span>
-                                                    </a>
-                                                </li>
-
+                                                @if (in_array("402", Session::get('permisos')))
                                                 <li class="menu-item" aria-haspopup="true"
                                                     id="menuDireccionSeminuevos_contacto">
-                                                    <a href="" class="menu-link">
+                                                    <a href="{{ route('seminuevos.listadocontacto') }}" class="menu-link">
                                                         <i class="menu-bullet menu-bullet-dot">
                                                             <span></span>
                                                         </i>
                                                         <span class="menu-text">Contacto</span>
                                                     </a>
                                                 </li>
-
+                                                @endif
                                             </ul>
                                         </div>
                                     </li>

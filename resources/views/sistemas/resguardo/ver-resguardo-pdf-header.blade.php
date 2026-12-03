@@ -1,6 +1,6 @@
 <table width="100%" style="vertical-align: top; border: 1px;">
     <tr>
-        <td   rowspan="2" ><img id="img"  align="left" style="" src="var:logo"/></td>
+        <td   rowspan="2" ><img id="img"  align="left" style="" width="200" src="{{ asset('theme/assets/media/logos/LogoJetVan-sin-fondo.png') }}"/></td>
         <td   align="right" style="text-align: center;font-weight: bold;">
             <p style="font-size: 10px;" >&nbsp;</p><br>
             <p  style="font-size: 13px;" >JET VAN CAR RENTAL S.A. DE C.V.</p><br>

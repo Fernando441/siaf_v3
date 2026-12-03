@@ -1133,6 +1133,10 @@ var Principal = (function () {
                     activeMenuGerenciaSeminuevos();
                     $("#menuDireccionSeminuevos_venta").addClass("menu-item-active");
                     break;
+                case "seminuevos.listadocontacto":
+                    activeMenuGerenciaSeminuevos();
+                    $("#menuDireccionSeminuevos_contacto").addClass("menu-item-active");
+                    break;
                 
             }
         }

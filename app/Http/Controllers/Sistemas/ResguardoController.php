@@ -43,6 +43,8 @@ class ResguardoController extends Controller
     {
         $resguardo = Resguardo::where('id_status_delete', 1)->get();
 
+
+
         return view('sistemas.resguardo.catalogo-resguardos', compact('resguardo'));
     }
 
@@ -280,36 +282,55 @@ class ResguardoController extends Controller
     {
 
         $resguardo = Resguardo::where('id', $id_resguardo)->first();
-        $user_resguardo = User::where('id', $resguardo->user_resguardo)->first();
-        // $equipos_asignados = ResguardoEquipo::where('resguardo_id', $id_resguardo)->get();
 
-        $equipos_asignados = ResguardoEquipo::select(
-            'resguardo_equipo.id', 'iec.no_serie', 'iec.no_folio as folio', 'iec.marca', 'iec.modelo', 'iec.descripcion', 'ite.tipo_equipo'
-        )
-        ->leftjoin("inventario_equipo_computo as iec", "iec.id", "resguardo_equipo.computo_id") 
-        ->leftjoin("inventario_tipo_equipo as ite", "ite.id", "iec.tipo_equipo_id")
-        ->where("resguardo_equipo.resguardo_id", $id_resguardo)
+        if (!$resguardo) {
+            abort(404, 'No se encontró el resguardo');
+        }
+
+        $user_resguardo = User::where('id', $resguardo->user_resguardo)->first();
+
+        $equipos_asignados = ResguardoEquipo::select('resguardo_equipo.id','iec.no_serie','iec.no_folio as folio','iec.marca','iec.modelo','iec.descripcion','ite.tipo_equipo')
+        ->leftJoin('inventario_equipo_computo as iec', 'iec.id', '=', 'resguardo_equipo.computo_id')
+        ->leftJoin('inventario_tipo_equipo as ite', 'ite.id', '=', 'iec.tipo_equipo_id')
+        ->where('resguardo_equipo.resguardo_id', $id_resguardo)
         ->get();
 
-
-
+        // Generar HTML
         $header = view('sistemas.resguardo.ver-resguardo-pdf-header')->render();
         $footer = view('sistemas.resguardo.ver-resguardo-pdf-footer')->render();
-        $body = view('sistemas.resguardo.ver-resguardo-pdf-body', compact('resguardo', 'user_resguardo', 'equipos_asignados'))->render();
+        $body = view( 'sistemas.resguardo.ver-resguardo-pdf-body', compact('resguardo', 'user_resguardo', 'equipos_asignados'))->render();
 
-        $path = public_path() . '/theme/assets/media/logos/logojetvan-pdf.png';
-        
-        $mpdf = new Mpdf(['format' => [216, 340]]);
+        // Crear mPDF
+        $mpdf = new Mpdf([
+            'format' => [216, 340],
+            'tempDir' => storage_path('app/mpdf-temp')
+        ]);
+
         $mpdf->SetDisplayMode('fullpage');
+
         $mpdf->setAutoTopMargin = 'stretch';
         $mpdf->setAutoBottomMargin = 'stretch';
-        $mpdf->SetHTMLHeader($header);
-        $mpdf->SetFooter($footer);
-        $mpdf->WriteHTML($body);
-        if(File::exists($path)) {
+
+        // Cargar logotipo ANTES de generar el HTML
+        $path = public_path('theme/assets/media/logos/logojetvan-pdf.png');
+
+        if (File::exists($path)) {
             $mpdf->imageVars['logo'] = File::get($path);
         }
-        $mpdf->Output();    
+
+        // Encabezado y pie de página
+        $mpdf->SetHTMLHeader($header);
+        $mpdf->SetHTMLFooter($footer);
+
+        // Generar contenido
+        $mpdf->WriteHTML($body);
+
+        // Entregar PDF a Laravel
+        $pdf = $mpdf->Output('', 'S');
+
+        return response($pdf, 200)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="Resguardo.pdf"'); 
 
     }
 

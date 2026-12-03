@@ -1567,3 +1567,10 @@
 		$("#all_sistemas").click(function(){
 			($(this).is(":checked") ? $('.inventario_check').prop("checked", true) :    $('.inventario_check').prop("checked", false))
 		});
+
+
+// M O D U L O   D E  D I R E C C I O N   D E  S E M I N U E V O S
+		
+		$("#all_seminuevos").click(function(){
+			($(this).is(":checked") ? $('.seminuevos_check').prop("checked", true) :    $('.seminuevos_check').prop("checked", false))
+		});

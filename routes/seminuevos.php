@@ -40,6 +40,7 @@ Route::post('/catalogo-unidad-apartado-facturacion-guardar', [App\Http\Controlle
 	Route::post('/delete-evidencia-seminuevo', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'deleteevidenciasem'])->name('seminuevos.deleteevidenciasem');
 	Route::post('/delete-fotografia-seminuevo', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'deletefotoseminuevo'])->name('seminuevos.deletefotoseminuevo');
 	Route::get('/ver-vehiculo-disponible/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vervehiculoseminuevo'])->name('seminuevos.vervehiculoseminuevo');
+	Route::get('/ver-pdf-seminuevo/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'pdfseminuevo'])->name('seminuevos.pdfseminuevo');
 
 
 	// V E H I C U L O S  A P A R T A D O S
@@ -55,3 +56,5 @@ Route::post('/catalogo-unidad-apartado-facturacion-guardar', [App\Http\Controlle
 	Route::get('/editar-vehiculo-vendido/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editarvehiculovendido'])->name('seminuevos.editarvehiculovendido');
 	Route::post('/edit-vehiculo-vendido', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editvehiculovendido'])->name('seminuevos.editvehiculovendido');
 
+	// C O N T A C T O
+	Route::get('/catalogo-contacto', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'listadocontacto'])->name('seminuevos.listadocontacto');

@@ -808,7 +808,7 @@
         <div class="price-box cash-box">
           <div class="price-header">
             <div class="price-amount">
-              <span class="currency">$</span>{{$ver_unidad->precio_publico}}<sup class="asterisk"></sup>
+              <span class="currency">$</span>{{  number_format($ver_unidad->precio_publico, 2, '.', ',') }}<sup class="asterisk"></sup>
               {{-- <i class="fa-solid fa-circle-info info-icon"></i> --}}
             </div>
             <span class="price-label">Precio de contado</span>

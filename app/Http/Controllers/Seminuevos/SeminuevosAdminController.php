@@ -28,6 +28,7 @@ use App\Models\Seminuevos\SeminuevosVenta;
 use App\Models\Seminuevos\SeminuevosEvidenciaPago;
 use App\Models\Seminuevos\SeminuevosTipoPago;
 use App\Models\Seminuevos\SeminuevosVentaFotografia;
+use App\Models\Seminuevos\SeminuevosContacto;
 
 use Mpdf\Mpdf;
 use Mpdf\Output\Destination;
@@ -216,6 +217,47 @@ class SeminuevosAdminController extends Controller
         $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
 
         return view('seminuevos.ver-vehiculo-disponible', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));        
+    }
+
+    public function pdfseminuevo($id_unidad)
+    {
+        $unidad = SeminuevosVenta::where('id', $id_unidad)->first();
+        // Generar HTML
+        $header = view('seminuevos.ver-seminuevo-pdf-header')->render();
+        $footer = view('seminuevos.ver-seminuevo-pdf-footer')->render();
+        $body = view( 'seminuevos.ver-seminuevo-pdf-body', compact('unidad'))->render();
+
+        // Crear mPDF
+        $mpdf = new Mpdf([
+            'format' => [216, 340],
+            'tempDir' => storage_path('app/mpdf-temp')
+        ]);
+
+        $mpdf->SetDisplayMode('fullpage');
+
+        $mpdf->setAutoTopMargin = 'stretch';
+        $mpdf->setAutoBottomMargin = 'stretch';
+
+        // Cargar logotipo ANTES de generar el HTML
+        $path = public_path('theme/assets/media/logos/logojetvan-pdf.png');
+
+        if (File::exists($path)) {
+            $mpdf->imageVars['logo'] = File::get($path);
+        }
+
+        // Encabezado y pie de página
+        $mpdf->SetHTMLHeader($header);
+        $mpdf->SetHTMLFooter($footer);
+
+        // Generar contenido
+        $mpdf->WriteHTML($body);
+
+        // Entregar PDF a Laravel
+        $pdf = $mpdf->Output('', 'S');
+
+        return response($pdf, 200)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="Resguardo.pdf"'); 
     }
 
     // V  E H I C U L O S   A P A R T A D O S   apartados______________________________________________
@@ -462,4 +504,13 @@ class SeminuevosAdminController extends Controller
         return redirect()->route('seminuevos.vehiculosvendidos');         
     }
 
+
+    //  C O N T A C T O    ___________________________________________________________________________
+
+    public function listadocontacto()
+    {
+        $contacto = SeminuevosContacto::get();
+        
+        return view('seminuevos.listado-contacto', compact('contacto'));        
+    }
 }
