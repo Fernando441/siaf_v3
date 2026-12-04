@@ -114,33 +114,22 @@
                 </tr>
             </thead>
             <tbody>
-
-
                 <tr>
                     <td ><p style="font-size: 15px; font-weight: bold;" >SERIE: {{ $unidad->serie }}</p></td>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >VEHICULO: {{ $unidad->vehiculo }}</p>
-                    </td>
+                    <td ><p style="font-size: 15px; font-weight: bold;" >VEHICULO: {{ $unidad->vehiculo }}</p></td>
                 </tr>
                 <tr>
                     <td ><p style="font-size: 15px; font-weight: bold;" >MODELO: {{ $unidad->modelo }}</p> </td>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >PLACAS: {{ $unidad->placas }}</p>
-                    </td>
+                    <td ><p style="font-size: 15px; font-weight: bold;" >PLACAS: {{ $unidad->placas }}</p></td>
                 </tr>
                 <tr>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >TRANSMISION: {{ $unidad->transmision }}</p>
-                    </td>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >ESTADO: {{ $unidad->estado }}</p>
-                    </td>
+                    <td ><p style="font-size: 15px; font-weight: bold;" >TRANSMISION: {{ $unidad->transmision }}</p></td>
+                    <td ><p style="font-size: 15px; font-weight: bold;" >ESTADO: {{ $unidad->estado }}</p></td>
                 </tr>
                 <tr>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >CONTRATO: {{ $unidad->contrato }}</p>
-                    </td>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >CONTRATO ATC.: {{ $unidad->contrato_act }}</p>
-                    </td>
-
+                    <td ><p style="font-size: 15px; font-weight: bold;" >CONTRATO: {{ $unidad->contrato }}</p></td>
+                    <td ><p style="font-size: 15px; font-weight: bold;" >CONTRATO ATC.: {{ $unidad->contrato_act }}</p></td>
                 </tr>    
-
- 
 
             </tbody>
         </table>
@@ -161,17 +150,8 @@
                     <td><strong>FECHA DE APARTADO</strong></td>
                     {{-- <td><strong>Modelo</strong></td> --}}
                 </tr>
-
-             
             </tbody>
         </table>
-
-
-
-
-
- 
-
 
 </body>
 
