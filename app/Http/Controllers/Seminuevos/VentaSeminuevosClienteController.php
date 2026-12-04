@@ -46,7 +46,8 @@ class VentaSeminuevosClienteController extends Controller
             'contacto',
             'nosotros',
             'unidadventa',
-            'VerUnidad'
+            'VerUnidad',
+            'GuardarFormulario'
         ]);
 
         $this->folio = $folio;
