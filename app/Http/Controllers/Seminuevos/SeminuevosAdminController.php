@@ -37,6 +37,10 @@ use Illuminate\Support\Facades\File;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\UnidadesSeminuevasImport;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NotificacionSeminuevos;
+use Illuminate\Support\Facades\Log;
+
 class SeminuevosAdminController extends Controller
 {
     protected $folio;
@@ -333,6 +337,7 @@ class SeminuevosAdminController extends Controller
             'telefono_cliente' => $request->telefono_cliente,
             'fecha_apartado' => $request->fecha_apartado,
             'op_apartado' => $request->op_apartado,
+            'estatus_pago'=> 0,
             'fecha_pago' => $request->fecha_pago,
             'iduserUpdated' =>auth()->user()->id,
             'updated_at' =>date('Y-m-d H:i:s')
@@ -382,6 +387,37 @@ class SeminuevosAdminController extends Controller
         session()->flash('success', 'La información se modifico correctamente');
         return redirect()->route('seminuevos.vehiculosapartados');        
     }
+
+
+    public function senmailapartado(Request $request)
+    {
+      
+        $unidad = SeminuevosVenta::where('id', $request->id)->first();
+        
+        Log::info('ENTRO AL METODO ENVIAR CORREO');
+
+        try {
+
+            Mail::to('fernando.diaz@jetvan.com.mx')
+                ->send(new NotificacionSeminuevos($unidad));
+
+            Log::info('CORREO ENVIADO');
+
+            return redirect()->back()->with('success', 'Correo enviado correctamente');
+
+        } catch (\Throwable $e) {
+
+            Log::error('ERROR AL ENVIAR CORREO: ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Error al enviar correo');
+        }
+
+
+              dd($request);
+
+    }
+
+
 
     // V  E H I C U L O S   V E N D I D O S   vendidos______________________________________________
     public function vehiculosvendidos()
@@ -513,4 +549,22 @@ class SeminuevosAdminController extends Controller
         
         return view('seminuevos.listado-contacto', compact('contacto'));        
     }
+
+
+    public function finalizarproceso(Request $request)
+    {
+        // dd($request);
+        $data_upd = [
+            'estatus_pago'=> 1,
+            'iduserUpdated' =>auth()->user()->id,
+            'updated_at' =>date('Y-m-d H:i:s')
+        ];
+
+        SeminuevosVenta::where('id', $request->id)->update($data_upd);
+
+        session()->flash('success', 'La información se modifico correctamente');
+        return redirect()->route('seminuevos.vehiculosapartados');     
+
+    }
+    
 }

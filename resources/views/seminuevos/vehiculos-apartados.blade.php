@@ -78,6 +78,7 @@
                                     <th>Placas</th>
                                     <th>Estado</th>
                                     <th>Contrato</th>
+                                    <th>Contrato Act.</th>
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
@@ -95,6 +96,7 @@
                                             <td>{{ $unid->placas }}</td>
                                             <td>{{ $unid->estado }}</td>
                                             <td>{{ $unid->contrato }}</td>
+                                            <td>{{ $unid->contrato_act }}</td>
 {{--                                             <td>
                                                 @if($unid->seminuevos_venta_estatus_id == 1)
                                                     Venta Cliente
@@ -121,6 +123,11 @@
                                             </td>
 
                                             <td class="text-center">
+                                                {{-- <meta name="csrf-token" content="{{ csrf_token() }}"> --}}
+                                                <button type="button" id="btnEnviarCorreo" data-id="{{ $unid->id }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon">
+                                                    <i class="flaticon-mail"></i>
+                                                </button>
+
                                                <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
                                                         <i class="far fa-file-pdf"></i>
                                                 </button>
@@ -142,6 +149,7 @@
                                     <th>Placas</th>
                                     <th>Estado</th>
                                     <th>Contrato</th>
+                                    <th>Contrato Act.</th>
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
@@ -167,9 +175,9 @@
     <!--end::List-->
 </div>
 
-    <form method="post" id="cli_act_form" action="{{ route('cliente.activarcliente') }}" enctype="multipart/form-data">
+    <form method="post" id="send_mail" action="{{ route('seminuevos.senmailapartado') }}" enctype="multipart/form-data">
         @csrf
-        <input type="hidden" name="id" id="id_cli_act" value="">
+        <input type="hidden" name="id" id="id_email" value="">
     </form> 
 
     <div class="modal fade" id="exampleModalSizeSm" tabindex="-1" role="dialog" aria-labelledby="exampleModalSizeSm"

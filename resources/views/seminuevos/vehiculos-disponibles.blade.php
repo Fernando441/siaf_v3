@@ -340,6 +340,7 @@
                                     <th>Placas</th>
                                     <th>Estado</th>
                                     <th>Contrato</th>
+                                    <th>Contrato Act.</th>
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
@@ -357,6 +358,7 @@
                                             <td>{{ $unid->placas }}</td>
                                             <td>{{ $unid->estado }}</td>
                                             <td>{{ $unid->contrato }}</td>
+                                            <td>{{ $unid->contrato_act }}</td>
 {{--                                             <td>
                                                 @if($unid->seminuevos_venta_estatus_id == 1)
                                                     Venta Cliente
@@ -404,6 +406,7 @@
                                     <th>Placas</th>
                                     <th>Estado</th>
                                     <th>Contrato</th>
+                                    <th>Contrato Act.</th>
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
