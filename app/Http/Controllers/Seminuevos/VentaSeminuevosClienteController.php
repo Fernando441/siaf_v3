@@ -47,7 +47,9 @@ class VentaSeminuevosClienteController extends Controller
             'nosotros',
             'unidadventa',
             'VerUnidad',
-            'GuardarFormulario'
+            'GuardarFormulario',
+            'GuardarContacto',
+            'agradecimiento'
         ]);
 
         $this->folio = $folio;
@@ -81,11 +83,24 @@ class VentaSeminuevosClienteController extends Controller
         ];
         
         SeminuevosVenta::where('id', $request->id)->update($data);
-        return redirect()->route('seminuevos.catalogo-unidades');
+        return redirect()->route('seminuevos.agradecimineto', $request->id);
     }
     public function contacto()
     {
         return view('seminuevos.contacto');
+    }
+    public function GuardarContacto(Request $request)
+    {
+        $data = [
+            'nombre_completo' =>$request->nombreCompleto,
+            'correo_electronico' =>$request->correoElectronico,
+            'telefono' =>$request->telefonoContacto,
+            'mensaje' => $request->mensaje,
+            'created_at' => date('Y-m-d H:i:s')
+        ];
+        //dd($data);
+        SeminuevosContacto::insert($data);
+        return redirect()->route('seminuevos.inicio');
     }
     public function nosotros()
     {
@@ -102,5 +117,12 @@ class VentaSeminuevosClienteController extends Controller
     {
 
         return view('seminuevos.unidad-venta', compact('id'));
+    }
+    public function agradecimiento($id)
+    {
+        $ver_datos = SeminuevosVenta::findOrFail($id);
+        //dd($ver_datos);
+        //return view('seminuevos.ver-unidad',compact('ver_datos'));
+        return view('seminuevos.agradecimineto',compact('ver_datos'));
     }
 }

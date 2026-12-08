@@ -371,25 +371,25 @@
         </section>
 
         <!-- FORMULARIO -->
-        <section class="contact-form">
+        <section class="contact-form" >
             <h2>Envíanos un mensaje</h2>
             <p>
                 Completa el siguiente formulario y nos pondremos
                 en contacto contigo.
             </p>
-            <form action="#" method="POST">
+            <form action="{{ route('seminuevos.guardarContacto') }}" method="post">
                 @csrf
                 <div class="form-group">
                     <label for="nombre">Nombre completo</label>
-                    <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
+                    <input type="text" id="nombreCompleto" name="nombreCompleto" placeholder="Escribe tu nombre" required>
                 </div>
                 <div class="form-group">
                     <label for="correo">Correo electrónico</label>
-                    <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                    <input type="email" id="correoElectronico" name="correoElectronico" placeholder="ejemplo@correo.com" required>
                 </div>
                 <div class="form-group">
                     <label for="telefono">Teléfono</label>
-                    <input type="tel" id="telefono" name="telefono" placeholder="Tu número de teléfono">
+                    <input type="tel" id="telefonoContacto" name="telefonoContacto" placeholder="Tu número de teléfono">
                 </div>
                 <div class="form-group">
                     <label for="mensaje">Mensaje</label>
