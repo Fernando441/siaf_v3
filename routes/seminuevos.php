@@ -3,13 +3,16 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 
 
+//CFE: 0373517
+//SAT: 2472087
 Route::get('/inicio', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'verinicio'])->name('seminuevos.inicio');
 Route::get('/catalogo-unidades', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'CatalogoUnidades'])->name('seminuevos.catalogo-unidades');
 Route::get('/contacto', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'contacto'])->name('seminuevos.contacto');
+Route::post('/guardar-contacto', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'GuardarContacto'])->name('seminuevos.guardarContacto');
 Route::get('/nosotros', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'nosotros'])->name('seminuevos.nosotros');
 Route::get('/ver-unidad/{id}', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'VerUnidad'])->name('seminuevos.ver-unidad');
 Route::post('/guardar-formulario', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'GuardarFormulario'])->name('seminuevos.guardarFormulario');
-
+Route::get('/agradecimineto/{id}', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'agradecimiento'])->name('seminuevos.agradecimineto');
 
 // Listado De unidades
 Route::get('/catalogo-Unidad', [App\Http\Controllers\Unidad\SeminuevosController::class, 'catalogounidad'])->name('seminuevos.catalogo_vehi')->middleware('permission:unidad-list');
