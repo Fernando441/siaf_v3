@@ -2,156 +2,282 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <style type="text/css">
-
-        div {
-                            /*border: 1px solid #000000;*/
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          /* Fuente limpia y estándar para PDF; evita sustituciones raras en servidores */
+          font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
         }
+
         body {
-            font-family:'Helvetica, Arial, sans-serif; font-size: 12px;';
-            font-size: 12px;
-            /*               border: 1px solid black;*/
+          background-color: #f3f4f6;
+          color: #0f172a;
+          padding: 24px;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .layout-root {
+          width: 100%;
+          max-width: 1120px;
+          margin: 0 auto;
+          border-collapse: collapse;
+        }
+
+        .top-cell {
+          vertical-align: top;
+        }
+
+        .top-gap {
+          width: 20px;
+        }
+
+        .row-spacer {
+          height: 20px;
+        }
+
+        /* Tarjetas base */
+        .card-table {
+          width: 100%;
+          border-collapse: separate;
+          border-spacing: 0;
+          background-color: #ffffff;
+          border: 1px solid #d1d5db;
+          border-radius: 10px;
+        }
+
+        /* Estatus */
+        .status-table th {
+          text-align: left;
+          font-size: 13px;
+          font-weight: 600;
+          color: #374151; /* Más oscuro y legible */
+          padding: 18px 22px 12px 22px;
+        }
+
+        .status-table td.status-item {
+          padding: 4px 14px 18px 22px;
+          font-size: 13px;
+          color: #4b5563; /* Oscuro en lugar de gris claro */
+          white-space: nowrap;
+        }
+
+        .status-table td.status-item + td.status-item {
+          padding-left: 6px;
+        }
+
+        .status-table td.status-item.is-active {
+          color: #0f172a;
+          font-weight: 700;
+        }
+
+        .dot {
+          display: inline-block;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          margin-right: 7px;
+          vertical-align: middle;
+        }
+
+        .dot-muted {
+          background-color: #9ca3af;
+        }
+
+        .dot-active {
+          background-color: #16a34a; /* Verde más sólido para mejor contraste en PDF */
+        }
+
+        /* Precios */
+        .price-table th {
+          text-align: left;
+          font-size: 13px;
+          font-weight: 600;
+          color: #374151;
+          padding: 18px 22px 10px 22px;
+        }
+
+        .price-table td.price-value {
+          padding: 0 22px 18px 22px;
+          font-size: 22px;
+          font-weight: 700;
+          color: #090d16;
+          white-space: nowrap;
+        }
+
+        /* Tabla de datos en 4 columnas */
+        .specs-table {
+          table-layout: fixed;
+        }
+
+        .specs-table thead th {
+          text-align: left;
+          font-size: 14px;
+          font-weight: 700;
+          color: #111827;
+          padding: 18px 24px 12px 24px;
+          border-bottom: 1px solid #e5e7eb;
+        }
+
+        .specs-table tbody td {
+          width: 25%;
+          vertical-align: top;
+          padding: 18px 24px;
+          border-bottom: 1px solid #e5e7eb;
+        }
+
+        .specs-table tbody tr:last-child td {
+          border-bottom: none;
+          padding-bottom: 22px;
+        }
+
+        .spec-label {
+          display: block;
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #374151; /* Antes era gris claro (#8b92a0) */
+          margin-bottom: 6px;
+        }
+
+        .spec-value {
+          display: block;
+          font-size: 14px;
+          font-weight: 700;
+          color: #090d16; /* Negro profundo */
+          line-height: 1.35;
+          overflow-wrap: anywhere;
         }
 
 
-
-        #divDatos div {
-            padding-bottom: 7px;
-        }
-        #div-pie p {
-            margin: 0px auto auto 200px;
-            text-align: right;
-            font-size: 70%;
-        }
-
-        .table {
-            /*width: 100%;*/
-            margin-bottom: 0.9rem;
-            background-color: rgba(0,0,0,0);
-        }
-        table {
-            border-collapse: collapse;
-            page-break-inside: avoid;
-        }
-        thead {
-            display: table-header-group;
-            vertical-align: middle;
-            /*border-color: inherit;*/
-        }
-
-        .table thead th {
-            vertical-align: bottom;
-            border-bottom: 2px solid #f4f5f8;
-        }
-
-        .table th {
-            font-weight: 500;
-        }
-
-        .table th, .table td {
-            padding: .75rem;
-            vertical-align: top;
-            border-top: 1px solid #f4f5f8;
-        }
-
-
-        .borde_gris {
-            background: white;
-            border: 1px solid #e7e7ea;
-            padding: 20px;
-        }
-
-        thead th {
-            background: #C4C4C4;
-            color: #000000;
-            border-bottom: 0;
-            border-top: 0;
-        }
-
-        .table thead th {
-            vertical-align: bottom;
-            border-bottom: 2px solid #f4f5f8;
-        }
-        .table th {
-            font-weight: 500;
-        }
-        .table th, .table td {
-            padding: .75rem;
-            vertical-align: top;
-            border-top: 1px solid #e7e7ea;
-        }
-        table tr {
-            page-break-inside: avoid;
-        }
     </style>
 </head>
 
 <body>
 
-        <div class="izquierdab borde_gris row" style="text-align:justify; text-justify:inter-word; margin-top: 100px;">
-            <table width="100%" style="vertical-align: top; border: 1px;">
-                <tr>
-                    <td   align="left" style="text-align: center;font-weight: bold;"> 
-                        <p  style="font-size: 13px;" >NO. FOLIO:</p><br>
+  <table class="layout-root" role="presentation">
+    <tbody>
+      <!-- FILA SUPERIOR: Estatus + Precios -->
+      <tr>
+        <td class="top-cell">
 
-                    </td>
-                    <td   align="right" style="text-align: center;font-weight: bold;">
-                        @if($unidad->op_apartado != 1)
-                            <p  style="font-size: 13px;" >PRECIO: ${{  number_format($unidad->precio_cliente, 2, '.', ',') }}</p><br>
-                        @else
-                            <p  style="font-size: 13px;" >PRECIO:  ${{  number_format($unidad->precio_publico, 2, '.', ',') }}</p><br>
-                        @endif
-                    </td>
-                </tr>
-            </table>
-        </div>
+        </td>
 
-        <br>
+        <td class="top-cell top-gap"></td>
 
-        <table class="table" cellpadding="8" style="page-break-inside: avoid;">
+        <td class="top-cell">
+
+        </td>
+
+        <td class="top-cell top-gap"></td>
+
+        <td class="top-cell">
+          <table class="card-table price-table">
             <thead>
-                <tr>
-                    <th class="table_header" width="33%" colspan="2" style="text-align: center;" ><p style="font-size: 19px; font-weight: bold;" >DATOS DE LA UNIDAD</p></th>
-                </tr>
+              <tr>
+                <th>Precio unidad</th>
+              </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >SERIE: {{ $unidad->serie }}</p></td>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >VEHICULO: {{ $unidad->vehiculo }}</p></td>
-                </tr>
-                <tr>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >MODELO: {{ $unidad->modelo }}</p> </td>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >PLACAS: {{ $unidad->placas }}</p></td>
-                </tr>
-                <tr>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >TRANSMISION: {{ $unidad->transmision }}</p></td>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >ESTADO: {{ $unidad->estado }}</p></td>
-                </tr>
-                <tr>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >CONTRATO: {{ $unidad->contrato }}</p></td>
-                    <td ><p style="font-size: 15px; font-weight: bold;" >CONTRATO ATC.: {{ $unidad->contrato_act }}</p></td>
-                </tr>    
-
-            </tbody>
-        </table>
-
-        
-        <table class="table" cellpadding="8" style="overflow:wrap">
-            <thead>
-                <tr>
-                    <th class="table_header" width="33%" colspan="8" style="text-align: center;" ><strong>DATOS DEL CLIENTE</strong></th>
-                </tr>
+              <tr>
                 
+                <td class="price-value">$182,790.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+
+      <!-- SEPARADOR VERTICAL -->
+      <tr>
+        <td colspan="5" class="row-spacer"></td>
+      </tr>
+
+      <!-- BLOQUE PRINCIPAL: 4 COLUMNAS A ANCHO COMPLETO -->
+      <tr>
+        <td colspan="5">
+          <table class="card-table specs-table">
+            <thead>
+              <tr>
+                <th colspan="4">Datos generales del vehículo</th>
+              </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td><strong>NOMBRE</strong></td>
-                    <td><strong>CORREO</strong></td>
-                    <td><strong>TELEFONO</strong></td>
-                    <td><strong>FECHA DE APARTADO</strong></td>
-                    {{-- <td><strong>Modelo</strong></td> --}}
-                </tr>
+              <tr>
+                <td>
+                  <span class="spec-label">Contrato</span>
+                  <span class="spec-value">801103376</span>
+                </td>
+                <td>
+                  <span class="spec-label">Contrato actual</span>
+                  <span class="spec-value">CFE</span>
+                </td>
+                <td>
+                  <span class="spec-label">Económico</span>
+                  <span class="spec-value">2248045</span>
+                </td>
+                <td>
+                  <span class="spec-label">Serie / VIN</span>
+                  <span class="spec-value">3N1CN8AE0RL864234</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="spec-label">Vehículo</span>
+                  <span class="spec-value">VERSA SENSE TM</span>
+                </td>
+                <td>
+                  <span class="spec-label">Modelo</span>
+                  <span class="spec-value">2024</span>
+                </td>
+                <td>
+                  <span class="spec-label">Placas</span>
+                  <span class="spec-value">MGL590A</span>
+                </td>
+                <td>
+                  <span class="spec-label">Estado</span>
+                  <span class="spec-value">Baja California</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="spec-label">Transmisión</span>
+                  <span class="spec-value">MANUAL</span>
+                </td>
+                <td>
+                  <span class="spec-label">Kilometraje</span>
+                  <span class="spec-value">—</span>
+                </td>
+                <td>
+                  <span class="spec-label">Color</span>
+                  <span class="spec-value">—</span>
+                </td>
+                <td>
+                  <span class="spec-label">Pasajeros</span>
+                  <span class="spec-value">—</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="spec-label">Puertas</span>
+                  <span class="spec-value">—</span>
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
             </tbody>
-        </table>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
 
 </body>
 

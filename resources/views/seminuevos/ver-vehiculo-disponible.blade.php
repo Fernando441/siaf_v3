@@ -7,6 +7,246 @@
     Ver vehiculo
 @endsection
 @section('content')
+
+<style>
+
+.vehiculo-container {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    font-family: inherit;
+    color: #252f4a;
+}
+
+/* PESTAÑAS */
+
+.vehiculo-tabs {
+    display: flex;
+    gap: 32px;
+    border-bottom: 1px solid #e8edf3;
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+.vehiculo-tabs .tab {
+    background: transparent;
+    border: none;
+    padding: 12px 0 16px;
+    font-size: 15px;
+    color: #78829d;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+}
+
+.vehiculo-tabs .tab.active {
+    color: #699b36;
+    font-weight: 600;
+}
+
+.vehiculo-tabs .tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #699b36;
+    border-radius: 5px;
+}
+
+/* RESUMEN */
+
+.vehiculo-resumen {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 30px;
+    align-items: stretch;
+}
+
+.resumen-estatus,
+.precio-card {
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.section-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #78829d;
+    margin-bottom: 17px;
+}
+
+.estatus-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+}
+
+.estatus-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #78829d;
+}
+
+.estatus-item i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d6dbe5;
+}
+
+.estatus-item.active {
+    color: #568d2d;
+    font-weight: 600;
+}
+
+.estatus-item.active i {
+    background: #6b9e38;
+}
+
+/* PRECIOS */
+
+.precio-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.precio-card span {
+    color: #78829d;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.precio-card strong {
+    color: #252f4a;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.precio-card.destacado {
+    background: #f1f8ec;
+    border-color: #dcebd2;
+}
+
+.precio-card.destacado strong {
+    color: #609332;
+}
+
+/* INFORMACIÓN */
+
+.info-section {
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    color: #252f4a;
+}
+
+.section-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #9aa3b5;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 30px;
+}
+
+.info-item {
+    padding: 17px 0;
+    border-bottom: 1px solid #f0f2f6;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.info-item span {
+    font-size: 12px;
+    color: #9099ab;
+    font-weight: 500;
+}
+
+.info-item strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344054;
+    overflow-wrap: anywhere;
+}
+
+/* DESCRIPCIÓN */
+
+.descripcion-section {
+    background: #fbfcfe;
+}
+
+.descripcion-text {
+    color: #596579;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .vehiculo-resumen {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .resumen-estatus {
+        grid-column: 1 / -1;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .vehiculo-container {
+        padding: 15px;
+    }
+
+    .vehiculo-resumen,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resumen-estatus {
+        grid-column: auto;
+    }
+
+    .estatus-list {
+        flex-direction: column;
+    }
+
+    .info-section {
+        padding: 17px;
+    }
+}
+
+</style>
 <!--begin::Card-->
 <div class="row">
     <div class="col-lg-12">
@@ -44,129 +284,142 @@
                     </ul>
                     <div class="tab-content mt-5" id="myTabContent">
                         <div class="tab-pane fade show active mt-10" id="kt_tab_pane_1" role="tabpanel" aria-labelledby="kt_tab_pane_2">
-                            <div class="form-group row">
-                                <div class="col-lg-6">
-                                    <label>Estatus</label>
-                                    <div class="radio-inline">
 
-                                        @foreach ($estatus as $est)
-                                            <label class="radio">
-                                                <input type="radio" @checked($unidad->seminuevos_venta_estatus_id == $est->id) name="seminuevos_venta_estatus_id"
-                                                    value="{{ $est->id }}" disabled />
-                                                <span></span>
-                                                {{ $est->nombre_estatus }}
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="row">
-                                        <div class="col-lg-6">
-                                            <label>Precio publico</label>
-                                            <p>${{ $unidad->precio_publico }}</p>
+                            <div class="vehiculo-container">
+                                <!-- RESUMEN -->
+                                <div class="vehiculo-resumen">
+
+                                    <div class="resumen-estatus">
+                                        <span class="section-label">Estatus del vehículo</span>
+
+                                        <div class="estatus-list">
+                                            <span class="estatus-item  @if($unidad->seminuevos_venta_estatus_id == 1) active @endif">
+                                                <i></i> Pendiente
+                                            </span>
+
+                                            <span class="estatus-item @if($unidad->seminuevos_venta_estatus_id == 2) active @endif">
+                                                <i></i> Disponible a venta
+                                            </span>
+
+                                            <span class="estatus-item @if($unidad->seminuevos_venta_estatus_id == 3) active @endif">
+                                                <i></i> Apartado
+                                            </span>
+
+                                            <span class="estatus-item @if($unidad->seminuevos_venta_estatus_id == 4) active @endif">
+                                                <i></i> Vendido
+                                            </span>
+
                                         </div>
-                                        <div class="col-lg-6">
-                                            <label>Precio cliente</label>
-                                            <p>${{ $unidad->precio_cliente }}</p>
+
+                                    </div>
+
+                                    <div class="precio-card @if($unidad->seminuevos_venta_estatus_id == 2) destacado @endif">
+                                        <span>Precio público</span>
+                                        <strong>${{ number_format($unidad->precio_publico, 2) }}</strong>
+                                    </div>
+
+                                    <div class="precio-card  @if($unidad->seminuevos_venta_estatus_id == 1) destacado @endif">
+                                        <span>Precio cliente</span>
+                                        <strong>${{ number_format($unidad->precio_cliente, 2) }}</strong>
+                                    </div>
+
+                                </div>
+
+                                <!-- INFORMACIÓN GENERAL -->
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="info-section">
+
+                                            <div class="info-grid">
+
+                                                <div class="info-item">
+                                                    <span>Contrato</span>
+                                                    <strong>{{ $unidad->contrato }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Contrato actual</span>
+                                                    <strong>{{ $unidad->contrato_act }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Económico</span>
+                                                    <strong>{{ $unidad->economico }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Serie / VIN</span>
+                                                    <strong>{{ $unidad->serie }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Vehículo</span>
+                                                    <strong>{{ $unidad->vehiculo }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Modelo</span>
+                                                    <strong>{{ $unidad->modelo }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Placas</span>
+                                                    <strong>{{ $unidad->placas }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Estado</span>
+                                                    <strong>{{ $unidad->estado }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Transmisión</span>
+                                                    <strong>{{ $unidad->transmision }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Kilometraje</span>
+                                                    <strong>{{ $unidad->kilometraje }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Color</span>
+                                                    <strong>{{ $unidad->color }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Pasajeros</span>
+                                                    <strong>{{ $unidad->pasajeros }}</strong>
+                                                </div>
+
+                                                <div class="info-item">
+                                                    <span>Puertas</span>
+                                                    <strong>{{ $unidad->puertas }}</strong>
+                                                </div>
+
+                                            </div>
+
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-lg-6">
-                                    <label>Contrato</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->contrato }}</p>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <label>Contrato Act.</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->contrato_act }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Economico</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->economico }}</p>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Serie</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->serie }}</p>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Vehiculo</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->vehiculo }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Modelo</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->modelo }}</p>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Placas</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->placas }}</p>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Estado</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->estado }}</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Transmision</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->transmision }}</p>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Kilometraje</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->kilometraje }}</p>
+                                    <div class="col-lg-6">
+                                        <img src="{{ asset('img/seminuevos/car1.jpg') }}" style="width: 100%">
                                     </div>
                                 </div>
 
-                                <div class="col-lg-4">
-                                    <label>Color</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->color }}</p>
+                                <!-- DESCRIPCIÓN -->
+                                <div class="info-section descripcion-section">
+                                    <div class="section-heading">
+                                        <div>
+                                            <h3>Descripción</h3>
+                                            <p>Información adicional del vehículo</p>
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
 
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Pasajeros</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->pasajeros }}</p>
-                                    </div>
+                                    <p class="descripcion-text">
+                                        {{ $unidad->descripcion }}
+                                    </p>
                                 </div>
-                                <div class="col-lg-4">
-                                    <label>Puertas</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->puertas }}</p>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div class="form-group row">
-                                <label>Descripcion</label>
-                                <p>{{ $unidad->descripcion }}</p>
                             </div>
 
                         </div>
@@ -194,21 +447,21 @@
                         <div class="tab-pane fade mt-10" id="kt_tab_pane_3" role="tabpanel" aria-labelledby="kt_tab_pane_3">
                             <div class="form-group row">
                                 <div class="col-lg-4">
-                                    <label>Nombre cliente</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->nombre_cliente }}</p>
+                                    <div class="info-item">
+                                        <span>Nombre cliente</span>
+                                        <strong>{{ $unidad->nombre_cliente }}</strong>
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
-                                    <label>Correo cliente</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->correo_cliente }}</p>
+                                    <div class="info-item">
+                                        <span>Correo cliente</span>
+                                        <strong>{{ $unidad->correo_cliente }}</strong>
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
-                                    <label>Telefono cliente</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->telefono_cliente }}</p>
+                                    <div class="info-item">
+                                        <span>Telefono cliente</span>
+                                        <strong>{{ $unidad->telefono_cliente }}</strong>
                                     </div>
                                 </div>
                             </div>
@@ -216,15 +469,15 @@
 
                             <div class="form-group row">
                                 <div class="col-lg-4">
-                                    <label>Fecha apartado</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->nombre_cliente }}</p>
+                                    <div class="info-item">
+                                        <span>Fecha apartado</span>
+                                        <strong>{{ $unidad->fecha_apartado }}</strong>
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
-                                    <label>Fecha pago</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->correo_cliente }}</p>
+                                    <div class="info-item">
+                                        <span>Fecha pago</span>
+                                        <strong>{{ $unidad->fecha_pago }}</strong>
                                     </div>
                                 </div>
                             </div>

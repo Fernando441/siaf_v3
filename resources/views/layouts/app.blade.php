@@ -1437,8 +1437,6 @@
                                                     </div>
                                                 </li>
 
-
-
                                             </ul>
                                         </div>
                                     </li>
@@ -1472,7 +1470,11 @@
                                                     $notificaciones = \App\Models\Seminuevos\SeminuevosVenta::where('seminuevos_venta_estatus_id', 3)
                                                         ->get();
 
+                                                    $notificaciones_vendidos = \App\Models\Seminuevos\SeminuevosVenta::where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 0)
+                                                        ->get();
+
                                                     $apartados = $notificaciones->count();
+                                                    $pagado = $notificaciones_vendidos->count();
                                                 @endphp
 
                                                 @if (in_array("398", Session::get('permisos')))
@@ -1496,7 +1498,8 @@
                                                             <i class="menu-bullet menu-bullet-dot">
                                                                 <span></span>
                                                             </i>
-                                                            <span class="menu-text">Vehículos vendidos</span>
+                                                            <span class="menu-text">Vehículos vendidos</span>@if ($pagado > 0) <span class="label font-weight-bold label-outline-danger label-inline"> {{ $pagado }}
+                                                            </span>@endif
                                                         </a>
                                                     </li>
                                                 @endif

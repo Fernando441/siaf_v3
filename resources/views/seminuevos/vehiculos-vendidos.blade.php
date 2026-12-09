@@ -6,6 +6,8 @@
 
 @push('scripts')
   <script src="{{ asset('js/seminuevos/CatalogoSeminuevos.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ asset('js/seminuevos/GraficasSeminuevos.js') }}"></script>
   <script>
     $(".modal-pdf").on('click', function () {
       var path = $(this).attr('rel-path');
@@ -75,7 +77,7 @@
                             <div class="row dashboard-stats">
 
                               <!-- TOTAL DE EQUIPOS -->
-                              <div class="col-xl-3 col-lg-6 col-md-6">
+                              <div class="col-xl-4 col-lg-6 col-md-6">
                                 <div class="stat-card stat-blue">
                                   <div class="stat-content">
                                     <div class="stat-value">
@@ -93,11 +95,11 @@
                               </div>
 
                               <!-- EQUIPOS ASIGNADOS -->
-                              <div class="col-xl-3 col-lg-6 col-md-6">
+                              <div class="col-xl-4 col-lg-6 col-md-6">
                                 <div class="stat-card stat-cyan">
                                   <div class="stat-content">
                                     <div class="stat-value">
-                                      {{-- {{ $total_vehiculos->whereIn('seminuevos_venta_estatus_id', [1, 2])->count() }} --}}
+                                      {{ $vehiculos_vendidos->where('estatus_pago', 1)->count() }}
                                     </div>
                                     <div class="stat-label">
                                         Vehículos pagados
@@ -113,11 +115,11 @@
                               </div>
 
                               <!-- EQUIPOS SIN ASIGNAR -->
-                              <div class="col-xl-3 col-lg-6 col-md-6">
+                              <div class="col-xl-4 col-lg-6 col-md-6">
                                 <div class="stat-card stat-gold">
                                   <div class="stat-content">
                                     <div class="stat-value">
-                                      {{-- {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 3)->count()}} --}}
+                                      {{ $vehiculos_vendidos->where('estatus_pago', 0)->count() }}
                                     </div>
                                     <div class="stat-label">
                                         Vehículos sin pago
@@ -131,26 +133,136 @@
                                 </div>
                               </div>
 
-                              <!-- PORCENTAJE -->
-                              <div class="col-xl-3 col-lg-6 col-md-6">
-                                <div class="stat-card stat-red">
-                                  <div class="stat-content">
-                                    <div class="stat-value">
-                                      {{-- {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 4)->count()}} --}}
-                                    </div>
-                                    <div class="stat-label">
-                                        {{-- Vehículos vendidos --}}
-                                    </div>
+
+
+                            </div>
+                            <!-- FIN ESTADISTICAS -->
+
+                            {{-- PANEL DE GRAFICAS --}}
+                            <div class="row oculto" id="div_grafica">
+
+                              <div class="col-lg-12">
+                                <div class="card">
+                                  <div class="card-header">
+                                    <h3 class="card-title">Dashboard KPI's</h3>
                                   </div>
 
-                                  <div class="stat-icon">
-                                    <i class="far fa-trash-alt"></i>
+                                  <div class="card-body">
+                                    <div class="row">
+                                      <div class="col-lg-9">
+                                        <div class="row">
+                                          <!-- graficaEquiposAsignados -->
+                                          <div class="col-lg-8 col-md-6 mb-4">
+                                            <canvas id="graficaVehiculosEstados"></canvas>
+                                                @php
+                                                    $datosVehiculosEstados = $vehiculos_vendidos->where('estatus_pago', 1)
+                                                        ->groupBy(fn($unid) => trim($unid->estado))
+                                                        ->map(fn($vehiculos) => $vehiculos->count());
+                                                @endphp
+
+                                                <script>
+                                                    window.datosVehiculosEstados = @json($datosVehiculosEstados);
+                                                    console.log(window.datosVehiculosEstados);
+                                                </script>
+                                          </div>
+                                          <!-- graficaTiposEquipos -->
+                                          <div class="col-lg-4 col-md-6">
+                                            <canvas id="graficaVehiculosModelo"></canvas>
+                                                @php
+                                                    $datosVehiculosModelo =  $vehiculos_vendidos->where('estatus_pago', 1)
+                                                        ->groupBy(fn($unid) => trim($unid->modelo))
+                                                        ->map(fn($modelo) => $modelo->count());
+                                                @endphp
+
+                                                <script>
+                                                    window.datosVehiculosModelo = @json($datosVehiculosModelo);
+                                                    console.log(window.datosVehiculosModelo);
+                                                </script>
+                                          </div>
+                                        </div>
+
+                                        <div class="row">
+                                          <div class="col-lg-4">
+                                            <canvas id="graficaVehiculosVendidos"></canvas>
+                                            <input type="hidden" id="venta_cliente" value="{{ count($vendido_cliente) }}">
+                                            <input type="hidden" id="venta_publico" value="{{ count($vendido_publico) }}">
+                                          </div>
+
+                                          <div class="col-lg-4">
+                                              <div class="row dashboard-stats">
+                                                  <div class="col-xl-12 col-lg-12 col-md-12">
+                                                    <div class="stat-card stat-blue">
+                                                      <div class="stat-content">
+                                                        <div class="stat-value">
+                                                          ${{ number_format($vendido_cliente_monto, 2) }}
+                                                        </div>
+                                                        <div class="stat-label">
+                                                            Vendidos a Clientes
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                              </div>
+
+                                          </div>
+                                          <div class="col-lg-4">
+                                              <div class="row dashboard-stats">
+                                                  <div class="col-xl-12 col-lg-12 col-md-12">
+                                                    <div class="stat-card stat-cyan">
+                                                      <div class="stat-content">
+                                                        <div class="stat-value">
+                                                          ${{ number_format($vendido_publico_monto, 2) }}
+                                                        </div>
+                                                        <div class="stat-label">
+                                                            Vendidos a Publico
+                                                        </div>
+                                                      </div>
+
+                                                    </div>
+                                                  </div>
+                                              </div>
+                                          </div>
+
+                                        </div>
+
+                                      </div>
+                                      <div class="col-lg-3">
+                                        @php
+                                            $datosVehiculosContrato = $vehiculos_vendidos->where('estatus_pago', 1)
+                                                ->groupBy(fn($unid) => trim($unid->contrato_act))
+                                                ->map(fn($contrato) => $contrato->count());
+                                        @endphp
+
+                                        <script>
+                                            window.datosVehiculosContrato = @json($datosVehiculosContrato);
+                                            console.log(window.datosVehiculosContrato);
+                                        </script>
+                                        <table class="table table-bordered text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th>Contrato Act.</th>
+                                                    <th>Cantidad</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach($datosVehiculosContrato as $contrato => $cantidad)
+                                                    <tr>
+                                                        <td>{{ $contrato }}</td>
+                                                        <td>{{ $cantidad }}</td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                      </div>
+                                    </div>
+
                                   </div>
                                 </div>
                               </div>
 
                             </div>
-                            <!-- FIN ESTADISTICAS -->
+                            {{-- FIN PANEL --}}
+
 
 
                             <!--begin: Datatable-->
