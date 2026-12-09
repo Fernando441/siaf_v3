@@ -666,7 +666,7 @@
   <!-- NAVEGACION -->
   <header class="header">
     <nav class="navbar">
-      <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}" class="logo">
+      <a class="logo">
         Jet<span>Van</span>
       </a>
       <ul class="nav-links">
@@ -683,16 +683,30 @@
     <!-- HERO PRINCIPAL -->
     <section class="hero" id="inicio">
       <div class="hero-gallery">
-        <img src="{{ asset('img/seminuevos/car1.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car2.jpg') }}" alt="">
+        <img src="{{ asset('img/seminuevos/aveo.jpg') }}" alt="">
+        @if ($id == 2472087)
+          <img src="{{ asset('img/seminuevos/moto.jpg') }}" alt="">
+        @else
+          <img src="{{ asset('img/seminuevos/Np300.png') }}" alt="">
+        @endif
         <img src="{{ asset('img/seminuevos/car3.jpg') }}" alt="">
         <img src="{{ asset('img/seminuevos/car4.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car5.jpg') }}" alt="">
+        <img src="{{ asset('img/seminuevos/Urvan.jpg') }}" alt="">
         <img src="{{ asset('img/seminuevos/car6.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car7.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car8.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car9.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car10.jpg') }}" alt="">
+        @if ($id == 2472087)
+          <img src="{{ asset('img/seminuevos/Cuatrimoto.png') }}" alt="">
+        @else
+          <img src="{{ asset('img/seminuevos/car7.jpg') }}" alt="">
+        @endif
+
+        <img src="{{ asset('img/seminuevos/Frontier.jpg') }}" alt="">
+        <img src="{{ asset('img/seminuevos/Duty.jpg') }}" alt="">
+        @if ($id == 2472087)
+          <img src="{{ asset('img/seminuevos/FlotaMotos.png') }}" alt="">
+        @else
+          <img src="{{ asset('img/seminuevos/car10.jpg') }}" alt="">
+        @endif
+
       </div>
       <div class="hero-content">
         <div class="hero-label">
@@ -765,7 +779,7 @@
               </div>
             </div>
           @empty
-            
+
 
           @endforelse
           <div class="no-results" id="noResults" style="display: none;">

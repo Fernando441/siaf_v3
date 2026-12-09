@@ -311,7 +311,7 @@
     <!-- NAVBAR -->
     <header class="header">
         <nav class="navbar">
-            <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}" class="logo">
+            <a class="logo">
                 Jet<span>Van</span>
             </a>
             <ul class="nav-links">
@@ -348,7 +348,7 @@
                 <div class="info-icon">☎</div>
                 <div>
                     <h3>Teléfono</h3>
-                    <p>00-00-00-00-00</p>
+                    <p>5561783924</p>
                 </div>
             </div>
             <div class="info-item">
@@ -365,13 +365,13 @@
                     <p>Laguna de Términos 249, Anáhuac I Secc, Miguel Hidalgo, 11320 Ciudad de México, CDMX</p>
                 </div>
             </div>
-            <!-- <a href="https://wa.me/525500000000" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
+            <a href="https://wa.me/525561783924" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
                 Contactar por WhatsApp
-            </a> -->
+            </a>
         </section>
 
         <!-- FORMULARIO -->
-        <section class="contact-form" >
+        <section class="contact-form">
             <h2>Envíanos un mensaje</h2>
             <p>
                 Completa el siguiente formulario y nos pondremos
@@ -382,11 +382,13 @@
                 <input type="hidden" value="{{ $id }}">
                 <div class="form-group">
                     <label for="nombre">Nombre completo</label>
-                    <input type="text" id="nombreCompleto" name="nombreCompleto" placeholder="Escribe tu nombre" required>
+                    <input type="text" id="nombreCompleto" name="nombreCompleto" placeholder="Escribe tu nombre"
+                        required>
                 </div>
                 <div class="form-group">
                     <label for="correo">Correo electrónico</label>
-                    <input type="email" id="correoElectronico" name="correoElectronico" placeholder="ejemplo@correo.com" required>
+                    <input type="email" id="correoElectronico" name="correoElectronico" placeholder="ejemplo@correo.com"
+                        required>
                 </div>
                 <div class="form-group">
                     <label for="telefono">Teléfono</label>
