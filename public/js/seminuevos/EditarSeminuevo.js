@@ -362,3 +362,35 @@ $("#tp2").click(function(){
     $("#div_proyecto").hide();
 
 });
+
+
+$("#end_process").click(function() {
+
+  Swal.fire({
+    title: "Estas seguro de terminar el proceso de venta?",
+    text: "Ya no podras modificar el registro",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Si, Terminar!",
+    cancelButtonText: "No, Cancelar!",
+    reverseButtons: true,
+      confirmButtonColor: "#73ab17",
+      cancelButtonColor: "#cc0c73",
+  }).then(function(result) {
+    if (result.value) {
+        Swal.fire({
+          position: "top-center",
+          icon: "success",
+          title: "Espere un momento, la información esta siendo procesada",
+          showConfirmButton: false
+      });
+      document.getElementById("enprocess_form").submit();
+    } else if (result.dismiss === "cancel") {
+      Swal.fire(
+         "Cancelada",
+        "La acción fue cancelada",
+        "error"
+      )
+    }
+  });
+});

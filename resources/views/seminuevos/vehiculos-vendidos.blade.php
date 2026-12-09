@@ -57,9 +57,12 @@
                     <div class="card card-custom">
                         <div class="card-header">
                             <div class="card-title">
-                      <span class="card-icon">
-                        <i class="flaticon2-file text-primary"></i>
-                      </span>
+                                <span class="card-icon">
+                                    <a href="#" class="grafica-tooltip">
+                                        <img alt="Logo" id="grafica" class="button-grafica brand-logo" src="{{ asset('img/grafica.png') }}" />
+                                        <span class="tooltip-text"></span>
+                                    </a>
+                                </span>
                                 <h3 class="card-label">Inventario de vehículos vendidos</h3>
                             </div>
                             <div class="card-toolbar">
@@ -68,6 +71,88 @@
                             </div>
                         </div>
                         <div class="card-body">
+                            <!-- ESTADISTICAS -->
+                            <div class="row dashboard-stats">
+
+                              <!-- TOTAL DE EQUIPOS -->
+                              <div class="col-xl-3 col-lg-6 col-md-6">
+                                <div class="stat-card stat-blue">
+                                  <div class="stat-content">
+                                    <div class="stat-value">
+                                      {{ count($vehiculos_vendidos) }}
+                                    </div>
+                                    <div class="stat-label">
+                                        Total de vehículos
+                                    </div>
+                                  </div>
+
+                                  <div class="stat-icon">
+                                    <i class="fas fa-laptop"></i>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- EQUIPOS ASIGNADOS -->
+                              <div class="col-xl-3 col-lg-6 col-md-6">
+                                <div class="stat-card stat-cyan">
+                                  <div class="stat-content">
+                                    <div class="stat-value">
+                                      {{-- {{ $total_vehiculos->whereIn('seminuevos_venta_estatus_id', [1, 2])->count() }} --}}
+                                    </div>
+                                    <div class="stat-label">
+                                        Vehículos pagados
+                                        
+                                    </div>
+
+                                  </div>
+
+                                  <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- EQUIPOS SIN ASIGNAR -->
+                              <div class="col-xl-3 col-lg-6 col-md-6">
+                                <div class="stat-card stat-gold">
+                                  <div class="stat-content">
+                                    <div class="stat-value">
+                                      {{-- {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 3)->count()}} --}}
+                                    </div>
+                                    <div class="stat-label">
+                                        Vehículos sin pago
+                                        
+                                    </div>
+                                  </div>
+
+                                  <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- PORCENTAJE -->
+                              <div class="col-xl-3 col-lg-6 col-md-6">
+                                <div class="stat-card stat-red">
+                                  <div class="stat-content">
+                                    <div class="stat-value">
+                                      {{-- {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 4)->count()}} --}}
+                                    </div>
+                                    <div class="stat-label">
+                                        {{-- Vehículos vendidos --}}
+                                    </div>
+                                  </div>
+
+                                  <div class="stat-icon">
+                                    <i class="far fa-trash-alt"></i>
+                                  </div>
+                                </div>
+                              </div>
+
+                            </div>
+                            <!-- FIN ESTADISTICAS -->
+
+
                             <!--begin: Datatable-->
                             <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
                                 <thead>
@@ -79,9 +164,11 @@
                                     <th>Placas</th>
                                     <th>Estado</th>
                                     <th>Contrato</th>
+                                    <th>Contrato Act.</th>
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
+                                    <th>Estatus pago</th>
                                   <th class="text-center">Opciones</th>
                                 </tr>
                                 </thead>
@@ -96,6 +183,7 @@
                                             <td>{{ $unid->placas }}</td>
                                             <td>{{ $unid->estado }}</td>
                                             <td>{{ $unid->contrato }}</td>
+                                            <td>{{ $unid->contrato_act }}</td>
 {{--                                             <td>
                                                 @if($unid->seminuevos_venta_estatus_id == 1)
                                                     Venta Cliente
@@ -121,6 +209,14 @@
                                                 @endif
                                             </td>
 
+                                            <td>
+                                                @if($unid->estatus_pago == 0)
+                                                    <span class="label font-weight-bold label-outline-danger label-inline" style="width: 120px; font-size: 10px; font-weight: bold;">No Pago</span>
+                                                @else
+                                                    <span class="label font-weight-bold label-outline-success label-inline">Pagado</span>
+                                                @endif
+                                            </td>
+
                                             <td class="text-center">
                                                <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
                                                         <i class="far fa-file-pdf"></i>
@@ -128,7 +224,9 @@
 
                                                 <a href="{{ route('seminuevos.vervehiculovendido', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
 
-                                                <a href="{{ route('seminuevos.editarvehiculovendido',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                                @if($unid->estatus_pago == 0)
+                                                    <a href="{{ route('seminuevos.editarvehiculovendido',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach
@@ -143,9 +241,11 @@
                                     <th>Placas</th>
                                     <th>Estado</th>
                                     <th>Contrato</th>
+                                    <th>Contrato Act.</th>
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
+                                    <th>Estatus pago</th>
                                   <th class="text-center">Opciones</th>
                                 </tr>
                                 </tfoot>

@@ -14,6 +14,11 @@
         <div class="card card-custom gutter-b">
             <div class="card-header">
                 <h3 class="card-title">Editar vehiculo</h3>
+                <div className="card-toolbar">
+                    <button type="button" id="end_process" class="btn btn-success mt-2">
+                        Terminar Proceso
+                    </button>
+                </div>
             </div>
             <!--begin::Form-->
             <input type="hidden" id="documentoEliminarPath" value="{{ route('seminuevos.deleteevidenciasem') }}">
@@ -317,5 +322,9 @@
 </div>
 <!--end::Card-->
 
+<form method="post" id="enprocess_form" action="{{ route('seminuevos.finalizarproceso') }}" enctype="multipart/form-data">
+    @csrf
+    <input type="hidden" name="id" id="id_endproces" value="{{ $unidad->id }}">
+</form> 
 
 @endsection
