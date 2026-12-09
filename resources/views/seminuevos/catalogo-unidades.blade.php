@@ -757,7 +757,7 @@
           @forelse($catalogo_unidades as $unidad)
             <div class="car-card" data-serie="{{ $unidad->serie }}">
               <div class="car-image">
-                <img src="{{ asset('img/seminuevos/car1.jpg') }}">
+                <img src="{{ asset('img/seminuevos/asian.png') }}">
                 <span class="car-tag">DISPONIBLE</span>
               </div>
               <div class="car-info">
@@ -929,16 +929,27 @@
 
       paginacion.innerHTML = '';
 
-      if (totalPaginas <= 1) {
-        return;
-      }
+      if (totalPaginas <= 1) return;
+
+      // CONFIGURACION
+      const paginasPorBloque = 12;
+
+      const bloqueActual = Math.floor(
+        (paginaActual - 1) / paginasPorBloque
+      );
+
+      const inicio = bloqueActual * paginasPorBloque + 1;
+
+      const fin = Math.min(
+        inicio + paginasPorBloque - 1,
+        totalPaginas
+      );
 
       // BOTON ANTERIOR
       const anterior = document.createElement('button');
 
       anterior.textContent = '‹';
       anterior.disabled = paginaActual === 1;
-      anterior.setAttribute('aria-label', 'Página anterior');
 
       anterior.addEventListener('click', () => {
         cambiarPagina(paginaActual - 1);
@@ -946,8 +957,8 @@
 
       paginacion.appendChild(anterior);
 
-      // NUMEROS DE PAGINA
-      for (let i = 1; i <= totalPaginas; i++) {
+      // NUMEROS DEL BLOQUE ACTUAL
+      for (let i = inicio; i <= fin; i++) {
 
         const boton = document.createElement('button');
 
@@ -955,7 +966,6 @@
 
         if (i === paginaActual) {
           boton.classList.add('active');
-          boton.setAttribute('aria-current', 'page');
         }
 
         boton.addEventListener('click', () => {
@@ -970,7 +980,6 @@
 
       siguiente.textContent = '›';
       siguiente.disabled = paginaActual === totalPaginas;
-      siguiente.setAttribute('aria-label', 'Página siguiente');
 
       siguiente.addEventListener('click', () => {
         cambiarPagina(paginaActual + 1);
