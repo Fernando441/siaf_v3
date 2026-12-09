@@ -666,17 +666,17 @@
   <!-- NAVEGACION -->
   <header class="header">
     <nav class="navbar">
-      <a href="{{ route('seminuevos.inicio') }}" class="logo">
+      <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}" class="logo">
         Jet<span>Van</span>
       </a>
       <ul class="nav-links">
-        <li><a href="{{ route('seminuevos.inicio') }}">Inicio</a></li>
-        <li><a href="{{ route('seminuevos.nosotros') }}">Nosotros</a></li>
+        <li><a href="{{ route('seminuevos.inicio', ['id' => $id]) }}">Inicio</a></li>
+        <li><a href="{{ route('seminuevos.nosotros', ['id' => $id]) }}">Nosotros</a></li>
         <!-- <li><a href="#beneficios">Beneficios</a></li>
         <li><a href="#vehiculos">Vehículos</a></li> -->
-        <li><a href="{{ route('seminuevos.contacto') }}">Contacto</a></li>
+        <li><a href="{{ route('seminuevos.contacto', ['id' => $id]) }}">Contacto</a></li>
       </ul>
-      <a href="{{ route('seminuevos.contacto') }}" class="btn btn-green">
+      <a href="{{ route('seminuevos.contacto', ['id' => $id]) }}" class="btn btn-green">
         Escribenos
       </a>
     </nav>
@@ -707,7 +707,7 @@
           Calidad, confianza y opciones para cada estilo de vida.
         </p>
         <div class="hero-actions">
-          <a href="{{ route('seminuevos.nosotros') }}" class="btn btn-green">
+          <a href="{{ route('seminuevos.nosotros', ['id' => $id]) }}" class="btn btn-green">
             Conócenos
           </a>
         </div>
@@ -759,7 +759,7 @@
                 <div class="car-price">
                   ${{ number_format($unidad->precio_publico, 2) }} MX
                 </div>
-                <a href="{{ route('seminuevos.ver-unidad', $unidad->id) }}" class="car-button">
+                <a href="{{ route('seminuevos.ver-unidad', ['tipo' => $id, 'id' => $unidad->id]) }}" class="car-button">
                   Ver vehículo
                 </a>
               </div>
@@ -799,12 +799,12 @@
         </div>
         <div class="footer-links">
           <h3>Navegación</h3>
-          <a href="{{ route('seminuevos.inicio') }}">Inicio</a>
-          <a href="{{ route('seminuevos.nosotros') }}">Nosotros</a>
+          <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}">Inicio</a>
+          <a href="{{ route('seminuevos.nosotros', ['id' => $id]) }}">Nosotros</a>
         </div>
         <div class="footer-links">
           <h3>Contacto</h3>
-          <a href="{{ route('seminuevos.contacto') }}">Contáctanos</a>
+          <a href="{{ route('seminuevos.contacto', ['id' => $id]) }}">Contáctanos</a>
         </div>
       </div>
       <div class="footer-bottom">

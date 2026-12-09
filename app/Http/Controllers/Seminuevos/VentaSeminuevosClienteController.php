@@ -55,56 +55,71 @@ class VentaSeminuevosClienteController extends Controller
         $this->folio = $folio;
 
     }
-    public function verinicio()
+    public function verinicio($id)
     {
-        return view('seminuevos.inicio');
+        //CFE
+        if ($id == '5373517') {
+            return view('seminuevos.inicio', compact('id'));
+            //SAT
+        } elseif ($id == '2472087') {
+            return view('seminuevos.inicio', compact('id'));
+        }
+        
     }
-    public function CatalogoUnidades()
+    public function CatalogoUnidades($id)
     {
-        $catalogo_unidades = SeminuevosVenta::where('seminuevos_venta_estatus_id', 2)->get();
-
-        return view('seminuevos.catalogo-unidades', compact('catalogo_unidades'));
+        if ($id == '5373517') {
+            $catalogo_unidades = SeminuevosVenta::where('seminuevos_venta_estatus_id', 2)->where('contrato_act', 'CFE')->get();
+            return view('seminuevos.catalogo-unidades', compact('catalogo_unidades', 'id'));
+        } elseif ($id == '2472087') {
+            $catalogo_unidades = SeminuevosVenta::where('seminuevos_venta_estatus_id', 2)->where('contrato_act', 'SAT')->get();
+            return view('seminuevos.catalogo-unidades', compact('catalogo_unidades', 'id'));
+        }
+        
     }
-    public function VerUnidad($id)
+    public function VerUnidad($tipo, $id)
     {
+        
         $ver_unidad = SeminuevosVenta::findOrFail($id);
-
-        return view('seminuevos.ver-unidad',compact('ver_unidad'));
+        return view('seminuevos.ver-unidad', compact('ver_unidad', 'tipo'));
     }
-    public function GuardarFormulario(Request $request)
+    public function GuardarFormulario(Request $request, $id)
     {
         $data = [
-            'nombre_cliente' =>$request->nombreCompleto,
-            'correo_cliente' =>$request->correoElectronico,
-            'telefono_cliente' =>$request->telefono,
-            'fecha_apartado' => date('Y-m-d H:i:s'),
-            'seminuevos_venta_estatus_id' => 3,
-            'op_apartado' => 2,
-        ];
+                'nombre_cliente' => $request->nombreCompleto,
+                'correo_cliente' => $request->correoElectronico,
+                'telefono_cliente' => $request->telefono,
+                'fecha_apartado' => date('Y-m-d H:i:s'),
+                'seminuevos_venta_estatus_id' => 3,
+                'op_apartado' => 2,
+            ];
         
+
         SeminuevosVenta::where('id', $request->id)->update($data);
-        return redirect()->route('seminuevos.agradecimineto', $request->id);
+        return redirect()->route('seminuevos.agradecimineto', [
+            'tipo' => $id,
+            'id' => $request->id
+        ]);
     }
-    public function contacto()
+    public function contacto($id)
     {
-        return view('seminuevos.contacto');
+        return view('seminuevos.contacto', compact('id'));
     }
     public function GuardarContacto(Request $request)
     {
         $data = [
-            'nombre_completo' =>$request->nombreCompleto,
-            'correo_electronico' =>$request->correoElectronico,
-            'telefono' =>$request->telefonoContacto,
+            'nombre_completo' => $request->nombreCompleto,
+            'correo_electronico' => $request->correoElectronico,
+            'telefono' => $request->telefonoContacto,
             'mensaje' => $request->mensaje,
             'created_at' => date('Y-m-d H:i:s')
         ];
-        //dd($data);
         SeminuevosContacto::insert($data);
-        return redirect()->route('seminuevos.inicio');
+        return redirect()->route('seminuevos.inicio',$request->id);
     }
-    public function nosotros()
+    public function nosotros($id)
     {
-        return view('seminuevos.nosotros');
+        return view('seminuevos.nosotros', compact('id'));
     }
 
     public function busquedaseminuevos()
@@ -118,11 +133,9 @@ class VentaSeminuevosClienteController extends Controller
 
         return view('seminuevos.unidad-venta', compact('id'));
     }
-    public function agradecimiento($id)
+    public function agradecimiento($tipo, $id)
     {
         $ver_datos = SeminuevosVenta::findOrFail($id);
-        //dd($ver_datos);
-        //return view('seminuevos.ver-unidad',compact('ver_datos'));
-        return view('seminuevos.agradecimineto',compact('ver_datos'));
+        return view('seminuevos.agradecimineto', compact('ver_datos', 'tipo'));
     }
 }

@@ -311,14 +311,14 @@
     <!-- NAVBAR -->
     <header class="header">
         <nav class="navbar">
-            <a href="{{ route('seminuevos.inicio') }}" class="logo">
+            <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}" class="logo">
                 Jet<span>Van</span>
             </a>
             <ul class="nav-links">
-                <li><a href="{{ route('seminuevos.inicio') }}">Inicio</a></li>
-                <li><a href="{{ route('seminuevos.nosotros') }}">Nosotros</a></li>
+                <li><a href="{{ route('seminuevos.inicio', ['id' => $id]) }}">Inicio</a></li>
+                <li><a href="{{ route('seminuevos.nosotros', ['id' => $id]) }}">Nosotros</a></li>
             </ul>
-            <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn-green">
+            <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}" class="btn-green">
                 Ver inventario
             </a>
         </nav>
@@ -348,26 +348,26 @@
                 <div class="info-icon">☎</div>
                 <div>
                     <h3>Teléfono</h3>
-                    <p>55 0000 0000</p>
+                    <p>00-00-00-00-00</p>
                 </div>
             </div>
             <div class="info-item">
                 <div class="info-icon">✉</div>
                 <div>
                     <h3>Correo electrónico</h3>
-                    <p>contacto@jetvan.com</p>
+                    <p>ventas@jetvan.com.mx</p>
                 </div>
             </div>
             <div class="info-item">
                 <div class="info-icon">⌖</div>
                 <div>
                     <h3>Dirección</h3>
-                    <p>Agrega aquí la dirección de JetVan.</p>
+                    <p>Laguna de Términos 249, Anáhuac I Secc, Miguel Hidalgo, 11320 Ciudad de México, CDMX</p>
                 </div>
             </div>
-            <a href="https://wa.me/525500000000" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
+            <!-- <a href="https://wa.me/525500000000" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
                 Contactar por WhatsApp
-            </a>
+            </a> -->
         </section>
 
         <!-- FORMULARIO -->
@@ -377,8 +377,9 @@
                 Completa el siguiente formulario y nos pondremos
                 en contacto contigo.
             </p>
-            <form action="{{ route('seminuevos.guardarContacto') }}" method="post">
+            <form action="{{ route('seminuevos.guardarContacto', ['id' => $id]) }}" method="post">
                 @csrf
+                <input type="hidden" value="{{ $id }}">
                 <div class="form-group">
                     <label for="nombre">Nombre completo</label>
                     <input type="text" id="nombreCompleto" name="nombreCompleto" placeholder="Escribe tu nombre" required>
