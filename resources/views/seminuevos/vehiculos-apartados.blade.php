@@ -124,9 +124,9 @@
 
                                             <td class="text-center">
                                                 {{-- <meta name="csrf-token" content="{{ csrf_token() }}"> --}}
-                                                <button type="button" id="btnEnviarCorreo" data-id="{{ $unid->id }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon">
+{{--                                                 <button type="button" id="btnEnviarCorreo" data-id="{{ $unid->id }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon">
                                                     <i class="flaticon-mail"></i>
-                                                </button>
+                                                </button> --}}
 
                                                <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
                                                         <i class="far fa-file-pdf"></i>
