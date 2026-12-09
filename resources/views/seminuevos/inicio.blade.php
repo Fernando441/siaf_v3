@@ -11,7 +11,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
-
+<style>
+    /* LLAMADO A LA ACCIÓN */
+        .cta {
+            background:
+                linear-gradient(rgba(151, 154, 157, .88),
+                    rgba(10, 14, 18, .88)),
+                url("{{ $id == 5373517
+                ? asset('img/seminuevos/flotas.jpg')
+                : asset('img/seminuevos/FlotaMotos.png') }}");
+                background-size: cover;
+                background-position: center;
+                padding: 100px 20px;
+                text-align: center;
+                color: white;
+        }
+</style>
     <style>
         /* CONFIGURACIÓN GENERAL */
         * {
@@ -397,20 +412,8 @@
             font-weight: 700;
         }
 
-        /* LLAMADO A LA ACCIÓN */
-        .cta {
-            background:
-                linear-gradient(rgba(10, 14, 18, .88),
-                    rgba(10, 14, 18, .88)),
-                url("{{ $id == 5373517
-    ? asset('img/seminuevos/flotas.jpg')
-    : asset('img/seminuevos/FlotaMotos.png') }}");
-              background-size: cover;
-            background-position: center;
-                    padding: 100px 20px;
-                    text-align: center;
-    color: white;
-}
+        
+        
 
         .cta-content {
             max-width: 700px;

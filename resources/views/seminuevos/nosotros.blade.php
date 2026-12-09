@@ -572,7 +572,7 @@
     <!-- NAVBAR -->
     <header class="header">
         <nav class="navbar">
-            <a class="logo">
+            <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}" class="logo">
                 Jet<span>Van</span>
             </a>
             <ul class="nav-links">
