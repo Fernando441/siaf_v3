@@ -41,7 +41,13 @@
             padding: 8px 12px;
             border-radius: 8px;
         }
-
+        .user-cell img {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          object-fit: cover;  
+          flex-shrink: 0; 
+        }
     </style>
     
 
@@ -143,7 +149,7 @@
                                 <div class="stat-card stat-red">
                                   <div class="stat-content">
                                     <div class="stat-value">
-                                      {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 4)->count()}}
+                                      {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->count()}}
                                     </div>
                                     <div class="stat-label">
                                         Vehículos vendidos
@@ -330,7 +336,7 @@
                             {{-- END Carga masiva --}}
 
                             <!--begin: Datatable-->
-                            <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
+                            <table class="table table-hover table-checkable seminuevos_tab" id="kdatatable_vehiculos_disponibles">
                                 <thead>
                                 <tr>
                                     <th>No. Serie</th>
@@ -355,7 +361,10 @@
                                             <td>{{ $unid->economico }}</td>
                                             <td>{{ $unid->vehiculo }}</td>
                                             <td>{{ $unid->modelo }}</td>
-                                            <td>{{ $unid->placas }}</td>
+                                            <td class="user-cell">
+                                                <img src="{{ asset('img/seminuevos/car1.jpg') }}">
+                                                <span>{{ $unid->placas }}</span>
+                                            </td>
                                             <td>{{ $unid->estado }}</td>
                                             <td>{{ $unid->contrato }}</td>
                                             <td>{{ $unid->contrato_act }}</td>
@@ -418,6 +427,8 @@
                             <!--end: Datatable-->
 
                             <input type="hidden" id="datatable_i18n" value="{{ asset('/js/datatables/i18n/es-mx.json') }}">
+
+
 
                         </div>
                     </div>
