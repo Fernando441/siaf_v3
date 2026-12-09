@@ -786,7 +786,7 @@
         <div>
           <img src="{{ asset('theme/assets/media/logos/jetvan.png') }}">
           {{-- <a href="{{ route('busquedaseminuevos') }}" class="back-btn">Regresar</a> --}}
-          <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn-regresar">Regresar</a>
+          <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $tipo]) }}" class="btn-regresar">Regresar</a>
         </div>
         <!-- Título y acciones -->
         <div class="title-row" style="margin-top: 20px;">
@@ -916,7 +916,7 @@
         </button>
       </div>
 
-      <form class="interest-form" id="interestForm" action="{{ route('seminuevos.guardarFormulario') }}" method="post">
+      <form class="interest-form" id="interestForm" action="{{ route('seminuevos.guardarFormulario', ['id' => $tipo]) }}" method="post">
         @csrf
         <input type="hidden" name="id" value="{{$ver_unidad->id}}">
         <div class="form-group">

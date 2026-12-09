@@ -402,7 +402,7 @@
             background:
                 linear-gradient(rgba(10, 14, 18, .88),
                     rgba(10, 14, 18, .88)),
-                url("https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1800&q=85");
+                url("{{ asset('img/seminuevos/LogoJVCR.png') }}");
             background-size: cover;
             background-position: center;
             padding: 100px 20px;
@@ -930,16 +930,16 @@
     <!-- NAVEGACIÓN -->
     <header class="header">
         <nav class="navbar container">
-            <a href="#" class="logo">
+            <a class="logo">
                 Jet<span>Van</span>
             </a>
             <ul class="nav-links">
-                <li><a href="{{ route('seminuevos.nosotros') }}">Nosotros</a></li>
+                <li><a href="{{ route('seminuevos.nosotros', ['id' => $id]) }}">Nosotros</a></li>
                 <!-- <li><a href="#beneficios">Beneficios</a></li>
                 <li><a href="#vehiculos">Vehículos</a></li> -->
-                <li><a href="{{ route('seminuevos.contacto') }}">Contacto</a></li>
+                <li><a href="{{ route('seminuevos.contacto', ['id' => $id]) }}">Contacto</a></li>
             </ul>
-            <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn btn-green">
+            <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}" class="btn btn-green">
                 Ver inventario
             </a>
         </nav>
@@ -960,10 +960,10 @@
                     Calidad, confianza y opciones para cada estilo de vida.
                 </p>
                 <div class="hero-buttons">
-                    <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn btn-green">
+                    <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}" class="btn btn-green">
                         Explorar inventario
                     </a>
-                    <a href="{{ route('seminuevos.nosotros') }}" class="btn btn-outline">
+                    <a href="{{ route('seminuevos.nosotros', ['id' => $id]) }}" class="btn btn-outline">
                         Conócenos
                     </a>
                 </div>
@@ -981,7 +981,7 @@
                 <img src="{{ asset('img/seminuevos/ImagenFlotilla.jpeg') }}">
             </div>
             <div class="about-content">
-                <span class="section-tag">CONOCE JETVAN</span>
+                <!-- <span class="section-tag">CONOCE JETVAN</span> -->
                 <h2>
                     Tu próximo vehículo
                     <span>comienza aquí.</span>
@@ -1046,7 +1046,7 @@
                         Descubre nuestras diferentes categorías de vehículos seminuevos.
                     </p>
                 </div>
-                <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn btn-green">
+                <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}" class="btn btn-green">
                     Ver inventario
                 </a>
             </div>
@@ -1058,65 +1058,61 @@
                     <div class="carousel-track" id="carouselTrack">
                         <!-- SEDAN -->
                         <article class="category-card">
-                            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85"
-                                alt="Vehículo sedán">
+                                <img src="{{ asset('img/seminuevos/Sedan.jpg') }}">
                             <div class="category-overlay">
                                 <span>01</span>
                                 <h3>Sedanes</h3>
                                 <p>Elegancia y comodidad para cada viaje.</p>
-                                <a href="{{ route('seminuevos.catalogo-unidades') }}?tipo=sedan">
+                                <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}?tipo=sedan">
                                     Explorar categoría →
                                 </a>
                             </div>
                         </article>
                         <!-- SUV -->
                         <article class="category-card">
-                            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85"
-                                alt="Vehículo SUV">
+                            <img src="{{ asset('img/seminuevos/Suv.jpg') }}">
                             <div class="category-overlay">
                                 <span>02</span>
                                 <h3>SUV</h3>
                                 <p>Espacio, comodidad y versatilidad.</p>
-                                <a href="{{ route('seminuevos.catalogo-unidades') }}?tipo=suv">
+                                <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}?tipo=suv">
                                     Explorar categoría →
                                 </a>
                             </div>
                         </article>
                         <!-- PICKUP -->
                         <article class="category-card">
-                            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=85"
-                                alt="Camioneta Pickup">
+                            <img src="{{ asset('img/seminuevos/Pickup.jpg') }}">
                             <div class="category-overlay">
                                 <span>03</span>
                                 <h3>Pickups</h3>
                                 <p>Fuerza y capacidad para cualquier desafío.</p>
-                                <a href="{{ route('seminuevos.catalogo-unidades') }}?tipo=pickup">
+                                <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}?tipo=pickup">
                                     Explorar categoría →
                                 </a>
                             </div>
                         </article>
                         <!-- COUPE -->
                         <article class="category-card">
-                            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85"
+                             <img src="{{ asset('img/seminuevos/Cupe.jpg') }}">
                                 alt="Vehículo coupé">
                             <div class="category-overlay">
                                 <span>04</span>
                                 <h3>Coupés</h3>
                                 <p>Diseño deportivo y personalidad.</p>
-                                <a href="{{ route('seminuevos.catalogo-unidades') }}?tipo=coupe">
+                                <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}?tipo=coupe">
                                     Explorar categoría →
                                 </a>
                             </div>
                         </article>
                         <!-- HATCHBACK -->
                         <article class="category-card">
-                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85"
-                                alt="Vehículo hatchback">
+                            <img src="{{ asset('img/seminuevos/Hastchback.jpg') }}">
                             <div class="category-overlay">
                                 <span>05</span>
                                 <h3>Hatchbacks</h3>
                                 <p>Practicidad y estilo en cada recorrido.</p>
-                                <a href="{{ route('seminuevos.catalogo-unidades') }}?tipo=hatchback">
+                                <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}?tipo=hatchback">
                                     Explorar categoría →
                                 </a>
                             </div>
@@ -1139,7 +1135,7 @@
                     Explora nuestro inventario y encuentra
                     una opción para ti.
                 </p>
-                <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn btn-green">
+                <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}" class="btn btn-green">
                     Explorar inventario
                 </a>
             </div>
@@ -1160,13 +1156,13 @@
             </div>
             <div class="footer-links">
                 <h3>Navegación</h3>
-                <a href="{{ route('seminuevos.inicio') }}">Inicio</a>
-                <a href="{{ route('seminuevos.nosotros') }}">Nosotros</a>
+                <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}">Inicio</a>
+                <a href="{{ route('seminuevos.nosotros', ['id' => $id]) }}">Nosotros</a>
             </div>
             <div class="footer-links">
                 <h3>Contacto</h3>
-                <a href="{{ route('seminuevos.contacto') }}">Contacto</a>
-                <a href="{{ route('seminuevos.catalogo-unidades') }}">Ver vehículos</a>
+                <a href="{{ route('seminuevos.contacto', ['id' => $id]) }}">Contacto</a>
+                <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}">Ver vehículos</a>
             </div>
         </div>
         <div class="footer-bottom">

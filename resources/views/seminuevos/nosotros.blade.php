@@ -572,14 +572,14 @@
     <!-- NAVBAR -->
     <header class="header">
         <nav class="navbar">
-            <a href="{{ route('seminuevos.inicio') }}" class="logo">
+            <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}" class="logo">
                 Jet<span>Van</span>
             </a>
             <ul class="nav-links">
-                <li><a href="{{ route('seminuevos.inicio') }}">Inicio</a></li>
-                <li><a href="{{ route('seminuevos.contacto') }}">Contacto</a></li>
+                <li><a href="{{ route('seminuevos.inicio', ['id' => $id]) }}">Inicio</a></li>
+                <li><a href="{{ route('seminuevos.contacto', ['id' => $id]) }}">Contacto</a></li>
             </ul>
-            <a href="{{ route('seminuevos.catalogo-unidades') }}" class="btn-green">
+            <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}" class="btn-green">
                 Ver inventario
             </a>
         </nav>
@@ -600,24 +600,21 @@
     <!-- QUIENES SOMOS -->
     <section class="about-section" id="nosotros">
         <div class="about-image">
-            <img src="https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=1000&q=80"
-                alt="Vehículos JetVan">
+            <img src="{{ asset('img/seminuevos/F10.png') }}">
         </div>
         <div class="about-text">
             <p class="section-tag">QUIÉNES SOMOS</p>
             <h2>
-                Conectamos tus necesidades con las mejores
-                <span>soluciones de movilidad.</span>
+                Jet Van, es una empresa líder y pionera en el arrendamiento y administración
+                de flotillas en México.
+                <span>Con 40 años de experiencia.</span>
             </h2>
             <p>
-                En JetVan trabajamos para ofrecer alternativas
-                de movilidad mediante una selección de vehículos
-                que respondan a diferentes necesidades.
-            </p>
-            <p>
-                Nuestro compromiso es brindar una experiencia
-                de compra clara, cercana y confiable, acompañando
-                a nuestros clientes durante su proceso de elección.
+                Jet Van ofrece soluciones integrales de administración de flotillas mediante servicios de arrendamiento
+                con y sin opción a compra a dependencias clave del sector público, estatal y municipal, así como a la
+                iniciativa privada con operaciones nacionales e internacionales. Contamos con cobertura nacional y
+                experiencia comprobada, así como una red operativa de sucursales y talleres propios de mantenimiento en
+                todo el país, lo que nos permite optimizar costos y ofrecer una respuesta rápida y eficaz.
             </p>
         </div>
     </section>
@@ -669,20 +666,17 @@
             <div class="mission-icon">🎯</div>
             <h2>Nuestra misión</h2>
             <p>
-                Ofrecer soluciones de movilidad mediante una
-                selección de vehículos y una atención orientada
-                a las necesidades de nuestros clientes, buscando
-                generar confianza y satisfacción en cada experiencia.
+                Ser una empresa arrendadora con planes y servicios diseñados a cubrir las
+                expectativas y necesidades de nuestros clientes.
             </p>
         </article>
         <article class="mission-card">
             <div class="mission-icon">👁</div>
             <h2>Nuestra visión</h2>
             <p>
-                Consolidarnos como una empresa reconocida
-                en el sector automotriz por nuestra atención,
-                compromiso y capacidad para ofrecer alternativas
-                de movilidad a nuestros clientes.
+                Ser una empresa dedicada a ofrecer en arrendamiento puro y simple,
+                ofreciendo una solución financiera y fiscal integral, adecuada a las necesidades
+                de nuestros clientes, fortaleciendo su competitividad.
             </p>
         </article>
     </section>
@@ -771,7 +765,7 @@
         <p>
             Explora nuestro inventario y descubre las unidades disponibles.
         </p>
-        <a href="{{ route('seminuevos.catalogo-unidades') }}">
+        <a href="{{ route('seminuevos.catalogo-unidades', ['id' => $id]) }}">
             Explorar inventario →
         </a>
     </section>

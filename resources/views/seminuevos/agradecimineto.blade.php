@@ -317,7 +317,7 @@
             <ul class="nav-links">
 
             </ul>
-            <a href="{{ route('seminuevos.inicio') }}" class="btn-green">
+            <a href="{{ route('seminuevos.inicio', ['id' => $tipo]) }}" class="btn-green">
                 Inicio
             </a>
         </nav>
@@ -384,9 +384,9 @@
                     <label for="telefono">Transmision</label>
                     <p>{{$ver_datos->transmision}}</p>
                 </div>
-                <button class="submit-button" href="{{ route('seminuevos.inicio') }}">
-                    Volver al inicio
-                </button>
+                <a class="submit-button" href="{{ route('seminuevos.inicio', ['id' => $tipo]) }}" class="btn-green">
+                Volver al inicio
+            </a>
             </form>
         </section>
     </main>
