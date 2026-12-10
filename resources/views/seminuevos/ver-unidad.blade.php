@@ -744,17 +744,17 @@
     <!-- Columna Izquierda: Galería de imágenes -->
     <div class="gallery-column">
       <div class="main-image-wrapper">
-        <img src="{{ asset('img/seminuevos/car1.jpg') }}">
+        <img src="{{ asset('img/seminuevos/asian.png') }}">
 
         <button class="nav-arrow next-btn" aria-label="Siguiente imagen">
-          <i class="fa-solid fa-chevron-right"></i>
+          {{-- <i class="fa-solid fa-chevron-right"></i> --}}
         </button>
 
-        <span class="image-counter">1 / 9</span>
+        {{-- <span class="image-counter">1 / 9</span> --}}
       </div>
 
       <!-- Miniaturas -->
-      <div class="thumbnails-row">
+{{--       <div class="thumbnails-row">
         <button class="thumb-item active">
           <img src="{{ asset('img/seminuevos/car1.jpg') }}">
         </button>
@@ -773,7 +773,7 @@
         <button class="thumb-item">
           <img src="{{ asset('img/seminuevos/car1.jpg') }}">
         </button>
-      </div>
+      </div> --}}
     </div>
 
     <!-- Columna Derecha: Panel de información y precios -->
@@ -845,7 +845,7 @@
           </div>
 
           <!-- Especificaciones adicionales -->
-          <div class="specs-extra" id="extraSpecs">
+          <div class="specs-extra active" id="extraSpecs">
             <div class="specs-grid">
               <div class="spec-item">
                 <span class="spec-label">Marca</span>

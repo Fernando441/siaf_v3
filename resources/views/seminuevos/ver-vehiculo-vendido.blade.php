@@ -402,7 +402,7 @@
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <img src="{{ asset('img/seminuevos/car1.jpg') }}" style="width: 100%">
+                                        <img src="{{ asset('img/seminuevos/asian.png') }}" style="width: 100%">
                                     </div>
                                 </div>
 
