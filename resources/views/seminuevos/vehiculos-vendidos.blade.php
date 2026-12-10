@@ -152,7 +152,7 @@
                                       <div class="col-lg-9">
                                         <div class="row">
                                           <!-- graficaEquiposAsignados -->
-                                          <div class="col-lg-8 col-md-6 mb-4">
+                                          <div class="col-lg-12 col-md-6 mb-4">
                                             <canvas id="graficaVehiculosEstados"></canvas>
                                                 @php
                                                     $datosVehiculosEstados = $vehiculos_vendidos->where('estatus_pago', 1)
@@ -166,7 +166,7 @@
                                                 </script>
                                           </div>
                                           <!-- graficaTiposEquipos -->
-                                          <div class="col-lg-4 col-md-6">
+{{--                                           <div class="col-lg-4 col-md-6">
                                             <canvas id="graficaVehiculosModelo"></canvas>
                                                 @php
                                                     $datosVehiculosModelo =  $vehiculos_vendidos->where('estatus_pago', 1)
@@ -178,7 +178,7 @@
                                                     window.datosVehiculosModelo = @json($datosVehiculosModelo);
                                                     console.log(window.datosVehiculosModelo);
                                                 </script>
-                                          </div>
+                                          </div> --}}
                                         </div>
 
                                         <div class="row">
@@ -201,6 +201,22 @@
                                                         </div>
                                                       </div>
                                                     </div>
+                                                  </div>
+                                              </div>
+
+                                              <div class="row">
+                                                  <div class="col-lg-12 col-md-12">
+                                                    <canvas id="graficaVehiculosModelo"></canvas>
+                                                        @php
+                                                            $datosVehiculosModelo =  $vehiculos_vendidos->where('estatus_pago', 1)
+                                                                ->groupBy(fn($unid) => trim($unid->modelo))
+                                                                ->map(fn($modelo) => $modelo->count());
+                                                        @endphp
+
+                                                        <script>
+                                                            window.datosVehiculosModelo = @json($datosVehiculosModelo);
+                                                            console.log(window.datosVehiculosModelo);
+                                                        </script>
                                                   </div>
                                               </div>
 
