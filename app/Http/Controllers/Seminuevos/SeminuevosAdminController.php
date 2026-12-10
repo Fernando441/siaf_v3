@@ -273,7 +273,7 @@ class SeminuevosAdminController extends Controller
         //     ->where('seminuevos_venta_estatus_id', 3)
         //     ->get();
 
-        $apartadosvencidos = SeminuevosVenta::where('fecha_apartado', '<=', now()->subDays(2)->startOfDay())
+        $apartadosvencidos = SeminuevosVenta::where('fecha_apartado', '<=', now()->subDays(1)->startOfDay())
             ->where('seminuevos_venta_estatus_id', 3)
             ->get();
         // dd($actividadesVencidas);
