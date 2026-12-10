@@ -269,8 +269,16 @@ class SeminuevosAdminController extends Controller
     public function vehiculosapartados()
     {
         $vehiculos_apartados = SeminuevosVenta::where('seminuevos_venta_estatus_id', 3)->get();
-        
-        return view('seminuevos.vehiculos-apartados', compact('vehiculos_apartados'));
+        // $apartadosvencidos = SeminuevosVenta::where('fecha_apartado', '<=', now()->subDays(1))
+        //     ->where('seminuevos_venta_estatus_id', 3)
+        //     ->get();
+
+        $apartadosvencidos = SeminuevosVenta::where('fecha_apartado', '<=', now()->subDays(2)->startOfDay())
+            ->where('seminuevos_venta_estatus_id', 3)
+            ->get();
+        // dd($actividadesVencidas);
+
+        return view('seminuevos.vehiculos-apartados', compact('vehiculos_apartados', 'apartadosvencidos'));
     }
 
     public function vervehiculoapartado($id_unidad)

@@ -204,14 +204,16 @@
             <div class="card card-custom gutter-b">
                 <div class="card-header">
                     <h3 class="card-title">Pendiente - <span style="font-weight: 600">{{ $pendiente->titulo }}</span>   </h3>
+				    <div class="card-toolbar">
+	                    @if($pendiente->op_finalizado == 0)
+		  					<div class="">
+		  						<button id="finalizar_pendiente" class="btn btn-warning">Marcar como finalizado</button>
+		 					</div>
+	 					@endif
+				    </div>
 
-                    @if($pendiente->op_finalizado == 0)
-	  					<div class="flex gap-3 mt-2">
-	  						<button id="finalizar_pendiente"  class="btn btn-success">Marcar como finalizado</button>
-	 					</div>
- 					@endif
 
-				 <form method="post" id="form_pendiente" action="{{ route('taller.pendientefinalizado') }}" enctype="multipart/form-data">
+					<form method="post" id="form_pendiente" action="{{ route('taller.pendientefinalizado') }}" enctype="multipart/form-data">
 				    @csrf
 				    <input type="hidden" name="id" id="id" value="{{ $pendiente->id }}">
 				 </form>
@@ -308,7 +310,7 @@
 
 		                              	<div class="row">
 		                              		<div class="col-lg-12 text-right">
-		                              			<button type="button"  id="btnGuardar" class="btn btn-success"><i class="la la-plus"></i>Guardar</button>
+		                              			<button type="button"  id="btnGuardar" class="btn btn-primary"><i class="la la-plus"></i>Guardar</button>
 		                              		</div>
 		                              	</div>
 	                              	@endif

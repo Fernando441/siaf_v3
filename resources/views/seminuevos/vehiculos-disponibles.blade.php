@@ -48,6 +48,9 @@
           object-fit: cover;  
           flex-shrink: 0; 
         }
+
+
+        
     </style>
     
 
@@ -100,7 +103,7 @@
                                   </div>
 
                                   <div class="stat-icon">
-                                    <i class="fas fa-laptop"></i>
+                                    <i class="fas fa-car"></i>
                                   </div>
                                 </div>
                               </div>
@@ -339,6 +342,7 @@
                             <table class="table table-hover table-checkable seminuevos_tab" id="kdatatable_vehiculos_disponibles">
                                 <thead>
                                 <tr>
+                                    <th class="text-center">Opciones</th>
                                     <th>No. Serie</th>
                                     <th>Económico</th>
                                     <th>Vehiculo</th>
@@ -350,19 +354,28 @@
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
-                                  <th class="text-center">Opciones</th>
+                                  
                                 </tr>
                                 </thead>
 
                                 <tbody>
                                     @foreach($vehiculos_pendientes as $unid)
                                         <tr>
+                                            <td class="text-center">
+                                               <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
+                                                        <i class="far fa-file-pdf"></i>
+                                                </button>
+
+                                                <a href="{{ route('seminuevos.vervehiculoseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
+
+                                                <a href="{{ route('seminuevos.editarvehiculo',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                            </td>
                                             <td>{{ $unid->serie }}</td>
                                             <td>{{ $unid->economico }}</td>
                                             <td>{{ $unid->vehiculo }}</td>
                                             <td>{{ $unid->modelo }}</td>
                                             <td class="user-cell">
-                                                <img src="{{ asset('img/seminuevos/car1.jpg') }}">
+                                                {{-- <img src="{{ asset('img/seminuevos/car1.jpg') }}"> --}}
                                                 <span>{{ $unid->placas }}</span>
                                             </td>
                                             <td>{{ $unid->estado }}</td>
@@ -393,21 +406,14 @@
                                                 @endif
                                             </td>
 
-                                            <td class="text-center">
-                                               <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
-                                                        <i class="far fa-file-pdf"></i>
-                                                </button>
 
-                                                <a href="{{ route('seminuevos.vervehiculoseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
-
-                                                <a href="{{ route('seminuevos.editarvehiculo',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
-                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
 
                                 <tfoot>
                                 <tr>
+                                    <th class="text-center">Opciones</th>
                                     <th>No. Serie</th>
                                     <th>Económico</th>
                                     <th>Vehiculo</th>
@@ -419,7 +425,7 @@
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
-                                  <th class="text-center">Opciones</th>
+                                  
                                 </tr>
                                 </tfoot>
 

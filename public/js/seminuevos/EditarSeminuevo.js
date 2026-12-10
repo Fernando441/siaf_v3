@@ -249,7 +249,7 @@ var Modulo = function() {
             "    </td>",
             "    <td>" +
             "       <div class='form-group mb-0'>" +
-            "               <input type='number' class='form-control monto' id='monto" + contadorDocumentos + "' name='monto[" + contadorDocumentos + "]' required />",
+            "               <input type='text' class='form-control monto' id='monto" + contadorDocumentos + "' name='monto[" + contadorDocumentos + "]' />",
             "       </div>" +
             "    </td>",
             "    <td>",

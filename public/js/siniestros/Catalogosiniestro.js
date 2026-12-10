@@ -25,7 +25,7 @@ $("#kdatatable_inventario").DataTable({
     pageLength: 25,
 
     scrollX: true,
-    scrollY: '500px',
+    // scrollY: '500px',
     scrollCollapse: false,
 
     fixedColumns: {

@@ -213,6 +213,8 @@
 			background-color: #2c681d;
 			color: #ffffff;
 		}
+
+
 	</style>
 
 	<!-- @if (Session::has('permisos'))
@@ -761,8 +763,5 @@
 			</div>
 		</div>
 	</div>
-
-
-
 
 @endsection

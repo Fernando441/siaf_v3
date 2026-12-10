@@ -55,7 +55,7 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                     'transmision' => $row['transmision'],
                     'precio_publico' => $precio_publico,
                     'precio_cliente' => $precio_cliente,
-                    'seminuevos_venta_estatus_id' => 1,
+                    'seminuevos_venta_estatus_id' => 2,
                     'iduserCreated' =>auth()->user()->id,
                     'iduserUpdated' =>auth()->user()->id,
                     'created_at' =>date('Y-m-d H:i:s'),

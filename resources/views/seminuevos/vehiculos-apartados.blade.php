@@ -39,6 +39,38 @@
             padding: 8px 12px;
             border-radius: 8px;
         }
+
+/* CONTENEDOR PRINCIPAL DE ALERTAS */
+.alertas-scroll {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 5px 10px 10px 5px;
+}
+
+/* ESPACIADO ENTRE FILAS */
+.alertas-scroll > div {
+    margin-bottom: 20px;
+}
+
+/* SCROLL PERSONALIZADO */
+.alertas-scroll::-webkit-scrollbar {
+    width: 7px;
+}
+
+.alertas-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.alertas-scroll::-webkit-scrollbar-thumb {
+    background: #c5cbd3;
+    border-radius: 10px;
+}
+
+.alertas-scroll::-webkit-scrollbar-thumb:hover {
+    background: #98a2b3;
+}
     </style>
     
 
@@ -67,10 +99,56 @@
                             </div>
                         </div>
                         <div class="card-body">
+
+
+                            <div class="row alertas-scroll">
+                                @foreach($apartadosvencidos as $vencidos)
+                                    <div class="col-lg-4">
+                                        <div class="alerta-actividad-vencida">
+                                            <div class="alerta-icono">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <div class="alerta-contenido">
+                                                <div class="alerta-header">
+                                                    <h5>Unidad apartada</h5>
+                                                    <span class="alerta-badge">Vencida</span>
+                                                </div>
+                                                <p>
+                                                    La siguiente unidad ya excedió el limite permitido para ser apartado.
+                                                </p>
+                                                <div class="alerta-detalles">
+                                                    <div>
+                                                        <small>Serie</small>
+                                                        <strong>{{ $vencidos->serie }}</strong>
+                                                    </div>
+                                                    <div>
+                                                        <small>Cliente</small>
+                                                        <strong>{{ $vencidos->nombre_cliente }}</strong>
+                                                    </div>
+                                                </div>
+
+                                                <div class="alerta-footer">
+                                                    <span>
+                                                        <i class="fas fa-clock"></i>
+                                                        {{ $vencidos->fecha_apartado }}
+                                                    </span>
+                                                    <a href="{{ route('seminuevos.editarvehiculoapartado',$vencidos->id) }}" class="btn-atender">
+                                                        Atender unidad
+                                                        <i class="fas fa-arrow-right"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+
                             <!--begin: Datatable-->
                             <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
                                 <thead>
                                 <tr>
+                                    <th class="text-center">Opciones</th>
                                     <th>No. Serie</th>
                                     <th>Económico</th>
                                     <th>Vehiculo</th>
@@ -82,13 +160,27 @@
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
-                                  <th class="text-center">Opciones</th>
+                                  
                                 </tr>
                                 </thead>
 
                                 <tbody>
                                     @foreach($vehiculos_apartados as $unid)
                                         <tr>
+                                            <td class="text-center">
+                                                {{-- <meta name="csrf-token" content="{{ csrf_token() }}"> --}}
+{{--                                                 <button type="button" id="btnEnviarCorreo" data-id="{{ $unid->id }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon">
+                                                    <i class="flaticon-mail"></i>
+                                                </button> --}}
+
+                                               <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
+                                                        <i class="far fa-file-pdf"></i>
+                                                </button>
+                                                
+                                                <a href="{{ route('seminuevos.vervehiculoapartado', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
+
+                                                <a href="{{ route('seminuevos.editarvehiculoapartado',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                            </td>
                                             <td>{{ $unid->serie }}</td>
                                             <td>{{ $unid->economico }}</td>
                                             <td>{{ $unid->vehiculo }}</td>
@@ -122,26 +214,14 @@
                                                 @endif
                                             </td>
 
-                                            <td class="text-center">
-                                                {{-- <meta name="csrf-token" content="{{ csrf_token() }}"> --}}
-{{--                                                 <button type="button" id="btnEnviarCorreo" data-id="{{ $unid->id }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon">
-                                                    <i class="flaticon-mail"></i>
-                                                </button> --}}
 
-                                               <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
-                                                        <i class="far fa-file-pdf"></i>
-                                                </button>
-                                                
-                                                <a href="{{ route('seminuevos.vervehiculoapartado', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
-
-                                                <a href="{{ route('seminuevos.editarvehiculoapartado',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
-                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
 
                                 <tfoot>
                                 <tr>
+                                    <th class="text-center">Opciones</th>
                                     <th>No. Serie</th>
                                     <th>Económico</th>
                                     <th>Vehiculo</th>
@@ -153,7 +233,7 @@
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
-                                  <th class="text-center">Opciones</th>
+                                  
                                 </tr>
                                 </tfoot>
 

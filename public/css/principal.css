@@ -1,6 +1,134 @@
 .oculto{
     display: none;
 }
+/*ALerta*/
+
+.alerta-actividad-vencida {
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+    background: #fff8f8;
+    border: 1px solid #f5d6d6;
+    border-left: 4px solid #dc5555;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.alerta-icono {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fde8e8;
+    color: #d94b4b;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.alerta-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.alerta-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.alerta-header h5 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #344054;
+}
+
+.alerta-badge {
+    background: #fde5e5;
+    color: #c53e3e;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.alerta-contenido > p {
+    color: #7c8494;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.alerta-detalles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #f1dddd;
+}
+
+.alerta-detalles div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.alerta-detalles small {
+    font-size: 11px;
+    color: #999fac;
+}
+
+.alerta-detalles strong {
+    font-size: 13px;
+    color: #344054;
+}
+
+.alerta-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 15px;
+}
+
+.alerta-footer > span {
+    font-size: 10px;
+    color: #c65353;
+    font-weight: 600;
+}
+
+.btn-atender {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d94b4b;
+    color: #fff !important;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: .2s;
+}
+
+.btn-atender:hover {
+    background: #bd3939;
+}
+
+@media(max-width: 650px) {
+    .alerta-detalles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .alerta-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/*END ALERTA*/
 
 .btn.btn-login {
   color: #ffffff;

@@ -89,7 +89,7 @@
                                   </div>
 
                                   <div class="stat-icon">
-                                    <i class="fas fa-laptop"></i>
+                                    <i class="fas fa-car"></i>
                                   </div>
                                 </div>
                               </div>
@@ -269,6 +269,8 @@
                             <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
                                 <thead>
                                 <tr>
+                                    <th class="text-center">Opciones</th>
+                                    <th>Estatus pago</th>
                                     <th>No. Serie</th>
                                     <th>Económico</th>
                                     <th>Vehiculo</th>
@@ -280,14 +282,32 @@
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
-                                    <th>Estatus pago</th>
-                                  <th class="text-center">Opciones</th>
+                                    
+                                  
                                 </tr>
                                 </thead>
 
                                 <tbody>
                                     @foreach($vehiculos_vendidos as $unid)
                                         <tr>
+                                            <td class="text-center">
+                                               <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
+                                                        <i class="far fa-file-pdf"></i>
+                                                </button>
+
+                                                <a href="{{ route('seminuevos.vervehiculovendido', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
+
+                                                @if($unid->estatus_pago == 0)
+                                                    <a href="{{ route('seminuevos.editarvehiculovendido',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if($unid->estatus_pago == 0)
+                                                    <span class="label font-weight-bold label-outline-danger label-inline" style="width: 120px; font-size: 10px; font-weight: bold;">Sin Pago</span>
+                                                @else
+                                                    <span class="label font-weight-bold label-outline-success label-inline">Pagado</span>
+                                                @endif
+                                            </td>
                                             <td>{{ $unid->serie }}</td>
                                             <td>{{ $unid->economico }}</td>
                                             <td>{{ $unid->vehiculo }}</td>
@@ -321,31 +341,16 @@
                                                 @endif
                                             </td>
 
-                                            <td>
-                                                @if($unid->estatus_pago == 0)
-                                                    <span class="label font-weight-bold label-outline-danger label-inline" style="width: 120px; font-size: 10px; font-weight: bold;">No Pago</span>
-                                                @else
-                                                    <span class="label font-weight-bold label-outline-success label-inline">Pagado</span>
-                                                @endif
-                                            </td>
 
-                                            <td class="text-center">
-                                               <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
-                                                        <i class="far fa-file-pdf"></i>
-                                                </button>
 
-                                                <a href="{{ route('seminuevos.vervehiculovendido', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
-
-                                                @if($unid->estatus_pago == 0)
-                                                    <a href="{{ route('seminuevos.editarvehiculovendido',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
-                                                @endif
-                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
 
                                 <tfoot>
                                 <tr>
+                                    <th class="text-center">Opciones</th>
+                                    <th>Estatus pago</th>
                                     <th>No. Serie</th>
                                     <th>Económico</th>
                                     <th>Vehiculo</th>
@@ -357,8 +362,8 @@
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
-                                    <th>Estatus pago</th>
-                                  <th class="text-center">Opciones</th>
+                                    
+                                  
                                 </tr>
                                 </tfoot>
 

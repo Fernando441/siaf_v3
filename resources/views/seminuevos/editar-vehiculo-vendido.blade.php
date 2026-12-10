@@ -41,7 +41,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_2">Evidencia pago</a>
+                            <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_2">Evidencias</a>
                         </li>
 
                         <li class="nav-item">
@@ -172,7 +172,8 @@
                                 <tr>
                                     <th scope="col">Documento</th>
                                     <th scope="col">Tipo de Documento</th>
-                                    <th scope="col">Monto</th>
+                                    <th scope="col">Comentario</th>
+                                    <th scope="col">Usuario</th>
                                     <th scope="col">Opción</th>
                                 </tr>
                                 </thead>
@@ -181,11 +182,14 @@
                                         <tr id="trDocumento{{ $documento->id }}">
                                             <td><a href="{{ route('archivo.evidenciapagoseminuevos', ['id'=>$documento->id]) }}" class="link-primary" target="_blank"> {{ $documento->seminuevosTipoPago->tipo_evidencia }} </a></td>
                                             <td>{{ $documento->seminuevosTipoPago->tipo_evidencia }}</td>
-                                            <td>${{ $documento->monto }}</td>
+                                            <td>{{ $documento->monto }}</td>
+                                            <td>{{ $documento->userCreated->name }}</td>
                                             <td>
-                                                <a href='#' class='btn btn-sm btn-clean btn-hover-icon-success btn-icon hrefEliminarDocumento' data-id='{{ $documento->id }}' data-documento='{{ $documento->documento }}'  data-toggle='tooltip' data-theme='dark' title='Eliminar'>
-                                                    <i class='flaticon-delete'></i>
-                                                </a>
+                                                @if(auth()->user()->id == $documento->iduserCreated)
+                                                    <a href='#' class='btn btn-sm btn-clean btn-hover-icon-success btn-icon hrefEliminarDocumento' data-id='{{ $documento->id }}' data-documento='{{ $documento->documento }}'  data-toggle='tooltip' data-theme='dark' title='Eliminar'>
+                                                        <i class='flaticon-delete'></i>
+                                                    </a>
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach
