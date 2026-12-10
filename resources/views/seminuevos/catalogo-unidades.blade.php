@@ -666,7 +666,7 @@
   <!-- NAVEGACION -->
   <header class="header">
     <nav class="navbar">
-      <a href="{{ route('seminuevos.inicio', ['id' => $id]) }}" class="logo">
+      <a class="logo">
         Jet<span>Van</span>
       </a>
       <ul class="nav-links">
@@ -683,16 +683,30 @@
     <!-- HERO PRINCIPAL -->
     <section class="hero" id="inicio">
       <div class="hero-gallery">
-        <img src="{{ asset('img/seminuevos/car1.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car2.jpg') }}" alt="">
+        <img src="{{ asset('img/seminuevos/aveo.jpg') }}" alt="">
+        @if ($id == 2472087)
+          <img src="{{ asset('img/seminuevos/moto.jpg') }}" alt="">
+        @else
+          <img src="{{ asset('img/seminuevos/Np300.png') }}" alt="">
+        @endif
         <img src="{{ asset('img/seminuevos/car3.jpg') }}" alt="">
         <img src="{{ asset('img/seminuevos/car4.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car5.jpg') }}" alt="">
+        <img src="{{ asset('img/seminuevos/Urvan.jpg') }}" alt="">
         <img src="{{ asset('img/seminuevos/car6.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car7.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car8.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car9.jpg') }}" alt="">
-        <img src="{{ asset('img/seminuevos/car10.jpg') }}" alt="">
+        @if ($id == 2472087)
+          <img src="{{ asset('img/seminuevos/Cuatrimoto.png') }}" alt="">
+        @else
+          <img src="{{ asset('img/seminuevos/car7.jpg') }}" alt="">
+        @endif
+
+        <img src="{{ asset('img/seminuevos/Frontier.jpg') }}" alt="">
+        <img src="{{ asset('img/seminuevos/Duty.jpg') }}" alt="">
+        @if ($id == 2472087)
+          <img src="{{ asset('img/seminuevos/FlotaMotos.png') }}" alt="">
+        @else
+          <img src="{{ asset('img/seminuevos/car10.jpg') }}" alt="">
+        @endif
+
       </div>
       <div class="hero-content">
         <div class="hero-label">
@@ -743,7 +757,7 @@
           @forelse($catalogo_unidades as $unidad)
             <div class="car-card" data-serie="{{ $unidad->serie }}">
               <div class="car-image">
-                <img src="{{ asset('img/seminuevos/car1.jpg') }}">
+                <img src="{{ asset('img/seminuevos/asian.png') }}">
                 <span class="car-tag">DISPONIBLE</span>
               </div>
               <div class="car-info">
@@ -765,7 +779,7 @@
               </div>
             </div>
           @empty
-            
+
 
           @endforelse
           <div class="no-results" id="noResults" style="display: none;">
@@ -915,16 +929,27 @@
 
       paginacion.innerHTML = '';
 
-      if (totalPaginas <= 1) {
-        return;
-      }
+      if (totalPaginas <= 1) return;
+
+      // CONFIGURACION
+      const paginasPorBloque = 12;
+
+      const bloqueActual = Math.floor(
+        (paginaActual - 1) / paginasPorBloque
+      );
+
+      const inicio = bloqueActual * paginasPorBloque + 1;
+
+      const fin = Math.min(
+        inicio + paginasPorBloque - 1,
+        totalPaginas
+      );
 
       // BOTON ANTERIOR
       const anterior = document.createElement('button');
 
       anterior.textContent = '‹';
       anterior.disabled = paginaActual === 1;
-      anterior.setAttribute('aria-label', 'Página anterior');
 
       anterior.addEventListener('click', () => {
         cambiarPagina(paginaActual - 1);
@@ -932,8 +957,8 @@
 
       paginacion.appendChild(anterior);
 
-      // NUMEROS DE PAGINA
-      for (let i = 1; i <= totalPaginas; i++) {
+      // NUMEROS DEL BLOQUE ACTUAL
+      for (let i = inicio; i <= fin; i++) {
 
         const boton = document.createElement('button');
 
@@ -941,7 +966,6 @@
 
         if (i === paginaActual) {
           boton.classList.add('active');
-          boton.setAttribute('aria-current', 'page');
         }
 
         boton.addEventListener('click', () => {
@@ -956,7 +980,6 @@
 
       siguiente.textContent = '›';
       siguiente.disabled = paginaActual === totalPaginas;
-      siguiente.setAttribute('aria-label', 'Página siguiente');
 
       siguiente.addEventListener('click', () => {
         cambiarPagina(paginaActual + 1);

@@ -22,9 +22,6 @@
       padding: 20px;
     }
 
-    
-
-
     .vehicle-container {
       max-width: 1280px;
       margin: 0 auto;
@@ -854,33 +851,33 @@
                 <span class="spec-label">Marca</span>
                 <strong class="spec-value">{{ $ver_unidad->vehiculo }}</strong>
               </div>
-              <div class="spec-item">
+              <!-- <div class="spec-item">
                 <span class="spec-label">Motor</span>
                 <strong class="spec-value">2.0 V4</strong>
-              </div>
-              <div class="spec-item">
+              </div> -->
+              <!-- <div class="spec-item">
                 <span class="spec-label">Combustible</span>
                 <strong class="spec-value">Gasolina</strong>
-              </div>
+              </div> -->
               <div class="spec-item">
                 <span class="spec-label">Color exterior</span>
-                <strong class="spec-value">Blanco</strong>
+                <strong class="spec-value">{{ $ver_unidad->color }}</strong>
               </div>
-              <div class="spec-item">
+              <!-- <div class="spec-item">
                 <span class="spec-label">Color interior</span>
                 <strong class="spec-value">Negro</strong>
-              </div>
+              </div> -->
               <div class="spec-item">
                 <span class="spec-label">Puertas</span>
-                <strong class="spec-value">5</strong>
+                <strong class="spec-value">{{ $ver_unidad->puertas }}</strong>
               </div>
               <div class="spec-item">
                 <span class="spec-label">Pasajeros</span>
-                <strong class="spec-value">5</strong>
+                <strong class="spec-value">{{ $ver_unidad->pasajeros }}</strong>
               </div>
               <div class="spec-item">
                 <span class="spec-label">Tracción</span>
-                <strong class="spec-value">Delantera</strong>
+                <strong class="spec-value">{{ $ver_unidad->transmision }}</strong>
               </div>
               <div class="spec-item">
                 <span class="spec-label">Kilometraje</span>

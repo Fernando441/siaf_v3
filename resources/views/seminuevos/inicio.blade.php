@@ -11,7 +11,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
-
+<style>
+    /* LLAMADO A LA ACCIÓN */
+        .cta {
+            background:
+                linear-gradient(rgba(151, 154, 157, .88),
+                    rgba(10, 14, 18, .88)),
+                url("{{ $id == 5373517
+                ? asset('img/seminuevos/flotas.jpg')
+                : asset('img/seminuevos/FlotaMotos.png') }}");
+                background-size: cover;
+                background-position: center;
+                padding: 100px 20px;
+                text-align: center;
+                color: white;
+        }
+</style>
     <style>
         /* CONFIGURACIÓN GENERAL */
         * {
@@ -141,7 +156,7 @@
             height: 100vh;
             max-height: 900px;
             background-image:
-                url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90");
+                url("{{ asset('img/seminuevos/mg5.jpg') }}");
             background-size: cover;
             background-position: center;
             position: relative;
@@ -397,18 +412,8 @@
             font-weight: 700;
         }
 
-        /* LLAMADO A LA ACCIÓN */
-        .cta {
-            background:
-                linear-gradient(rgba(10, 14, 18, .88),
-                    rgba(10, 14, 18, .88)),
-                url("{{ asset('img/seminuevos/LogoJVCR.png') }}");
-            background-size: cover;
-            background-position: center;
-            padding: 100px 20px;
-            text-align: center;
-            color: white;
-        }
+        
+        
 
         .cta-content {
             max-width: 700px;
@@ -1058,7 +1063,7 @@
                     <div class="carousel-track" id="carouselTrack">
                         <!-- SEDAN -->
                         <article class="category-card">
-                                <img src="{{ asset('img/seminuevos/Sedan.jpg') }}">
+                            <img src="{{ asset('img/seminuevos/Sedan.jpg') }}">
                             <div class="category-overlay">
                                 <span>01</span>
                                 <h3>Sedanes</h3>
@@ -1094,8 +1099,8 @@
                         </article>
                         <!-- COUPE -->
                         <article class="category-card">
-                             <img src="{{ asset('img/seminuevos/Cupe.jpg') }}">
-                                alt="Vehículo coupé">
+                            <img src="{{ asset('img/seminuevos/Cupe.jpg') }}">
+                            alt="Vehículo coupé">
                             <div class="category-overlay">
                                 <span>04</span>
                                 <h3>Coupés</h3>
@@ -1146,7 +1151,7 @@
     <footer class="footer" id="contacto">
         <div class="footer-content container">
             <div class="footer-brand">
-                <a href="#" class="logo">
+                <a class="logo">
                     Jet<span>Van</span>
                 </a>
                 <p>

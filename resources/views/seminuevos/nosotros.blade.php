@@ -600,7 +600,7 @@
     <!-- QUIENES SOMOS -->
     <section class="about-section" id="nosotros">
         <div class="about-image">
-            <img src="{{ asset('img/seminuevos/F10.png') }}">
+            <img src="{{ asset('img/seminuevos/Flota.png') }}">
         </div>
         <div class="about-text">
             <p class="section-tag">QUIÉNES SOMOS</p>
@@ -625,14 +625,14 @@
                 <span>LO QUE HACEMOS</span>
                 <h2>¿A qué nos dedicamos?</h2>
                 <p>
-                    Trabajamos para ofrecer soluciones de movilidad
-                    que se adapten a diferentes necesidades.
+                    Arrendamiento y administración
+                    de flotillas.
                 </p>
             </div>
             <div class="services-grid">
                 <article class="service-card">
                     <div class="service-icon">🚐</div>
-                    <h3>Comercialización de vehículos</h3>
+                    <h3>Arrendamiento de vehículos</h3>
                     <p>
                         Ofrecemos un catálogo de unidades para que
                         nuestros clientes encuentren alternativas
