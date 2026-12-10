@@ -386,7 +386,7 @@
       border-bottom: 1px solid #eee;
     }
 
-    .car-price {
+    .car-prices {
       color: #20252b;
       font-size: 23px;
       font-weight: 900;
@@ -659,6 +659,240 @@
       color: #888;
       font-size: 12px;
     }
+
+    /* ===== CATÁLOGO JETVAN ===== */
+
+    .catalog-section {
+      padding: 65px 7%;
+      background: #f4f6f4;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ENCABEZADO */
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      gap: 20px;
+    }
+
+    .section-label {
+      color: #35d936;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .catalog-header h2 {
+      color: #15191c;
+      font-size: 32px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .catalog-header p {
+      color: #737a7d;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .catalog-counter {
+      background: #15191c;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      border-left: 4px solid #43e83f;
+    }
+
+    .catalog-counter strong {
+      color: #43e83f;
+      font-size: 27px;
+    }
+
+    .catalog-counter span {
+      font-size: 11px;
+      color: #c6caca;
+    }
+
+    /* GRID */
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    /* TARJETAS */
+
+    .car-cards {
+      background: #ffffff;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid #e7eae7;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+      transition: all .3s ease;
+    }
+
+    .car-cards:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      border-color: #43e83f;
+    }
+
+    /* IMAGEN */
+
+    .car-image {
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      background: #e9ece9;
+    }
+
+    .car-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .car-cards:hover .car-image img {
+      transform: scale(1.07);
+    }
+
+    /* ETIQUETA DE MARCA */
+
+    .car-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #43e83f;
+      color: #101510;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 8px 13px;
+      border-radius: 5px;
+    }
+
+    /* INFORMACIÓN */
+
+    .car-info {
+      padding: 22px;
+    }
+
+    .car-category {
+      color: #39d83a;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .car-info h3 {
+      color: #171b1e;
+      font-size: 19px;
+      font-weight: 800;
+      margin: 8px 0 18px;
+    }
+
+    /* MODELOS */
+
+    .car-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-top: 1px solid #edf0ed;
+      border-bottom: 1px solid #edf0ed;
+    }
+
+    .car-details span {
+      color: #858b8d;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .car-details strong {
+      color: #242a2c;
+      font-size: 13px;
+    }
+
+    /* PRECIO */
+
+    .car-price {
+      background: #171c1f;
+      padding: 16px;
+      margin-top: 17px;
+      border-radius: 9px;
+      border-left: 4px solid #43e83f;
+    }
+
+    .car-price span {
+      display: block;
+      color: #b7c0bc;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    .car-price strong {
+      display: block;
+      color: #43e83f;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .car-price small {
+      font-size: 11px;
+      color: white;
+    }
+
+    .car-price p {
+      color: #d2d7d3;
+      font-size: 11px;
+      margin: 5px 0 0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 992px) {
+      .cars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .catalog-section {
+        padding: 40px 5%;
+      }
+
+      .catalog-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .catalog-header h2 {
+        font-size: 25px;
+      }
+
+      .cars-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .car-image {
+        height: 220px;
+      }
+
+      .catalog-counter {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
   </style>
 </head>
 
@@ -740,10 +974,6 @@
               Encuentra el vehículo ideal para ti.
             </p>
           </div>
-          <div class="inventory-count">
-            Vehículos encontrados:
-            <strong id="totalAutos">0</strong>
-          </div>
         </div>
         <!-- BUSCADOR POR NUMERO DE SERIE -->
         <div class="search-panel">
@@ -770,7 +1000,7 @@
                   <span>{{ $unidad->transmision }}</span>
                   <!-- <span>{{ $unidad->estado }}</span> -->
                 </div>
-                <div class="car-price">
+                <div class="car-prices">
                   ${{ number_format($unidad->precio_publico, 2) }} MX
                 </div>
                 <a href="{{ route('seminuevos.ver-unidad', ['tipo' => $id, 'id' => $unidad->id]) }}" class="car-button">
@@ -779,8 +1009,6 @@
               </div>
             </div>
           @empty
-
-
           @endforelse
           <div class="no-results" id="noResults" style="display: none;">
             <h3>No encontramos vehículos</h3>
@@ -788,7 +1016,6 @@
               Actualmente no hay vehículos disponibles.
             </p>
           </div>
-
         </div>
 
         <!-- PAGINACION -->
@@ -798,6 +1025,133 @@
         </div>
       </section>
     </main>
+
+    <!-- CATÁLOGO INFORMATIVO DE VEHÍCULOS -->
+    <section class="catalog-section" id="cars">
+      <div class="cars-grid">
+        <div class="car-cards">
+          <div class="car-image">
+            <img src="{{ asset('img/seminuevos/aveo.jpg') }}" alt="Chevrolet Aveo">
+            <span class="car-tag">CHEVROLET</span>
+          </div>
+          <div class="car-info">
+            <span class="car-category">SEDÁN</span>
+            <h3>CHEVROLET AVEO</h3>
+            <div class="car-details">
+              <span>MODELOS</span>
+              <strong>2020 - 2024</strong>
+            </div>
+            <div class="car-price">
+              <span>RANGO DE PRECIOS</span>
+              <strong>$99,630 <small>MXN</small></strong>
+              <p>Hasta $164,160 MXN</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-cards">
+          <div class="car-image">
+            <img src="{{ asset('img/seminuevos/onix.png') }}" alt="Chevrolet Onix">
+            <span class="car-tag">CHEVROLET</span>
+          </div>
+          <div class="car-info">
+            <span class="car-category">SEDÁN</span>
+            <h3>CHEVROLET ONIX</h3>
+            <div class="car-details">
+              <span>MODELOS</span>
+              <strong>2023</strong>
+            </div>
+            <div class="car-price">
+              <span>RANGO DE PRECIOS</span>
+              <strong>$199,000 <small>MXN</small></strong>
+              <p>Hasta $210,000 MXN</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-cards">
+          <div class="car-image">
+            <img src="{{ asset('img/seminuevos/mg5.png') }}" alt="MG 5">
+            <span class="car-tag">MG</span>
+          </div>
+          <div class="car-info">
+            <span class="car-category">SEDÁN</span>
+            <h3>MG 5</h3>
+            <div class="car-details">
+              <span>MODELOS</span>
+              <strong>2022 - 2024</strong>
+            </div>
+            <div class="car-price">
+              <span>RANGO DE PRECIOS</span>
+              <strong>$159,800 <small>MXN</small></strong>
+              <p>Hasta $194,000 MXN</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-cards">
+          <div class="car-image">
+            <img src="{{ asset('img/seminuevos/versa.jpg') }}" alt="Nissan Versa">
+            <span class="car-tag">NISSAN</span>
+          </div>
+          <div class="car-info">
+            <span class="car-category">SEDÁN</span>
+            <h3>NISSAN VERSA</h3>
+            <div class="car-details">
+              <span>MODELOS</span>
+              <strong>2020 - 2024</strong>
+            </div>
+            <div class="car-price">
+              <span>RANGO DE PRECIOS</span>
+              <strong>$215,000 <small>MXN</small></strong>
+              <p>Hasta $235,000 MXN</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-cards">
+          <div class="car-image">
+            <img src="{{ asset('img/seminuevos/sentra.png') }}" alt="Nissan Sentra">
+            <span class="car-tag">NISSAN</span>
+          </div>
+          <div class="car-info">
+            <span class="car-category">SEDÁN</span>
+            <h3>NISSAN SENTRA</h3>
+            <div class="car-details">
+              <span>MODELOS</span>
+              <strong>2023</strong>
+            </div>
+            <div class="car-price">
+              <span>PRECIO DISPONIBLE</span>
+              <strong>$290,000 <small>MXN</small></strong>
+              <p>Precio de referencia</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-cards">
+          <div class="car-image">
+            <img src="{{ asset('img/seminuevos/logan.png') }}" alt="Renault Logan">
+            <span class="car-tag">RENAULT</span>
+          </div>
+          <div class="car-info">
+            <span class="car-category">SEDÁN</span>
+            <h3>RENAULT LOGAN</h3>
+            <div class="car-details">
+              <span>MODELOS</span>
+              <strong>2023 - 2024</strong>
+            </div>
+            <div class="car-price">
+              <span>RANGO DE PRECIOS</span>
+              <strong>$185,000 <small>MXN</small></strong>
+              <p>Hasta $195,000 MXN</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="footer" id="contacto">
       <div class="footer-content">
@@ -830,214 +1184,94 @@
   </header>
   <!-- JAVASCRIPT: PAGINACION Y BUSQUEDA -->
 
-  <script>
-    // CONFIGURACION
-    const autosPorPagina = 9;
-    let paginaActual = 1;
 
+  <script>
     // OBTENER TODAS LAS TARJETAS
     const tarjetas = Array.from(
       document.querySelectorAll('.car-card')
     );
 
     // ELEMENTOS DEL HTML
-    const paginacion = document.getElementById('pagination');
-    const paginationInfo = document.getElementById('paginationInfo');
+    const buscador = document.getElementById('busqueda');
     const totalAutos = document.getElementById('totalAutos');
     const noResults = document.getElementById('noResults');
     const paginationContainer = document.getElementById('paginationContainer');
-    const buscador = document.getElementById('busqueda');
+    const paginationInfo = document.getElementById('paginationInfo');
 
-    // VEHICULOS FILTRADOS
-    let autosFiltrados = [...tarjetas];
+    // INICIALIZAR CATÁLOGO OCULTO
+    tarjetas.forEach(auto => {
+      auto.style.display = 'none';
+    });
+
+    if (totalAutos) {
+      totalAutos.textContent = '0';
+    }
+
+    if (noResults) {
+      noResults.style.display = 'none';
+    }
+
+    if (paginationContainer) {
+      paginationContainer.style.display = 'none';
+    }
+
+    if (paginationInfo) {
+      paginationInfo.textContent = '';
+    }
 
     // =========================
-    // MOSTRAR VEHICULOS
+    // BUSCADOR POR NÚMERO DE SERIE
     // =========================
-    function mostrarAutos() {
+    function buscarAutos() {
 
-      const totalPaginas = Math.ceil(
-        autosFiltrados.length / autosPorPagina
-      );
+      const texto = buscador.value.trim().toLowerCase();
 
-      // VALIDAR PAGINA ACTUAL
-      paginaActual = Math.min(
-        Math.max(1, paginaActual),
-        Math.max(1, totalPaginas)
-      );
-
-      const inicio = (paginaActual - 1) * autosPorPagina;
-      const fin = inicio + autosPorPagina;
-
-      // OCULTAR TODAS LAS TARJETAS
+      // OCULTAR TODOS LOS VEHÍCULOS
       tarjetas.forEach(auto => {
         auto.style.display = 'none';
       });
 
-      // MOSTRAR SOLAMENTE LOS VEHICULOS DE LA PAGINA ACTUAL
-      autosFiltrados.slice(inicio, fin).forEach(auto => {
+      // SI NO ESCRIBE NADA, NO MOSTRAR VEHÍCULOS
+      if (texto === '') {
+        if (totalAutos) totalAutos.textContent = '0';
+        if (noResults) noResults.style.display = 'none';
+        if (paginationInfo) paginationInfo.textContent = '';
+        return;
+      }
+
+      // BUSCAR POR NÚMERO DE SERIE
+      const autosEncontrados = tarjetas.filter(auto => {
+
+        const serie = (
+          auto.getAttribute('data-serie') || ''
+        ).trim().toLowerCase();
+
+        return serie.includes(texto);
+      });
+
+      // MOSTRAR VEHÍCULOS ENCONTRADOS
+      autosEncontrados.forEach(auto => {
         auto.style.display = '';
       });
 
       // ACTUALIZAR CONTADOR
       if (totalAutos) {
-        totalAutos.textContent = autosFiltrados.length;
+        totalAutos.textContent = autosEncontrados.length;
       }
 
-      // MENSAJE SIN RESULTADOS
-      if (autosFiltrados.length === 0) {
-
-        if (noResults) {
-          noResults.style.display = 'block';
-        }
-
-        if (paginationContainer) {
-          paginationContainer.style.display = 'none';
-        }
-
-      } else {
-
-        if (noResults) {
-          noResults.style.display = 'none';
-        }
-
-        if (paginationContainer) {
-          paginationContainer.style.display = 'flex';
-        }
+      // MOSTRAR MENSAJE SI NO HAY RESULTADOS
+      if (noResults) {
+        noResults.style.display =
+          autosEncontrados.length === 0 ? 'block' : 'none';
       }
 
-      // CREAR PAGINACION
-      crearPaginacion(totalPaginas);
-
-      // ACTUALIZAR INFORMACION
-      const mostrandoHasta = Math.min(
-        fin,
-        autosFiltrados.length
-      );
-
+      // INFORMACIÓN DE RESULTADOS
       if (paginationInfo) {
-        paginationInfo.textContent = autosFiltrados.length > 0
-          ? `Mostrando ${inicio + 1} - ${mostrandoHasta} de ${autosFiltrados.length} vehículos`
-          : 'No hay vehículos para mostrar';
+        paginationInfo.textContent =
+          autosEncontrados.length > 0
+            ? `Se encontraron ${autosEncontrados.length} vehículos`
+            : 'No se encontraron vehículos';
       }
-    }
-
-    // =========================
-    // CREAR PAGINACION
-    // =========================
-    function crearPaginacion(totalPaginas) {
-
-      paginacion.innerHTML = '';
-
-      if (totalPaginas <= 1) return;
-
-      // CONFIGURACION
-      const paginasPorBloque = 12;
-
-      const bloqueActual = Math.floor(
-        (paginaActual - 1) / paginasPorBloque
-      );
-
-      const inicio = bloqueActual * paginasPorBloque + 1;
-
-      const fin = Math.min(
-        inicio + paginasPorBloque - 1,
-        totalPaginas
-      );
-
-      // BOTON ANTERIOR
-      const anterior = document.createElement('button');
-
-      anterior.textContent = '‹';
-      anterior.disabled = paginaActual === 1;
-
-      anterior.addEventListener('click', () => {
-        cambiarPagina(paginaActual - 1);
-      });
-
-      paginacion.appendChild(anterior);
-
-      // NUMEROS DEL BLOQUE ACTUAL
-      for (let i = inicio; i <= fin; i++) {
-
-        const boton = document.createElement('button');
-
-        boton.textContent = i;
-
-        if (i === paginaActual) {
-          boton.classList.add('active');
-        }
-
-        boton.addEventListener('click', () => {
-          cambiarPagina(i);
-        });
-
-        paginacion.appendChild(boton);
-      }
-
-      // BOTON SIGUIENTE
-      const siguiente = document.createElement('button');
-
-      siguiente.textContent = '›';
-      siguiente.disabled = paginaActual === totalPaginas;
-
-      siguiente.addEventListener('click', () => {
-        cambiarPagina(paginaActual + 1);
-      });
-
-      paginacion.appendChild(siguiente);
-    }
-
-    // =========================
-    // CAMBIAR DE PAGINA
-    // =========================
-    function cambiarPagina(numero) {
-
-      const totalPaginas = Math.ceil(
-        autosFiltrados.length / autosPorPagina
-      );
-
-      if (numero < 1 || numero > totalPaginas) {
-        return;
-      }
-
-      paginaActual = numero;
-
-      mostrarAutos();
-
-      // SUBIR AL CATALOGO
-      const vehiculos = document.getElementById('vehiculos');
-
-      if (vehiculos) {
-        vehiculos.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    }
-
-    // =========================
-    // BUSCADOR POR NUMERO DE SERIE
-    // =========================
-    function buscarAutos() {
-
-      const texto = buscador.value
-        .trim()
-        .toLowerCase();
-
-      autosFiltrados = tarjetas.filter(auto => {
-
-        const serie = (
-          auto.getAttribute('data-serie') || ''
-        ).toLowerCase();
-
-        return serie.includes(texto);
-      });
-
-      // REINICIAR PAGINACION
-      paginaActual = 1;
-
-      mostrarAutos();
     }
 
     // =========================
@@ -1045,20 +1279,31 @@
     // =========================
     if (buscador) {
       buscador.addEventListener('keydown', function (event) {
-
         if (event.key === 'Enter') {
           buscarAutos();
         }
-
       });
     }
 
     // =========================
-    // INICIAR CATALOGO
+    // LIMPIAR BÚSQUEDA
     // =========================
-    mostrarAutos();
+    if (buscador) {
+      buscador.addEventListener('input', function () {
+        if (this.value.trim() === '') {
+          tarjetas.forEach(auto => {
+            auto.style.display = 'none';
+          });
+
+          if (totalAutos) totalAutos.textContent = '0';
+          if (noResults) noResults.style.display = 'none';
+          if (paginationInfo) paginationInfo.textContent = '';
+        }
+      });
+    }
 
   </script>
+
 
 </body>
 
