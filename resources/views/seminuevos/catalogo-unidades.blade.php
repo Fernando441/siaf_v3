@@ -1185,6 +1185,7 @@
   <!-- JAVASCRIPT: PAGINACION Y BUSQUEDA -->
 
 
+
   <script>
     // OBTENER TODAS LAS TARJETAS
     const tarjetas = Array.from(
@@ -1203,24 +1204,13 @@
       auto.style.display = 'none';
     });
 
-    if (totalAutos) {
-      totalAutos.textContent = '0';
-    }
-
-    if (noResults) {
-      noResults.style.display = 'none';
-    }
-
-    if (paginationContainer) {
-      paginationContainer.style.display = 'none';
-    }
-
-    if (paginationInfo) {
-      paginationInfo.textContent = '';
-    }
+    if (totalAutos) totalAutos.textContent = '0';
+    if (noResults) noResults.style.display = 'none';
+    if (paginationContainer) paginationContainer.style.display = 'none';
+    if (paginationInfo) paginationInfo.textContent = '';
 
     // =========================
-    // BUSCADOR POR NÚMERO DE SERIE
+    // BUSCADOR POR NÚMERO DE SERIE EXACTO
     // =========================
     function buscarAutos() {
 
@@ -1239,14 +1229,14 @@
         return;
       }
 
-      // BUSCAR POR NÚMERO DE SERIE
+      // BUSCAR POR NÚMERO DE SERIE EXACTO
       const autosEncontrados = tarjetas.filter(auto => {
 
         const serie = (
           auto.getAttribute('data-serie') || ''
         ).trim().toLowerCase();
 
-        return serie.includes(texto);
+        return serie === texto;
       });
 
       // MOSTRAR VEHÍCULOS ENCONTRADOS
@@ -1291,6 +1281,7 @@
     if (buscador) {
       buscador.addEventListener('input', function () {
         if (this.value.trim() === '') {
+
           tarjetas.forEach(auto => {
             auto.style.display = 'none';
           });
@@ -1301,8 +1292,8 @@
         }
       });
     }
-
   </script>
+
 
 
 </body>
