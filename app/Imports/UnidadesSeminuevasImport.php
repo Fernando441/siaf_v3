@@ -28,22 +28,22 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
 
         foreach ($rows as $row){
             // Unidaddes vendidas
-                $precio_publico = $row['precio_publico'];
+                // $precio_publico = $row['precio_publico'];
 
-                $precio_publico = str_replace(['€', ' '], '', $precio_publico);
-                $precio_publico = str_replace('.', '', $precio_publico);
-                $precio_publico = str_replace(',', '.', $precio_publico);
+                // $precio_publico = str_replace(['€', ' '], '', $precio_publico);
+                // $precio_publico = str_replace('.', '', $precio_publico);
+                // $precio_publico = str_replace(',', '.', $precio_publico);
 
-                $precio_publico = (float) $precio_publico;
+                // $precio_publico = (float) $precio_publico;
 
 
-                $precio_cliente = $row['precio_cliente'];
+                // $precio_cliente = $row['precio_cliente'];
 
-                $precio_cliente = str_replace(['€', ' '], '', $precio_cliente);
-                $precio_cliente = str_replace('.', '', $precio_cliente);
-                $precio_cliente = str_replace(',', '.', $precio_cliente);
+                // $precio_cliente = str_replace(['€', ' '], '', $precio_cliente);
+                // $precio_cliente = str_replace('.', '', $precio_cliente);
+                // $precio_cliente = str_replace(',', '.', $precio_cliente);
 
-                $precio_cliente = (float) $precio_cliente;
+                // $precio_cliente = (float) $precio_cliente;
 
             //END Unidaddes vendidas
             
@@ -73,9 +73,9 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                     'placas' => $row['placas'],
                     'estado' => $row['estado'],
                     'transmision' => $row['transmision'],
-                    'precio_publico' => $precio_publico,
-                    'precio_cliente' => $precio_cliente,
-                    'seminuevos_venta_estatus_id' => 4,
+                    'precio_publico' => 0,
+                    'precio_cliente' => 0,
+                    'seminuevos_venta_estatus_id' => 3,
 
                     'op_apartado' => 1, 
                     'estatus_pago' => 0, 
