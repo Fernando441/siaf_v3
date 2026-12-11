@@ -1083,7 +1083,7 @@
             </div>
             <div class="car-price">
               <span>RANGO DE PRECIOS</span>
-              <strong>$159,800 <small>MXN</small></strong>
+              <strong>$125,460 <small>MXN</small></strong>
               <p>Hasta $194,000 MXN</p>
             </div>
           </div>
@@ -1103,7 +1103,7 @@
             </div>
             <div class="car-price">
               <span>RANGO DE PRECIOS</span>
-              <strong>$215,000 <small>MXN</small></strong>
+              <strong>$131,220 <small>MXN</small></strong>
               <p>Hasta $235,000 MXN</p>
             </div>
           </div>
