@@ -240,7 +240,7 @@
                                                                         <div class="stat-card stat-blue">
                                                                             <div class="stat-content">
                                                                                 <div class="stat-value">
-                                                                                    ${{ number_format($vendido_cliente_monto, 2) }}
+                                                                                    {{-- ${{ number_format($vendido_cliente_monto, 2) }} --}}
                                                                                 </div>
                                                                                 <div class="stat-label">
                                                                                     Vendidos a Clientes
@@ -273,7 +273,7 @@
                                                                         <div class="stat-card stat-cyan">
                                                                             <div class="stat-content">
                                                                                 <div class="stat-value">
-                                                                                    ${{ number_format($vendido_publico_monto, 2) }}
+                                                                                    {{-- ${{ number_format($vendido_publico_monto, 2) }} --}}
                                                                                 </div>
                                                                                 <div class="stat-label">
                                                                                     Vendidos a Publico

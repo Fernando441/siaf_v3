@@ -150,7 +150,7 @@
                                           <div class="col-lg-12 col-md-6 mb-4">
                                             <canvas id="graficaVehiculosEstados"></canvas>
                                                 @php
-                                                    $datosVehiculosEstados = $vehiculos_vendidos->where('estatus_pago', 1)
+                                                    $datosVehiculosEstados = $vehiculos_vendidos->where('estatus_pago', 0)
                                                         ->groupBy(fn($unid) => trim($unid->estado))
                                                         ->map(fn($vehiculos) => $vehiculos->count());
                                                 @endphp
@@ -224,7 +224,7 @@
                                                     <div class="col-lg-12 col-md-12">
                                                         <canvas id="graficaVehiculosModelo"></canvas>
                                                         @php
-                                                            $datosVehiculosModelo =  $vehiculos_vendidos->where('estatus_pago', 1)
+                                                            $datosVehiculosModelo =  $vehiculos_vendidos->where('estatus_pago', 0)
                                                                 ->groupBy(fn($unid) => trim($unid->modelo))
                                                                 ->map(fn($modelo) => $modelo->count());
                                                         @endphp

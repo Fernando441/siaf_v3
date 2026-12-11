@@ -449,9 +449,9 @@ class SeminuevosAdminController extends Controller
         $vehiculos_vendidos = SeminuevosVenta::where('seminuevos_venta_estatus_id', 4)->get();
         
         $vendido_cliente = SeminuevosVenta::where('op_apartado', 1)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->get();
-        $vendido_cliente_monto = SeminuevosVenta::where('op_apartado', 1)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->sum('precio_cliente');
+        $vendido_cliente_monto = SeminuevosVenta::where('op_apartado', 1)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 0)->sum('precio_cliente');
         $vendido_publico = SeminuevosVenta::where('op_apartado', 2)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->get();
-        $vendido_publico_monto = SeminuevosVenta::where('op_apartado', 2)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->sum('precio_publico');
+        $vendido_publico_monto = SeminuevosVenta::where('op_apartado', 2)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 0)->sum('precio_publico');
 
         return view('seminuevos.vehiculos-vendidos', compact('vehiculos_vendidos', 'vendido_cliente', 'vendido_cliente_monto', 'vendido_publico', 'vendido_publico_monto'));
     }
