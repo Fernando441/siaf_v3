@@ -152,7 +152,7 @@
                                 <div class="stat-card stat-red">
                                   <div class="stat-content">
                                     <div class="stat-value">
-                                      {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->count()}}
+                                      {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 0)->count()}}
                                     </div>
                                     <div class="stat-label">
                                         Vehículos vendidos

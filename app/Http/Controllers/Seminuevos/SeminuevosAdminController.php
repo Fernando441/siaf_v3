@@ -69,7 +69,7 @@ class SeminuevosAdminController extends Controller
 
     public function cargamasivaunidades(Request $request)
     {
-
+        // dd($request->file('file_carga'));
         Excel::import(new UnidadesSeminuevasImport(), $request->file('file_carga'));
 
         session()->flash('success', 'Se importó correctamente el archivo.');
