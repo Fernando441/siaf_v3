@@ -581,9 +581,9 @@ class SeminuevosAdminController extends Controller
 
     public function listadocontacto()
     {
-        $contacto = SeminuevosContacto::get();
-        
-        return view('seminuevos.listado-contacto', compact('contacto'));        
+        $contacto = SeminuevosContacto::where('op_leido', 0)->get();
+        $contactoVisto = SeminuevosContacto::where('op_leido', 1)->get();
+        return view('seminuevos.listado-contacto', compact('contacto', 'contactoVisto'));        
     }
 
 
