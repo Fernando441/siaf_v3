@@ -6,9 +6,17 @@
 
 @push('scripts')
     <script src="{{ asset('js/seminuevos/CatalogoSeminuevos.js') }}"></script>
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
 @endpush
 
 @section('content')
+
+<style>
+        .color_mail{
+            color:#669933 !important;
+        }
+</style>
+
     <div class="d-flex flex-row">
 
         <div class="flex-row-fluid">
@@ -54,6 +62,7 @@
                                 </ul>
                             </div>
 
+                            <input type="hidden" name="enviarCorreoApartadoSeminuevos" id="enviarCorreoApartadoSeminuevos" value="{{ route('seminuevos.correocontacto') }}">
                             {{-- Contenido de las pestañas --}}
                             <div class="tab-content">
 
@@ -73,7 +82,6 @@
                                                     <th>Teléfono</th>
                                                     <th>Mensaje</th>
                                                     <th>Fecha del mensaje</th>
-                                                    <th>Acciones</th>
                                                 </tr>
                                             </thead>
 
@@ -81,11 +89,18 @@
                                                 @foreach($contacto as $unid)
                                                     <tr>
                                                         <td>
-                                                            <a href="mailto:{{ $unid->correo_electronico }}?subject={{ rawurlencode($unid->mensaje) }}&body={{ rawurlencode($unid->mensaje) }}"
-                                                                class="btn btn-primary">
-                                                                <i class="fas fa-envelope"></i>
-                                                                Enviar correo
-                                                            </a>
+                                                            @if($unid->op_leido == 1)  
+                                                                <button
+                                                                   class="btn btn-sm btn-clean btn-hover-icon-success btn-icon mail_cliente"  data-id="{{ $unid->id }}" onclick="enviarCorreoContacto('{{ $unid->correo_electronico }}','{{ $unid->mensaje }}','{{ $unid->mensaje }}','{{ $unid->id }}')">
+                                                                    <i class="fas fa-envelope" style="color:#73ab17 !important;"></i>
+                                                                </button>
+                                                            @else
+                                                                <button onclick="enviarCorreoContacto('{{ $unid->correo_electronico }}','{{ $unid->mensaje }}','{{ $unid->mensaje }}', '{{ $unid->id }}')"
+                                                                   class="btn btn-sm btn-clean btn-hover-icon-success btn-icon mail_cliente" data-id="{{ $unid->id }}">
+                                                                    <i class="fas fa-envelope"></i>
+                                                                </button>
+                                                            @endif
+
                                                         </td>
 
                                                         <td>{{ $unid->nombre_completo }}</td>
@@ -93,13 +108,7 @@
                                                         <td>{{ $unid->telefono }}</td>
                                                         <td>{{ $unid->mensaje }}</td>
                                                         <td>{{ $unid->created_at }}</td>
-                                                        <td>
-                                                            <a href=""
-                                                                class="btn btn-primary">
-                                                                <i class="obtener_registro"></i>
-                                                                Marcar Leido
-                                                            </a>
-                                                        </td>
+
                                                     </tr>
                                                 @endforeach
                                             </tbody>
@@ -112,7 +121,6 @@
                                                     <th>Teléfono</th>
                                                     <th>Mensaje</th>
                                                     <th>Fecha del mensaje</th>
-                                                    <th>Acciones</th>
                                                 </tr>
                                             </tfoot>
 
@@ -169,6 +177,7 @@
 
                                         <input type="hidden" id="datatable_i18n"
                                             value="{{ asset('/js/datatables/i18n/es-mx.json') }}">
+
 
                                     </div>
                                 </div>

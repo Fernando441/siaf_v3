@@ -617,4 +617,18 @@ class SeminuevosAdminController extends Controller
 
     }
 
+    public function correocontacto(Request $request)
+    {
+        $data = [
+            'op_leido' => 1,
+            'fecha_leido' => date('Y-m-d H:i:s'),
+            'updated_at' =>date('Y-m-d H:i:s')
+        ];
+        SeminuevosContacto::where('id', $request->id)->update($data);
+
+        return response()->json([
+            'success' => true
+        ]);        
+    }
+
 }

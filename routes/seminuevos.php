@@ -67,4 +67,4 @@ Route::get('/excel-vehiculo-vendido', [App\Http\Controllers\Seminuevos\Seminuevo
 
 // C O N T A C T O
 Route::get('/catalogo-contacto', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'listadocontacto'])->name('seminuevos.listadocontacto');
-Route::pos('/catalogo-contacto', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'listadocontacto'])->name('seminuevos.listadocontacto');
+Route::post('/correo-contacto', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'correocontacto'])->name('seminuevos.correocontacto');

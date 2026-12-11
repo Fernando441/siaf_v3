@@ -185,13 +185,22 @@
                                                     <i class="flaticon-mail"></i>
                                                 </button> --}}
 
+                                                @php
+                                                    $asunto = "Vehículo: " . $unid->vehiculo .
+                                                              ", No. serie: " . $unid->serie .
+                                                              ", Modelo: " . $unid->modelo .
+                                                              ", Placa: " . $unid->placa .
+                                                              ", Estado: " . $unid->estado .
+                                                              ", Precio: " . $unid->precio_publico;
+                                                @endphp
+
                                                 @if($unid->correo_apartado == 1)  
                                                     <button
-                                                       class="btn btn-sm btn-clean btn-hover-icon-success btn-icon mail_cliente"  data-id="{{ $unid->id }}" onclick="enviarCorreo('{{ $unid->correo_cliente }}','{{ $unid->vehiculo }}','{{ $unid->vehiculo }}','{{ $unid->id }}')">
+                                                       class="btn btn-sm btn-clean btn-hover-icon-success btn-icon mail_cliente"  data-id="{{ $unid->id }}" onclick="enviarCorreo('{{ $unid->correo_cliente }}','{{ $unid->vehiculo }}','{{ $asunto }}','{{ $unid->id }}')">
                                                         <i class="fas fa-envelope" style="color:#73ab17 !important;"></i>
                                                     </button>
                                                 @else
-                                                    <button onclick="enviarCorreo('{{ $unid->correo_cliente }}','{{ $unid->vehiculo }}','{{ $unid->vehiculo }}', '{{ $unid->id }}')"
+                                                    <button onclick="enviarCorreo('{{ $unid->correo_cliente }}','{{ $unid->vehiculo }}','{{ $asunto }}', '{{ $unid->id }}')"
                                                        class="btn btn-sm btn-clean btn-hover-icon-success btn-icon mail_cliente" data-id="{{ $unid->id }}">
                                                         <i class="fas fa-envelope"></i>
                                                     </button>

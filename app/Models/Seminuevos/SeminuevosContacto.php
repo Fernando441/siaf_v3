@@ -25,5 +25,5 @@ class SeminuevosContacto extends Model
     /**
      * @var array
      */
-    protected $fillable = ['nombre_completo', 'correo_electronico', 'telefono', 'mensaje', 'op_leido', 'fecha_leido', 'created_at'];
+    protected $fillable = ['nombre_completo', 'correo_electronico', 'telefono', 'mensaje', 'op_leido', 'fecha_leido', 'created_at', 'updated_at'];
 }
