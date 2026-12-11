@@ -178,7 +178,7 @@
 
 		/* OPCION ACTIVA */
 		.menu-graficas-link.activo {
-			background: #edf7e9;
+			background: #70b031;
 			color: #398c2d;
 			font-weight: 600;
 			border-left: 3px solid #59a532;
@@ -210,24 +210,14 @@
 
 		/* Estilo de opción activa */
 		.menu-graficas-link.activo {
-			background-color: #2c681d;
+			background-color: #70b031;
 			color: #ffffff;
 		}
 
 
 	</style>
 
-	<!-- @if (Session::has('permisos'))
-																										@if (in_array("109", Session::get('permisos')))
-																											<div class="row">
-																												@if(Auth::user()->tipo_usuario_id != 1 && Auth::user()->tipo_usuario_id != 2)
-																													<div class="card-body">
-																														<input type="hidden" id="datatable_i18n" value="{{ asset('/js/datatables/i18n/es-mx.json') }}">
-																													</div>
-																												@endif
-																											</div>
-																										@endif
-																									@endif -->
+
 
 	<!-- ESTADISTICAS -->
 	<div class="row dashboard-stats">

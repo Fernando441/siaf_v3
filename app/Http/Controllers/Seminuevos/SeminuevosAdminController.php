@@ -36,6 +36,7 @@ use Illuminate\Support\Facades\File;
 
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\UnidadesSeminuevasImport;
+use App\Exports\SeminuevosApartadoExport;
 
 use Illuminate\Support\Facades\Mail;
 use App\Mail\NotificacionSeminuevos;
@@ -422,7 +423,14 @@ class SeminuevosAdminController extends Controller
 
 
               dd($request);
+    }
 
+    public function descargaapartadosexcel()
+    {
+        return Excel::download(
+            new SeminuevosApartadoExport,
+            'Seminuevos Apartados.xlsx'
+        );        
     }
 
 

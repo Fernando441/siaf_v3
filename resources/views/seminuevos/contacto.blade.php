@@ -348,7 +348,7 @@
                 <div class="info-icon">☎</div>
                 <div>
                     <h3>Teléfono</h3>
-                    <p>5561783924</p>
+                    <p></p>
                 </div>
             </div>
             <div class="info-item">

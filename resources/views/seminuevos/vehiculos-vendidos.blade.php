@@ -76,64 +76,59 @@
                             <!-- ESTADISTICAS -->
                             <div class="row dashboard-stats">
 
-                              <!-- TOTAL DE EQUIPOS -->
-                              <div class="col-xl-4 col-lg-6 col-md-6">
-                                <div class="stat-card stat-blue">
-                                  <div class="stat-content">
-                                    <div class="stat-value">
-                                      {{ count($vehiculos_vendidos) }}
-                                    </div>
-                                    <div class="stat-label">
-                                        Total de vehículos
-                                    </div>
-                                  </div>
+                                <!-- TOTAL DE EQUIPOS -->
+                                <div class="col-xl-4 col-lg-6 col-md-6">
+                                    <div class="stat-card stat-blue">
+                                        <div class="stat-content">
+                                            <div class="stat-value">
+                                                {{ count($vehiculos_vendidos) }}
+                                            </div>
+                                            <div class="stat-label">
+                                                Total de vehículos
+                                            </div>
+                                        </div>
 
-                                  <div class="stat-icon">
-                                    <i class="fas fa-car"></i>
-                                  </div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-car"></i>
+                                        </div>
+                                    </div>
                                 </div>
-                              </div>
 
                               <!-- EQUIPOS ASIGNADOS -->
-                              <div class="col-xl-4 col-lg-6 col-md-6">
-                                <div class="stat-card stat-cyan">
-                                  <div class="stat-content">
-                                    <div class="stat-value">
-                                      {{ $vehiculos_vendidos->where('estatus_pago', 1)->count() }}
-                                    </div>
-                                    <div class="stat-label">
-                                        Vehículos pagados
-                                        
-                                    </div>
+                                <div class="col-xl-4 col-lg-6 col-md-6">
+                                    <div class="stat-card stat-cyan">
+                                        <div class="stat-content">
+                                            <div class="stat-value">
+                                                {{ $vehiculos_vendidos->where('estatus_pago', 1)->count() }}
+                                            </div>
+                                            <div class="stat-label">
+                                                Vehículos pagados
+                                            </div>
+                                        </div>
 
-                                  </div>
-
-                                  <div class="stat-icon">
-                                    <i class="fas fa-check-circle"></i>
-                                  </div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                    </div>
                                 </div>
-                              </div>
 
-                              <!-- EQUIPOS SIN ASIGNAR -->
-                              <div class="col-xl-4 col-lg-6 col-md-6">
-                                <div class="stat-card stat-gold">
-                                  <div class="stat-content">
-                                    <div class="stat-value">
-                                      {{ $vehiculos_vendidos->where('estatus_pago', 0)->count() }}
-                                    </div>
-                                    <div class="stat-label">
-                                        Vehículos sin pago
-                                        
-                                    </div>
-                                  </div>
+                                <!-- EQUIPOS SIN ASIGNAR -->
+                                <div class="col-xl-4 col-lg-6 col-md-6">
+                                    <div class="stat-card stat-gold">
+                                        <div class="stat-content">
+                                            <div class="stat-value">
+                                                {{ $vehiculos_vendidos->where('estatus_pago', 0)->count() }}
+                                            </div>
+                                            <div class="stat-label">
+                                                Vehículos sin pago
+                                            </div>
+                                        </div>
 
-                                  <div class="stat-icon">
-                                    <i class="fas fa-clock"></i>
-                                  </div>
+                                        <div class="stat-icon">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                    </div>
                                 </div>
-                              </div>
-
-
 
                             </div>
                             <!-- FIN ESTADISTICAS -->
@@ -188,25 +183,46 @@
                                             <input type="hidden" id="venta_publico" value="{{ count($vendido_publico) }}">
                                           </div>
 
-                                          <div class="col-lg-4">
-                                              <div class="row dashboard-stats">
-                                                  <div class="col-xl-12 col-lg-12 col-md-12">
-                                                    <div class="stat-card stat-blue">
-                                                      <div class="stat-content">
-                                                        <div class="stat-value">
-                                                          ${{ number_format($vendido_cliente_monto, 2) }}
-                                                        </div>
-                                                        <div class="stat-label">
-                                                            Vendidos a Clientes
-                                                        </div>
+                                          <div class="col-lg-8">
+                                              <div class="row">
+                                                  <div class="col-lg-4">
+                                                      <div class="row dashboard-stats">
+                                                          <div class="col-xl-12 col-lg-12 col-md-12">
+                                                            <div class="stat-card stat-blue">
+                                                              <div class="stat-content">
+                                                                <div class="stat-value">
+                                                                  ${{ number_format($vendido_cliente_monto, 2) }}
+                                                                </div>
+                                                                <div class="stat-label">
+                                                                    Vendidos a Clientes
+                                                                </div>
+                                                              </div>
+                                                            </div>
+                                                          </div>
                                                       </div>
-                                                    </div>
+                                                  </div>
+                                                  <div class="col-lg-4">
+                                                      <div class="row dashboard-stats">
+                                                          <div class="col-xl-12 col-lg-12 col-md-12">
+                                                            <div class="stat-card stat-cyan">
+                                                              <div class="stat-content">
+                                                                <div class="stat-value">
+                                                                  ${{ number_format($vendido_publico_monto, 2) }}
+                                                                </div>
+                                                                <div class="stat-label">
+                                                                    Vendidos a Publico
+                                                                </div>
+                                                              </div>
+
+                                                            </div>
+                                                          </div>
+                                                      </div>
                                                   </div>
                                               </div>
 
-                                              <div class="row">
-                                                  <div class="col-lg-12 col-md-12">
-                                                    <canvas id="graficaVehiculosModelo"></canvas>
+                                                <div class="row">
+                                                    <div class="col-lg-12 col-md-12">
+                                                        <canvas id="graficaVehiculosModelo"></canvas>
                                                         @php
                                                             $datosVehiculosModelo =  $vehiculos_vendidos->where('estatus_pago', 1)
                                                                 ->groupBy(fn($unid) => trim($unid->modelo))
@@ -217,27 +233,11 @@
                                                             window.datosVehiculosModelo = @json($datosVehiculosModelo);
                                                             console.log(window.datosVehiculosModelo);
                                                         </script>
-                                                  </div>
-                                              </div>
-
-                                          </div>
-                                          <div class="col-lg-4">
-                                              <div class="row dashboard-stats">
-                                                  <div class="col-xl-12 col-lg-12 col-md-12">
-                                                    <div class="stat-card stat-cyan">
-                                                      <div class="stat-content">
-                                                        <div class="stat-value">
-                                                          ${{ number_format($vendido_publico_monto, 2) }}
-                                                        </div>
-                                                        <div class="stat-label">
-                                                            Vendidos a Publico
-                                                        </div>
-                                                      </div>
-
                                                     </div>
-                                                  </div>
-                                              </div>
+                                                </div>
                                           </div>
+
+
 
                                         </div>
 

@@ -94,6 +94,12 @@
                                 <h3 class="card-label">Inventario de vehículos apartados</h3>
                             </div>
                             <div class="card-toolbar">
+                                {{-- <button type="button"  id="descarga_excel" class="btn btn-success">Descargar Excel</button> --}}
+                                <a href="{{ route('seminuevos.descargaapartadosexcel') }}"
+                                   class="btn btn-success">
+                                    <i class="fas fa-file-excel"></i>
+                                    Exportar Excel
+                                </a>
                                 <input type="hidden" id="op_busqueda" value="1">
                                   
                             </div>
