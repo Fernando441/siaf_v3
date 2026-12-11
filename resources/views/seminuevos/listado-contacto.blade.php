@@ -52,11 +52,18 @@
                                     @foreach($contacto as $unid)
                                         <tr>
                                             <td>
-                                                <a href="mailto:{{ $unid->correo_electronico }}?subject={{ urlencode($unid->mensaje) }}&body={{ urlencode($unid->mensaje ) }}"
+{{--                                                 <a href="mailto:{{ $unid->correo_electronico }}?subject={{ urlencode($unid->mensaje) }}&body={{ urlencode($unid->mensaje ) }}"
                                                    class="btn btn-primary">
                                                     <i class="fas fa-envelope"></i>
                                                     Enviar correo
                                                 </a>
+ --}}
+                                                <a href="mailto:{{ $unid->correo_electronico }}?subject={{ rawurlencode($unid->mensaje) }}&body={{ rawurlencode($unid->mensaje) }}"
+                                                   class="btn btn-primary">
+                                                    <i class="fas fa-envelope"></i>
+                                                    Enviar correo
+                                                </a>
+                                                
                                             </td>
                                             <td>{{ $unid->nombre_completo }}</td>
                                             <td>{{ $unid->correo_electronico }}</td>
