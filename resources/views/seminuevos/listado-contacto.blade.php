@@ -43,7 +43,7 @@
                                     <th>Teléfono</th>
                                     <th>Mensaje</th>
                                     <th>Fecha del mensaje</th>
-                                    {{-- <th>Estatus</th> --}}
+                                    <th>Acciones</th>
                                 </tr>
                                 </thead>
 
@@ -55,7 +55,6 @@
                                             <td>{{ $unid->telefono }}</td>
                                             <td>{{ $unid->mensaje }}</td>
                                             <td>{{ $unid->created_at }}</td>
-
 {{--                                             <td class="text-center">
                                                 <a href="{{ route('seminuevos.vervehiculovendido', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
                                             </td> --}}

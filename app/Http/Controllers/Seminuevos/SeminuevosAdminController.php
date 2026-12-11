@@ -38,6 +38,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\UnidadesSeminuevasImport;
 use App\Exports\SeminuevosApartadoExport;
 use App\Exports\SeminuevosDisponiblesExport;
+use App\Exports\SeminuevosVendidosExport;
 
 use Illuminate\Support\Facades\Mail;
 use App\Mail\NotificacionSeminuevos;
@@ -438,6 +439,13 @@ class SeminuevosAdminController extends Controller
         return Excel::download(
             new SeminuevosApartadoExport,
             'Seminuevos Apartados.xlsx'
+        );        
+    }
+    public function descargavendidosexcel()
+    {
+        return Excel::download(
+            new SeminuevosVendidosExport,
+            'Seminuevos Vendidos.xlsx'
         );        
     }
 

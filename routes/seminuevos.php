@@ -62,6 +62,7 @@ Route::get('/ver-vehiculo-vendido/{id}', [App\Http\Controllers\Seminuevos\Seminu
 Route::get('/editar-vehiculo-vendido/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editarvehiculovendido'])->name('seminuevos.editarvehiculovendido');
 Route::post('/edit-vehiculo-vendido', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editvehiculovendido'])->name('seminuevos.editvehiculovendido');
 Route::post('/end-proceso-vendido', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'finalizarproceso'])->name('seminuevos.finalizarproceso');
+Route::get('/excel-vehiculo-vendido', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'descargavendidosexcel'])->name('seminuevos.descargavendidosexcel');
 
 // C O N T A C T O
 Route::get('/catalogo-contacto', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'listadocontacto'])->name('seminuevos.listadocontacto');
