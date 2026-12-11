@@ -38,6 +38,7 @@
                             <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
                                 <thead>
                                 <tr>
+                                    <th>Opcion</th>
                                     <th>Nombre completo</th>
                                     <th>Correo electrónico</th>
                                     <th>Teléfono</th>
@@ -50,6 +51,13 @@
                                 <tbody>
                                     @foreach($contacto as $unid)
                                         <tr>
+                                            <td>
+                                                <a href="mailto:{{ $unid->correo_electronico }}?subject=&body={{ urlencode($unid->mensaje ) }}"
+                                                   class="btn btn-primary">
+                                                    <i class="fas fa-envelope"></i>
+                                                    Enviar correo
+                                                </a>
+                                            </td>
                                             <td>{{ $unid->nombre_completo }}</td>
                                             <td>{{ $unid->correo_electronico }}</td>
                                             <td>{{ $unid->telefono }}</td>

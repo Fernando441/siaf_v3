@@ -166,7 +166,7 @@
                                         <div class="stat-card stat-red">
                                             <div class="stat-content">
                                                 <div class="stat-value">
-                                                    {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->count()}}
+                                                    {{ $total_vehiculos->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 0)->count()}}
                                                 </div>
                                                 <div class="stat-label">
                                                     Vehículos vendidos
@@ -240,7 +240,7 @@
                                                                         <div class="stat-card stat-blue">
                                                                             <div class="stat-content">
                                                                                 <div class="stat-value">
-                                                                                    ${{ number_format($vendido_cliente_monto, 2) }}
+                                                                                    {{-- ${{ number_format($vendido_cliente_monto, 2) }} --}}
                                                                                 </div>
                                                                                 <div class="stat-label">
                                                                                     Vendidos a Clientes
@@ -273,7 +273,7 @@
                                                                         <div class="stat-card stat-cyan">
                                                                             <div class="stat-content">
                                                                                 <div class="stat-value">
-                                                                                    ${{ number_format($vendido_publico_monto, 2) }}
+                                                                                    {{-- ${{ number_format($vendido_publico_monto, 2) }} --}}
                                                                                 </div>
                                                                                 <div class="stat-label">
                                                                                     Vendidos a Publico

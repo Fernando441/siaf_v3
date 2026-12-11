@@ -27,20 +27,40 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
     {
 
         foreach ($rows as $row){
+            // Unidaddes vendidas
+                $precio_publico = $row['precio_publico'];
+
+                $precio_publico = str_replace(['€', ' '], '', $precio_publico);
+                $precio_publico = str_replace('.', '', $precio_publico);
+                $precio_publico = str_replace(',', '.', $precio_publico);
+
+                $precio_publico = (float) $precio_publico;
+
+
+                $precio_cliente = $row['precio_cliente'];
+
+                $precio_cliente = str_replace(['€', ' '], '', $precio_cliente);
+                $precio_cliente = str_replace('.', '', $precio_cliente);
+                $precio_cliente = str_replace(',', '.', $precio_cliente);
+
+                $precio_cliente = (float) $precio_cliente;
+
+            //END Unidaddes vendidas
             
             $unidad = SeminuevosVenta::where('serie', $row['serie'])->first();
-            
-            $precio_cliente = $row['precio_cliente'] ?? '';
-            $precio_cliente = $precio_cliente !== ''
-                ? number_format((float) str_replace(['$', '.', ' '], '', $precio_cliente), 2, '.', '')
-                : '0.00';
+            //Unidades disponibles 
+                // $precio_cliente = $row['precio_cliente'] ?? '';
+                // $precio_cliente = $precio_cliente !== ''
+                //     ? number_format((float) str_replace(['$', '.', ' '], '', $precio_cliente), 2, '.', '')
+                //     : '0.00';
 
-            $precio_publico = $row['precio_publico'] ?? '';
-            $precio_publico = $precio_publico !== ''
-                ? number_format((float) str_replace(['$', '.', ' '], '', $precio_publico), 2, '.', '')
-                : '0.00';
+                // $precio_publico = $row['precio_publico'] ?? '';
+                // $precio_publico = $precio_publico !== ''
+                //     ? number_format((float) str_replace(['$', '.', ' '], '', $precio_publico), 2, '.', '')
+                //     : '0.00';
+            //END Unidades disponibles 
 
-            // dd($row);
+
             if($unidad == null)
             {
                 $data = [
@@ -55,13 +75,18 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                     'transmision' => $row['transmision'],
                     'precio_publico' => $precio_publico,
                     'precio_cliente' => $precio_cliente,
-                    'seminuevos_venta_estatus_id' => 2,
+                    'seminuevos_venta_estatus_id' => 4,
+
+                    'op_apartado' => 1, 
+                    'estatus_pago' => 0, 
+                    'nombre_cliente' => $row['nombre_cliente'],
+
                     'iduserCreated' =>auth()->user()->id,
                     'iduserUpdated' =>auth()->user()->id,
                     'created_at' =>date('Y-m-d H:i:s'),
                     'updated_at' =>date('Y-m-d H:i:s')
                 ];
-
+                // dd($data);
                 SeminuevosVenta::insert($data);
 
             }else{

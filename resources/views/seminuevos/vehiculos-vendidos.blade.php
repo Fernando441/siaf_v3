@@ -146,37 +146,97 @@
 
                                 {{-- PANEL DE GRAFICAS --}}
                                 <div class="row oculto" id="div_grafica">
+                            {{-- PANEL DE GRAFICAS --}}
+                            <div class="row oculto" id="div_grafica">
 
-                                    <div class="col-lg-12">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <h3 class="card-title">Dashboard KPI's</h3>
-                                            </div>
+                              <div class="col-lg-12">
+                                <div class="card">
+                                  <div class="card-header">
+                                    <h3 class="card-title">Dashboard KPI's</h3>
+                                  </div>
 
-                                            <div class="card-body">
-                                                <div class="row">
-                                                    <div class="col-lg-9">
-                                                        <div class="row">
-                                                            <!-- graficaEquiposAsignados -->
-                                                            <div class="col-lg-12 col-md-6 mb-4">
-                                                                <canvas id="graficaVehiculosEstados"></canvas>
-                                                                @php
-                                                                    $datosVehiculosEstados = $vehiculos_vendidos->where('estatus_pago', 1)
-                                                                        ->groupBy(fn($unid) => trim($unid->estado))
-                                                                        ->map(fn($vehiculos) => $vehiculos->count());
-                                                                @endphp
+                                  <div class="card-body">
+                                    <div class="row">
+                                      <div class="col-lg-9">
+                                        <div class="row">
+                                          <!-- graficaEquiposAsignados -->
+                                          <div class="col-lg-12 col-md-6 mb-4">
+                                            <canvas id="graficaVehiculosEstados"></canvas>
+                                                @php
+                                                    $datosVehiculosEstados = $vehiculos_vendidos->where('estatus_pago', 0)
+                                                        ->groupBy(fn($unid) => trim($unid->estado))
+                                                        ->map(fn($vehiculos) => $vehiculos->count());
+                                                @endphp
 
-                                                                <script>
-                                                                    window.datosVehiculosEstados = @json($datosVehiculosEstados);
-                                                                    console.log(window.datosVehiculosEstados);
-                                                                </script>
+                                                <script>
+                                                    window.datosVehiculosEstados = @json($datosVehiculosEstados);
+                                                    console.log(window.datosVehiculosEstados);
+                                                </script>
+                                          </div>
+                                          <!-- graficaTiposEquipos -->
+{{--                                           <div class="col-lg-4 col-md-6">
+                                            <canvas id="graficaVehiculosModelo"></canvas>
+                                                @php
+                                                    $datosVehiculosModelo =  $vehiculos_vendidos->where('estatus_pago', 1)
+                                                        ->groupBy(fn($unid) => trim($unid->modelo))
+                                                        ->map(fn($modelo) => $modelo->count());
+                                                @endphp
+
+                                                <script>
+                                                    window.datosVehiculosModelo = @json($datosVehiculosModelo);
+                                                    console.log(window.datosVehiculosModelo);
+                                                </script>
+                                          </div> --}}
+                                        </div>
+
+                                        <div class="row">
+                                          <div class="col-lg-4">
+                                            <canvas id="graficaVehiculosVendidos"></canvas>
+                                            <input type="hidden" id="venta_cliente" value="{{ count($vendido_cliente) }}">
+                                            <input type="hidden" id="venta_publico" value="{{ count($vendido_publico) }}">
+                                          </div>
+
+                                          <div class="col-lg-8">
+                                              <div class="row">
+                                                  <div class="col-lg-4">
+                                                      <div class="row dashboard-stats">
+                                                          <div class="col-xl-12 col-lg-12 col-md-12">
+                                                            <div class="stat-card stat-blue">
+                                                              <div class="stat-content">
+                                                                <div class="stat-value">
+                                                                  ${{ number_format($vendido_cliente_monto, 2) }}
+                                                                </div>
+                                                                <div class="stat-label">
+                                                                    Vendidos a Clientes
+                                                                </div>
+                                                              </div>
                                                             </div>
-                                                            <!-- graficaTiposEquipos -->
-                                                            {{-- <div class="col-lg-4 col-md-6">
-                                                                <canvas id="graficaVehiculosModelo"></canvas>
-                                                                @php
-                                                                $datosVehiculosModelo =
-                                                                $vehiculos_vendidos->where('estatus_pago', 1)
+                                                          </div>
+                                                      </div>
+                                                  </div>
+                                                  <div class="col-lg-4">
+                                                      <div class="row dashboard-stats">
+                                                          <div class="col-xl-12 col-lg-12 col-md-12">
+                                                            <div class="stat-card stat-cyan">
+                                                              <div class="stat-content">
+                                                                <div class="stat-value">
+                                                                  ${{ number_format($vendido_publico_monto, 2) }}
+                                                                </div>
+                                                                <div class="stat-label">
+                                                                    Vendidos a Publico
+                                                                </div>
+                                                              </div>
+
+                                                            </div>
+                                                          </div>
+                                                      </div>
+                                                  </div>
+                                              </div>
+
+                                                    <div class="col-lg-12 col-md-12">
+                                                        <canvas id="graficaVehiculosModelo"></canvas>
+                                                        @php
+                                                            $datosVehiculosModelo =  $vehiculos_vendidos->where('estatus_pago', 0)
                                                                 ->groupBy(fn($unid) => trim($unid->modelo))
                                                                 ->map(fn($modelo) => $modelo->count());
                                                                 @endphp
@@ -185,7 +245,7 @@
                                                                     window.datosVehiculosModelo = @json($datosVehiculosModelo);
                                                                     console.log(window.datosVehiculosModelo);
                                                                 </script>
-                                                            </div> --}}
+                                                            </div>
                                                         </div>
 
                                                         <div class="row">
