@@ -103,6 +103,7 @@ class VentaSeminuevosClienteController extends Controller
     }
     public function contacto($id)
     {
+       //$contador = SeminuevosContacto::where('op_leido', 0)->count();
         return view('seminuevos.contacto', compact('id'));
     }
     public function GuardarContacto(Request $request)
@@ -112,7 +113,8 @@ class VentaSeminuevosClienteController extends Controller
             'correo_electronico' => $request->correoElectronico,
             'telefono' => $request->telefonoContacto,
             'mensaje' => $request->mensaje,
-            'created_at' => date('Y-m-d H:i:s')
+            'created_at' => date('Y-m-d H:i:s'),
+            'op_leido' => 0,
         ];
         SeminuevosContacto::insert($data);
         return redirect()->route('seminuevos.inicio',$request->id);
