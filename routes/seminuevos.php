@@ -44,6 +44,7 @@ Route::post('/delete-evidencia-seminuevo', [App\Http\Controllers\Seminuevos\Semi
 Route::post('/delete-fotografia-seminuevo', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'deletefotoseminuevo'])->name('seminuevos.deletefotoseminuevo');
 Route::get('/ver-vehiculo-disponible/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vervehiculoseminuevo'])->name('seminuevos.vervehiculoseminuevo');
 Route::get('/ver-pdf-seminuevo/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'pdfseminuevo'])->name('seminuevos.pdfseminuevo');
+Route::get('/excel-vehiculo-disponible', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'descargadisponiblesexcel'])->name('seminuevos.descargadisponiblesexcel');
 
 
 // V E H I C U L O S  A P A R T A D O S

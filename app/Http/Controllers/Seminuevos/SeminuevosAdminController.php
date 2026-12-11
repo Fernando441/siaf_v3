@@ -37,6 +37,7 @@ use Illuminate\Support\Facades\File;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\UnidadesSeminuevasImport;
 use App\Exports\SeminuevosApartadoExport;
+use App\Exports\SeminuevosDisponiblesExport;
 
 use Illuminate\Support\Facades\Mail;
 use App\Mail\NotificacionSeminuevos;
@@ -425,6 +426,13 @@ class SeminuevosAdminController extends Controller
               dd($request);
     }
 
+    public function descargadisponiblesexcel()
+    {
+        return Excel::download(
+            new SeminuevosDisponiblesExport,
+            'Seminuevos Disponibles.xlsx'
+        );        
+    }
     public function descargaapartadosexcel()
     {
         return Excel::download(
