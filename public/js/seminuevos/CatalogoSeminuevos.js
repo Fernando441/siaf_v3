@@ -129,3 +129,72 @@ $('#btnEnviarCorreo').click(function () {
 
 
 });
+
+
+function enviarCorreo(correo, asunto, mensaje, id) {
+
+    Swal.fire({
+        title: "¿Estás seguro de enviar correo?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Sí, enviar!",
+        cancelButtonText: "No, cancelar!",
+        confirmButtonColor: "#73ab17",
+        cancelButtonColor: "#cc0c73",
+    }).then(function(result) {
+
+        if (result.isConfirmed) {
+
+            $.ajax({
+                url: $('#enviarCorreoApartadoSeminuevos').val(),
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+
+                success: function(response) {
+
+                    if (response.success) {
+
+                        Swal.fire({
+                            title: "Enviar correo a cliente.",
+                            icon: "success",
+                            confirmButtonText: "Continuar",
+                        }).then(function(result) {
+
+                            if (result.isConfirmed) {
+
+                                // Abrir Outlook
+                                let url = `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`;
+
+                                window.location.href = url;
+
+                                // Actualizar DataTable
+                                $('#kdatatable_vehiculos_disponibles')
+                                    .DataTable()
+                                    .ajax.reload();
+                            }
+                        });
+
+                    } else {
+                        Swal.fire("Error", "No se pudo procesar la solicitud.", "error");
+                    }
+                },
+
+                error: function(xhr) {
+                    console.log(xhr.responseText);
+
+                    Swal.fire(
+                        "Error",
+                        "No se pudo completar la solicitud.",
+                        "error"
+                    );
+
+
+
+                }
+            });
+        }
+    });
+}

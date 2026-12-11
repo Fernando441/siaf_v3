@@ -450,6 +450,20 @@ class SeminuevosAdminController extends Controller
     }
 
 
+    public function estatuscorreoapartado(Request $request)
+    {
+
+        $data = [
+            'correo_apartado' => 1,
+            'updated_at' => date('Y-m-d H:i:s')
+        ];
+        SeminuevosVenta::where('id', $request->id)->update($data);
+
+        return response()->json([
+            'success' => true
+        ]);
+    }
+
 
     // V  E H I C U L O S   V E N D I D O S   vendidos______________________________________________
     public function vehiculosvendidos()

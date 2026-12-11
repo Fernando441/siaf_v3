@@ -54,6 +54,7 @@ Route::get('/editar-vehiculo-apartado/{id}', [App\Http\Controllers\Seminuevos\Se
 Route::post('/edit-vehiculo-apartado', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editvehiculoapartado'])->name('seminuevos.editvehiculoapartado');
 Route::post('/send-mail-apartado', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'senmailapartado'])->name('seminuevos.senmailapartado');
 Route::get('/excel-vehiculo-apartado', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'descargaapartadosexcel'])->name('seminuevos.descargaapartadosexcel');
+Route::post('/estatus-corro-apartado', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'estatuscorreoapartado'])->name('seminuevos.estatuscorreoapartado');
 
 
 // V E H I C U L O S   V E N D I D O S

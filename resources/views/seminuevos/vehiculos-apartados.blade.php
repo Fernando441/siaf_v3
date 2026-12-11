@@ -6,6 +6,7 @@
 
 @push('scripts')
     <script src="{{ asset('js/seminuevos/CatalogoSeminuevos.js') }}"></script>
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <script>
         $(".modal-pdf").on('click', function () {
             var path = $(this).attr('rel-path');
@@ -40,37 +41,41 @@
             border-radius: 8px;
         }
 
-/* CONTENEDOR PRINCIPAL DE ALERTAS */
-.alertas-scroll {
-    max-height: 400px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 5px 10px 10px 5px;
-}
+        /* CONTENEDOR PRINCIPAL DE ALERTAS */
+        .alertas-scroll {
+            max-height: 400px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 5px 10px 10px 5px;
+        }
 
-/* ESPACIADO ENTRE FILAS */
-.alertas-scroll > div {
-    margin-bottom: 20px;
-}
+        /* ESPACIADO ENTRE FILAS */
+        .alertas-scroll > div {
+            margin-bottom: 20px;
+        }
 
-/* SCROLL PERSONALIZADO */
-.alertas-scroll::-webkit-scrollbar {
-    width: 7px;
-}
+        /* SCROLL PERSONALIZADO */
+        .alertas-scroll::-webkit-scrollbar {
+            width: 7px;
+        }
 
-.alertas-scroll::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 10px;
-}
+        .alertas-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
 
-.alertas-scroll::-webkit-scrollbar-thumb {
-    background: #c5cbd3;
-    border-radius: 10px;
-}
+        .alertas-scroll::-webkit-scrollbar-thumb {
+            background: #c5cbd3;
+            border-radius: 10px;
+        }
 
-.alertas-scroll::-webkit-scrollbar-thumb:hover {
-    background: #98a2b3;
-}
+        .alertas-scroll::-webkit-scrollbar-thumb:hover {
+            background: #98a2b3;
+        }
+
+        .color_mail{
+            color:#669933 !important;
+        }
     </style>
     
 
@@ -149,6 +154,7 @@
                                 @endforeach
                             </div>
 
+                            <input type="hidden" name="enviarCorreoApartadoSeminuevos" id="enviarCorreoApartadoSeminuevos" value="{{ route('seminuevos.estatuscorreoapartado') }}">
 
                             <!--begin: Datatable-->
                             <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
@@ -179,10 +185,17 @@
                                                     <i class="flaticon-mail"></i>
                                                 </button> --}}
 
-                                                <a href="mailto:{{ $unid->correo_cliente }}?subject={{ rawurlencode($unid->vehiculo) }}&body={{ rawurlencode($unid->vehiculo) }} No.Serie:{{ rawurlencode($unid->serie) }}"
-                                                   class="btn btn-sm btn-clean btn-hover-icon-success btn-icon ">
-                                                    <i class="fas fa-envelope"></i>
-                                                </a>
+                                                @if($unid->correo_apartado == 1)  
+                                                    <button
+                                                       class="btn btn-sm btn-clean btn-hover-icon-success btn-icon mail_cliente"  data-id="{{ $unid->id }}" onclick="enviarCorreo('{{ $unid->correo_cliente }}','{{ $unid->vehiculo }}','{{ $unid->vehiculo }}','{{ $unid->id }}')">
+                                                        <i class="fas fa-envelope" style="color:#73ab17 !important;"></i>
+                                                    </button>
+                                                @else
+                                                    <button onclick="enviarCorreo('{{ $unid->correo_cliente }}','{{ $unid->vehiculo }}','{{ $unid->vehiculo }}', '{{ $unid->id }}')"
+                                                       class="btn btn-sm btn-clean btn-hover-icon-success btn-icon mail_cliente" data-id="{{ $unid->id }}">
+                                                        <i class="fas fa-envelope"></i>
+                                                    </button>
+                                                @endif
 
 
                                                <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
