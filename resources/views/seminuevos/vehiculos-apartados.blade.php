@@ -179,6 +179,12 @@
                                                     <i class="flaticon-mail"></i>
                                                 </button> --}}
 
+                                                <a href="mailto:{{ $unid->correo_cliente }}?subject={{ rawurlencode($unid->vehiculo) }}&body={{ rawurlencode($unid->vehiculo) }} No.Serie:{{ rawurlencode($unid->serie) }}"
+                                                   class="btn btn-sm btn-clean btn-hover-icon-success btn-icon ">
+                                                    <i class="fas fa-envelope"></i>
+                                                </a>
+
+
                                                <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon modal-pdf" title="Ver PDF" data-theme="dark"  data-toggle="tooltip" data-placement="top">
                                                         <i class="far fa-file-pdf"></i>
                                                 </button>
