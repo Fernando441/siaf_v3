@@ -26,36 +26,22 @@
                     </div>
                 </div>
 
-
                 <input type="hidden" id="obtenerFoliosUrl" value="{{ route('tesoreria.obtener-folios') }}">
-                <form action="{{ route('requisiciones.guardarrequisicion') }}" method="post" id="submit_requisicion"
-                    enctype="multipart/form-data">
-                    @csrf
-                    <div class="card-body">
 
-                        <div class="collapse" id="collapseExample">
-                            <div class="card card-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <table class="table table-hover" id="tablaFacturasVoBo">
+                            <thead style="text-align:center;">
+                                <tr>
+                                    <th>Folios</th>
+                                </tr>
+                            </thead>
 
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <table class="table table-hover" id="tablaFacturasVoBo">
-                                    <thead style="text-align:center;">
-                                        <tr>
-                                            <th>Folios</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody style="text-align:center;">
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+                            <tbody style="text-align:center;">
+                            </tbody>
+                        </table>
                     </div>
-                    <input type="hidden" id="datatable_i18n" value="{{ asset('/js/datatables/i18n/es-mx.json') }}">
-                    <input type="hidden" id="requisicionesurl" value="{{ route('finanzas.requisiciondatatable') }}">
-                </form>
+                </div>
                 <!--end::Form-->
             </div>
             <!--end::Card-->
