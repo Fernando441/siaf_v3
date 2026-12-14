@@ -69,7 +69,11 @@
                             </div>
                             <div class="card-toolbar">
                                 <input type="hidden" id="op_busqueda" value="1">
-                                  
+                                <a href="{{ route('seminuevos.descargavendidosexcel') }}"
+                                   class="btn btn-success">
+                                    <i class="fas fa-file-excel"></i>
+                                    Exportar Excel
+                                </a>  
                             </div>
                         </div>
                         <div class="card-body">

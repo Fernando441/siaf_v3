@@ -429,23 +429,33 @@ class SeminuevosAdminController extends Controller
 
     public function descargadisponiblesexcel()
     {
+        $fecha = date('Y-m-d');
+        $hora  = date('H:i:s');
+
         return Excel::download(
             new SeminuevosDisponiblesExport,
-            'Seminuevos Disponibles.xlsx'
+            'Seminuevos Disponibles Fecha:'.$fecha.' Hora:'.$hora.'.xlsx'
         );        
     }
     public function descargaapartadosexcel()
     {
+        $fecha = date('Y-m-d');
+        $hora  = date('H:i:s');
+
         return Excel::download(
             new SeminuevosApartadoExport,
-            'Seminuevos Apartados.xlsx'
+            'Seminuevos Apartados Fecha:'.$fecha.' Hora:'.$hora.'.xlsx'
         );        
     }
     public function descargavendidosexcel()
     {
+
+        $fecha = date('Y-m-d');
+        $hora  = date('H:i:s');
+
         return Excel::download(
             new SeminuevosVendidosExport,
-            'Seminuevos Vendidos.xlsx'
+            'Seminuevos Vendidos Fecha:'.$fecha.' Hora:'.$hora.'.xlsx'
         );        
     }
 
