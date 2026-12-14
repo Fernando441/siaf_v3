@@ -317,8 +317,10 @@
 
                                                 <a href="{{ route('seminuevos.vervehiculovendido', $unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver registro" data-theme="dark" data-toggle="tooltip" data-placement="top"> <i class="flaticon-eye"></i></a>
 
-                                                @if($unid->estatus_pago == 0)
-                                                    <a href="{{ route('seminuevos.editarvehiculovendido',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                                @if (in_array("401", Session::get('permisos')))
+                                                    @if($unid->estatus_pago == 0)
+                                                        <a href="{{ route('seminuevos.editarvehiculovendido',$unid->id) }}" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar registro" data-theme="dark" data-toggle="tooltip" data-placement="top"><i class="flaticon-edit"></i></a>
+                                                    @endif
                                                 @endif
                                             </td>
                                             <td>

@@ -30,11 +30,11 @@
                                 </div>
                                 <div class="card-toolbar">
                                     <!--begin::Button-->
-                                    @if (in_array("34", Session::get('permisos')))
+                                    {{-- @if (in_array("34", Session::get('permisos'))) --}}
                                         <a href="{{ route('tickets.crear-tickets') }}"
                                             class="btn btn-light-primary font-weight-bolder mr-3 ml-3">
                                             <i class="la la-plus"></i>Nuevo ticket</a>
-                                    @endif
+                                    {{-- @endif --}}
                                     <input type="hidden" id="op_busqueda" value="1">
 
                                     <!--begin::Dropdown-->

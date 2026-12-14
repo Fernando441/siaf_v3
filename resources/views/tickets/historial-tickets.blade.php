@@ -50,7 +50,8 @@
                                 <!-- ESTADISTICAS -->
                                 <div class="row dashboard-stats">
 
-                                    <!-- TOTAL DE TICKETS -->
+
+
                                     <div class="col-xl-3 col-lg-6 col-md-6">
                                         <div class="stat-card stat-blue">
                                             <div class="stat-content">
@@ -63,10 +64,11 @@
                                             </div>
 
                                             <div class="stat-icon">
-                                                <i class="fas fa-ticket-alt"></i>
+                                                <i class="fas fa-car"></i>
                                             </div>
                                         </div>
                                     </div>
+
 
                                     <!-- TICKETS FINALIZADOS -->
                                     <div class="col-xl-3 col-lg-6 col-md-6">
