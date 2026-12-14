@@ -17,15 +17,47 @@
                    style="max-width:600px; width:100%; background:#ffffff; border-radius:10px; overflow:hidden;">
 
                 <!-- ENCABEZADO Y LOGO -->
-                <tr>
+{{--                 <tr>
                     <td align="center" style="background:#70FF75; padding:30px 20px;">
 
-                        <img src="{{ $logo }}"
+                        <img src="{{ $message->embed(public_path('theme/assets/media/logos/LogoJetVan-sin-fondo.png')) }}"
                              alt=""
                              width="170"
-                             style="display:block; max-width:170px; height:auto; margin-bottom:20px;">
+                             style="display:block; max-width:180px; height:auto; margin-bottom:20px;">
 
                         <h2 style="color:#ffffff; margin:0; font-size:22px;">
+                            Confirmación de apartado
+                        </h2>
+
+                    </td>
+                </tr>
+ --}}
+
+                <tr>
+                    <td align="center" style="
+                        background-color: #70FF75;
+                        padding: 20px 20px 22px 20px;
+                        border-radius: 12px 12px 0 0;
+                    ">
+
+                        <img src="{{ $message->embed(public_path('theme/assets/media/logos/LogoJetVan-sin-fondo.png')) }}"
+                             alt="Jet Van"
+                             width="210"
+                             style="
+                                display: block;
+                                width: 210px;
+                                max-width: 100%;
+                                height: auto;
+                                margin: 0 auto 12px auto;
+                             ">
+
+                        <h2 style="
+                            color: #ffffff;
+                            margin: 0;
+                            font-size: 23px;
+                            font-weight: 700;
+                            line-height: 1.3;
+                        ">
                             Confirmación de apartado
                         </h2>
 
@@ -36,7 +68,7 @@
                 <tr>
                     <td style="padding:40px 35px; color:#404b5a;">
 
-                        <h2 style="text-align:center; color:#70FF75; font-size:24px;">
+                        <h2 style="text-align:center; color:black; font-size:26px;">
                             ¡Gracias por tu preferencia!
                         </h2>
 
@@ -52,13 +84,13 @@
                             Estimado(a) cliente:
                         </p>
 
-                        <p style="font-size:15px; line-height:1.8;">
+                        <p style="font-size:15px; line-height:1.8;  text-align: justify;">
                             Nos complace informarle que hemos recibido
                             correctamente su solicitud y que el vehículo
-                            <span style="font-weight: bold;">{{ $unidad->vehiculo }}</span> ha sido apartado.
+                            <span style="font-weight: bold;">{{ $unidad->vehiculo }} / {{ $unidad->modelo }}</span> con número  de serie: <span style="font-weight: bold;">{{ $unidad->serie }}</span> ha sido apartado.
                         </p>
 
-                        <p style="font-size:15px; line-height:1.8;">
+                        <p style="font-size:15px; line-height:1.8;  text-align: justify;">
                             Nuestro equipo de asesores se pondrá en contacto
                             con usted en breve para dar seguimiento a su
                             solicitud y proporcionarle información sobre

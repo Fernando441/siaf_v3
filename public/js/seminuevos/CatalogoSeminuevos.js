@@ -158,7 +158,7 @@ $("#send_carga").click(function () {
 
 });
 
-$('#btnEnviarCorreo').click(function () {
+$('.btnEnviarCorreo').click(function () {
   var id = $(this).data('id');
   Swal.fire({
     title: "Estas seguro de notificar al cliente",
@@ -187,11 +187,6 @@ $('#btnEnviarCorreo').click(function () {
       )
     }
   });
-
-
-
-
-
 });
 
 

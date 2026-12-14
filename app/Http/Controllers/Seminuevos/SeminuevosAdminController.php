@@ -403,14 +403,15 @@ class SeminuevosAdminController extends Controller
     public function senmailapartado(Request $request)
     {
       
+
         $unidad = SeminuevosVenta::where('id', $request->id)->first();
-        
+        // dd($unidad);
         Log::info('ENTRO AL METODO ENVIAR CORREO');
 
         try {
 
-            Mail::to('fernando.diaz@jetvan.com.mx')
-                ->send(new NotificacionSeminuevos($unidad));
+            Mail::to('fernando.diaz@jetvan.com.mx')->send(new NotificacionSeminuevos($unidad));
+            // Mail::to($unidad->correo_cliente)->send(new NotificacionSeminuevos($unidad));
 
             Log::info('CORREO ENVIADO');
 
@@ -424,7 +425,7 @@ class SeminuevosAdminController extends Controller
         }
 
 
-              dd($request);
+              // dd($request);
     }
 
     public function descargadisponiblesexcel()
