@@ -327,14 +327,16 @@
                                                         </i>
                                                         <span class="menu-text">Generar Ticket</span>
                                                     </a>
-                                                <li class="menu-item" id="menuTicketHistorial" aria-haspopup="true">
-                                                    <a href="{{ route('tickets.historial-tickets') }}" class="menu-link">
-                                                        <i class="menu-bullet menu-bullet-dot">
-                                                            <span></span>
-                                                        </i>
-                                                        <span class="menu-text">Historial Tickets</span>
-                                                    </a>
-                                                </li>
+                                                @if (in_array("403", Session::get('permisos')))
+                                                    <li class="menu-item" id="menuTicketHistorial" aria-haspopup="true">
+                                                        <a href="{{ route('tickets.historial-tickets') }}" class="menu-link">
+                                                            <i class="menu-bullet menu-bullet-dot">
+                                                                <span></span>
+                                                            </i>
+                                                            <span class="menu-text">Historial Tickets</span>
+                                                        </a>
+                                                    </li>
+                                                @endif
                                             </ul>
                                         </div>
                                     </li>
