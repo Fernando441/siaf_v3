@@ -26,12 +26,8 @@ class NotificacionSeminuevos extends Mailable
         //             ->view('emails.seminuevos-apartado');
 
         return $this->subject('Confirmación de apartado de vehículo')
-                    ->view('emails.seminuevos-apartado')
-                    ->with([
-                        'logo' => $this->embed(
-                            public_path('theme/assets/media/logos/LogoJetVan-sin-fondo.png')
-                        )
-                    ]);
+                ->view('emails.seminuevos-apartado');
+
                     
     }
 }

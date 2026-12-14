@@ -163,6 +163,7 @@
                                 <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
                                     <thead>
                                         <tr>
+
                                             <th class="text-center">Opciones</th>
                                             <th>No. Serie</th>
                                             <th>Económico</th>
@@ -175,6 +176,7 @@
                                             {{-- <th>Estatus</th> --}}
                                             <th>Precio Publico</th>
                                             <th>Precio Cliente</th>
+
 
                                         </tr>
                                     </thead>

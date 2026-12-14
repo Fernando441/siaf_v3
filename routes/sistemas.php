@@ -24,3 +24,8 @@
     	Route::post('/delete-archivo', [App\Http\Controllers\Sistemas\ResguardoController::class, 'deletearchivo'])->name('resguardo.deletearchivo');
     	Route::get('/ver-resguardo/{id}', [App\Http\Controllers\Sistemas\ResguardoController::class, 'verResguardo'])->name('resguardo.verResguardo');
     	Route::get('/ver-resguardo-pdf/{id}', [App\Http\Controllers\Sistemas\ResguardoController::class, 'verResguardoPDF'])->name('resguardo.verPDF');
+
+
+    // Pruebas
+    	Route::get('/envio-correos', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'enviocorros'])->name('sistemas.enviocorros'); 
+    	Route::post('/send-mail', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'senmail'])->name('sistemas.senmail');
