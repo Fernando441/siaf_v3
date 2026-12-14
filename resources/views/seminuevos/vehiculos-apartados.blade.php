@@ -189,7 +189,7 @@
                                                     $asunto = "Vehículo: " . $unid->vehiculo .
                                                               ", No. serie: " . $unid->serie .
                                                               ", Modelo: " . $unid->modelo .
-                                                              ", Placa: " . $unid->placa .
+                                                              ", Placa: " . $unid->placas .
                                                               ", Estado: " . $unid->estado .
                                                               ", Precio: " . $unid->precio_publico;
                                                 @endphp
