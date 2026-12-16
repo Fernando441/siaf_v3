@@ -337,9 +337,9 @@
 
     <!-- CONTACTO -->
     <main class="contact-container" id="contacto">
-        <img src="{{ asset('img/seminuevos/Mantenimiento.png') }}">
+        <!-- <img src="{{ asset('img/seminuevos/Mantenimiento.png') }}"> -->
         <!-- INFORMACION DE CONTACTO -->
-        <!-- <section class="contact-info">
+        <section class="contact-info">
             <h2>Información de contacto</h2>
             <p>
                 Ponte en contacto con nosotros.
@@ -369,10 +369,10 @@
             <a href="https://wa.me/525561783924" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
                 Contactar por WhatsApp
             </a>
-        </section> -->
+        </section>
 
         <!-- FORMULARIO -->
-        <!-- <section class="contact-form">
+        <section class="contact-form">
             <h2>Envíanos un mensaje</h2>
             <p>
                 Completa el siguiente formulario y nos pondremos
@@ -397,13 +397,14 @@
                 </div>
                 <div class="form-group">
                     <label for="mensaje">Mensaje</label>
-                    <textarea id="mensaje" name="mensaje" placeholder="¿En qué podemos ayudarte?" required></textarea>
+                    <textarea id="mensaje" name="mensaje" placeholder="¿En qué podemos ayudarte?" required
+                        onkeydown="if(event.key === 'Enter') event.preventDefault();"></textarea>
                 </div>
                 <button type="submit" class="submit-button">
                     Enviar mensaje
                 </button>
             </form>
-        </section> -->
+        </section>
     </main>
     <!-- FOOTER -->
     <footer class="footer">
