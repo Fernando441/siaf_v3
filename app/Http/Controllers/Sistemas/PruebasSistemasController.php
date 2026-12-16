@@ -49,7 +49,7 @@ class PruebasSistemasController extends Controller
         $cliente = DB::connection('mysql_external')
             ->table('clbCto')
             ->first();
-            
+
         try {
 
             DB::connection('mysql_external')->getPdo();
@@ -85,6 +85,11 @@ class PruebasSistemasController extends Controller
             return redirect()->back()->with('error', 'Error al enviar correo');
         }
 
+    }
+
+    public function calendario(Request $request)
+    {
+       return view('sistemas.pruebas.calendario-dinamico'); 
     }
 
 }

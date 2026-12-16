@@ -110,9 +110,9 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                 // $fecha = Carbon::createFromFormat('d/m/Y', $row['fecha_apartado'])
                 //     ->setTime(10, 22, 0)
                 //     ->format('Y-m-d H:i:s');
-$fecha = Carbon::createFromFormat('!d/m/Y', trim($row['fecha_apartado']))
-    ->setTime(10, 22, 0)
-    ->format('Y-m-d H:i:s');
+                $fecha = Carbon::createFromFormat('!d/m/Y', trim($row['fecha_apartado']))
+                    ->setTime(10, 22, 0)
+                    ->format('Y-m-d H:i:s');
 
                 $data_upd = [
                     'op_masivo' => 1,
