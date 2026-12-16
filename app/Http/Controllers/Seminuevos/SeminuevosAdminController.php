@@ -123,9 +123,9 @@ class SeminuevosAdminController extends Controller
             'telefono_cliente' => $request->telefono_cliente,
             'fecha_apartado' => $request->fecha_apartado,
             'fecha_pago' => $request->fecha_pago,
-            'op_apartado'=> $unidad->seminuevos_venta_estatus_id,
-            'iduserUpdated' =>auth()->user()->id,
-            'updated_at' =>date('Y-m-d H:i:s')
+            'op_apartado' => $unidad->seminuevos_venta_estatus_id,
+            'iduserUpdated' => auth()->user()->id,
+            'updated_at' => date('Y-m-d H:i:s')
         ];
 
         SeminuevosVenta::where('id', $request->id_unidad)->update($data_upd);
@@ -133,7 +133,7 @@ class SeminuevosAdminController extends Controller
 
         $colIdDocumento = $request->id_documento;
         $colIdMonto = $request->monto;
-        
+
         if ($request->hasfile('archivo')) {
             $archivos = $request->file('archivo');
             foreach ($archivos as $indice => $archivo) {
@@ -144,7 +144,7 @@ class SeminuevosAdminController extends Controller
                     'seminuevos_venta_id' => $request->id_unidad,
                     'seminuevos_tipo_pago_id' => $colIdDocumento[$indice],
                     'documento' => $archivoNombre,
-                    'monto'=> $colIdMonto[$indice],
+                    'monto' => $colIdMonto[$indice],
                     'created_at' => date('Y-m-d H:i:s'),
                     'iduserCreated' => auth()->user()->id,
                 ];
@@ -188,7 +188,7 @@ class SeminuevosAdminController extends Controller
 
         return response()->json([
             'estatus' => $estatus,
-        ]);        
+        ]);
     }
 
     public function deletefotoseminuevo(Request $request)
@@ -204,7 +204,7 @@ class SeminuevosAdminController extends Controller
 
         return response()->json([
             'estatus' => $estatus,
-        ]);         
+        ]);
     }
 
     public function vervehiculoseminuevo($id_unidad)
@@ -223,7 +223,7 @@ class SeminuevosAdminController extends Controller
 
         $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
 
-        return view('seminuevos.ver-vehiculo-disponible', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));        
+        return view('seminuevos.ver-vehiculo-disponible', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));
     }
 
     public function pdfseminuevo($id_unidad)
@@ -232,7 +232,7 @@ class SeminuevosAdminController extends Controller
         // Generar HTML
         $header = view('seminuevos.ver-seminuevo-pdf-header')->render();
         $footer = view('seminuevos.ver-seminuevo-pdf-footer')->render();
-        $body = view( 'seminuevos.ver-seminuevo-pdf-body', compact('unidad'))->render();
+        $body = view('seminuevos.ver-seminuevo-pdf-body', compact('unidad'))->render();
 
         // Crear mPDF
         $mpdf = new Mpdf([
@@ -264,7 +264,7 @@ class SeminuevosAdminController extends Controller
 
         return response($pdf, 200)
             ->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'inline; filename="Seminuevo-'.$unidad->serie.'.pdf"'); 
+            ->header('Content-Disposition', 'inline; filename="Seminuevo-' . $unidad->serie . '.pdf"');
     }
 
     // V  E H I C U L O S   A P A R T A D O S   apartados______________________________________________
@@ -300,7 +300,7 @@ class SeminuevosAdminController extends Controller
 
         $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
 
-        return view('seminuevos.ver-vehiculo-apartado', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));         
+        return view('seminuevos.ver-vehiculo-apartado', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));
     }
 
     public function editarvehiculoapartado($id_unidad)
@@ -319,7 +319,7 @@ class SeminuevosAdminController extends Controller
 
         $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
 
-        return view('seminuevos.editar-vehiculo-apartado', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));        
+        return view('seminuevos.editar-vehiculo-apartado', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));
     }
 
     public function editvehiculoapartado(Request $request)
@@ -348,10 +348,10 @@ class SeminuevosAdminController extends Controller
             'telefono_cliente' => $request->telefono_cliente,
             'fecha_apartado' => $request->fecha_apartado,
             'op_apartado' => $request->op_apartado,
-            'estatus_pago'=> 0,
+            'estatus_pago' => 0,
             'fecha_pago' => $request->fecha_pago,
-            'iduserUpdated' =>auth()->user()->id,
-            'updated_at' =>date('Y-m-d H:i:s')
+            'iduserUpdated' => auth()->user()->id,
+            'updated_at' => date('Y-m-d H:i:s')
         ];
 
         SeminuevosVenta::where('id', $request->id_unidad)->update($data_upd);
@@ -359,7 +359,7 @@ class SeminuevosAdminController extends Controller
 
         $colIdDocumento = $request->id_documento;
         $colIdMonto = $request->monto;
-        
+
         if ($request->hasfile('archivo')) {
             $archivos = $request->file('archivo');
             foreach ($archivos as $indice => $archivo) {
@@ -370,7 +370,7 @@ class SeminuevosAdminController extends Controller
                     'seminuevos_venta_id' => $request->id_unidad,
                     'seminuevos_tipo_pago_id' => $colIdDocumento[$indice],
                     'documento' => $archivoNombre,
-                    'monto'=> $colIdMonto[$indice],
+                    'monto' => $colIdMonto[$indice],
                     'created_at' => date('Y-m-d H:i:s'),
                     'iduserCreated' => auth()->user()->id,
                 ];
@@ -396,13 +396,13 @@ class SeminuevosAdminController extends Controller
         }
 
         session()->flash('success', 'La información se modifico correctamente');
-        return redirect()->route('seminuevos.vehiculosapartados');        
+        return redirect()->route('seminuevos.vehiculosapartados');
     }
 
 
     public function senmailapartado(Request $request)
     {
-      
+
 
         $unidad = SeminuevosVenta::where('id', $request->id)->first();
         // dd($unidad);
@@ -425,39 +425,39 @@ class SeminuevosAdminController extends Controller
         }
 
 
-              // dd($request);
+        // dd($request);
     }
 
     public function descargadisponiblesexcel()
     {
         $fecha = date('Y-m-d');
-        $hora  = date('H:i:s');
+        $hora = date('H:i:s');
 
         return Excel::download(
             new SeminuevosDisponiblesExport,
-            'Seminuevos Disponibles Fecha:'.$fecha.' Hora:'.$hora.'.xlsx'
-        );        
+            'Seminuevos Disponibles Fecha:' . $fecha . ' Hora:' . $hora . '.xlsx'
+        );
     }
     public function descargaapartadosexcel()
     {
         $fecha = date('Y-m-d');
-        $hora  = date('H:i:s');
+        $hora = date('H:i:s');
 
         return Excel::download(
             new SeminuevosApartadoExport,
-            'Seminuevos Apartados Fecha:'.$fecha.' Hora:'.$hora.'.xlsx'
-        );        
+            'Seminuevos Apartados Fecha:' . $fecha . ' Hora:' . $hora . '.xlsx'
+        );
     }
     public function descargavendidosexcel()
     {
 
         $fecha = date('Y-m-d');
-        $hora  = date('H:i:s');
+        $hora = date('H:i:s');
 
         return Excel::download(
             new SeminuevosVendidosExport,
-            'Seminuevos Vendidos Fecha:'.$fecha.' Hora:'.$hora.'.xlsx'
-        );        
+            'Seminuevos Vendidos Fecha:' . $fecha . ' Hora:' . $hora . '.xlsx'
+        );
     }
 
 
@@ -466,7 +466,8 @@ class SeminuevosAdminController extends Controller
 
         $data = [
             'correo_apartado' => 1,
-            'updated_at' => date('Y-m-d H:i:s')
+            'updated_at' => date('Y-m-d H:i:s'),
+            'fecha_correo_apartado' => date('Y-m-d H:i:s')
         ];
         SeminuevosVenta::where('id', $request->id)->update($data);
 
@@ -480,7 +481,7 @@ class SeminuevosAdminController extends Controller
     public function vehiculosvendidos()
     {
         $vehiculos_vendidos = SeminuevosVenta::where('seminuevos_venta_estatus_id', 4)->get();
-        
+
         $vendido_cliente = SeminuevosVenta::where('op_apartado', 1)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->get();
         $vendido_cliente_monto = SeminuevosVenta::where('op_apartado', 1)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 0)->sum('precio_cliente');
         $vendido_publico = SeminuevosVenta::where('op_apartado', 2)->where('seminuevos_venta_estatus_id', 4)->where('estatus_pago', 1)->get();
@@ -505,7 +506,7 @@ class SeminuevosAdminController extends Controller
 
         $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
 
-        return view('seminuevos.ver-vehiculo-vendido', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));        
+        return view('seminuevos.ver-vehiculo-vendido', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));
     }
 
     public function editarvehiculovendido($id_unidad)
@@ -524,7 +525,7 @@ class SeminuevosAdminController extends Controller
 
         $documentos_pago = SeminuevosEvidenciaPago::where('seminuevos_venta_id', $id_unidad)->get();
 
-        return view('seminuevos.editar-vehiculo-vendido', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));         
+        return view('seminuevos.editar-vehiculo-vendido', compact('unidad', 'cadenaTipoDocumento', 'estatus', 'fotografias', 'documentos_pago'));
     }
 
     public function editvehiculovendido(Request $request)
@@ -553,15 +554,15 @@ class SeminuevosAdminController extends Controller
             'fecha_apartado' => $request->fecha_apartado,
             'op_apartado' => $request->op_apartado,
             'fecha_pago' => $request->fecha_pago,
-            'iduserUpdated' =>auth()->user()->id,
-            'updated_at' =>date('Y-m-d H:i:s')
+            'iduserUpdated' => auth()->user()->id,
+            'updated_at' => date('Y-m-d H:i:s')
         ];
 
         SeminuevosVenta::where('id', $request->id_unidad)->update($data_upd);
 
         $colIdDocumento = $request->id_documento;
         $colIdMonto = $request->monto;
-        
+
         if ($request->hasfile('archivo')) {
             $archivos = $request->file('archivo');
             foreach ($archivos as $indice => $archivo) {
@@ -572,7 +573,7 @@ class SeminuevosAdminController extends Controller
                     'seminuevos_venta_id' => $request->id_unidad,
                     'seminuevos_tipo_pago_id' => $colIdDocumento[$indice],
                     'documento' => $archivoNombre,
-                    'monto'=> $colIdMonto[$indice],
+                    'monto' => $colIdMonto[$indice],
                     'created_at' => date('Y-m-d H:i:s'),
                     'iduserCreated' => auth()->user()->id,
                 ];
@@ -598,7 +599,7 @@ class SeminuevosAdminController extends Controller
         }
 
         session()->flash('success', 'La información se modifico correctamente');
-        return redirect()->route('seminuevos.vehiculosvendidos');         
+        return redirect()->route('seminuevos.vehiculosvendidos');
     }
 
 
@@ -608,7 +609,7 @@ class SeminuevosAdminController extends Controller
     {
         $contacto = SeminuevosContacto::where('op_leido', 0)->get();
         $contactoVisto = SeminuevosContacto::where('op_leido', 1)->get();
-        return view('seminuevos.listado-contacto', compact('contacto', 'contactoVisto'));        
+        return view('seminuevos.listado-contacto', compact('contacto', 'contactoVisto'));
     }
 
 
@@ -616,15 +617,15 @@ class SeminuevosAdminController extends Controller
     {
         // dd($request);
         $data_upd = [
-            'estatus_pago'=> 1,
-            'iduserUpdated' =>auth()->user()->id,
-            'updated_at' =>date('Y-m-d H:i:s')
+            'estatus_pago' => 1,
+            'iduserUpdated' => auth()->user()->id,
+            'updated_at' => date('Y-m-d H:i:s')
         ];
 
         SeminuevosVenta::where('id', $request->id)->update($data_upd);
 
         session()->flash('success', 'La información se modifico correctamente');
-        return redirect()->route('seminuevos.vehiculosvendidos');    
+        return redirect()->route('seminuevos.vehiculosvendidos');
 
     }
 
@@ -633,13 +634,12 @@ class SeminuevosAdminController extends Controller
         $data = [
             'op_leido' => 1,
             'fecha_leido' => date('Y-m-d H:i:s'),
-            'updated_at' =>date('Y-m-d H:i:s')
+            'updated_at' => date('Y-m-d H:i:s')
         ];
         SeminuevosContacto::where('id', $request->id)->update($data);
 
         return response()->json([
             'success' => true
-        ]);        
+        ]);
     }
-
 }

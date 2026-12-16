@@ -967,23 +967,23 @@
         <div class="featured-header">
           <div>
             <div class="featured-subtitle">
-              LA PAGINA NO ESTARA DISPONIBLE PARA MOSTRAR UNIDADES EN VENTA.
+              CONSULTA NUESTRO INVENTARIO..
             </div>
-            <!-- <h2>Vehículos disponibles</h2>
+            <h2>Vehículos disponibles</h2>
             <p class="featured-description">
               Encuentra el vehículo ideal para ti.
             </p>
-          </div> -->
+          </div>
         </div>
         
         <!-- BUSCADOR POR NUMERO DE SERIE -->
         <div class="search-panel">
-          <!-- <input type="text" id="busqueda" placeholder="Buscar por número de serie...">
+          <input type="text" id="busqueda" placeholder="Buscar por número de serie...">
           <button type="button" onclick="buscarAutos()">
             Buscar vehículo
-          </button> -->
+          </button>
           
-          <img src="{{ asset('img/seminuevos/Mantenimiento.png') }}">
+          <!-- <img src="{{ asset('img/seminuevos/Mantenimiento.png') }}"> -->
         </div>
         <!-- TARJETAS DE VEHICULOS -->
         <div class="cars-grid" id="carsGrid">
@@ -1006,17 +1006,17 @@
                 <div class="car-prices">
                   ${{ number_format($unidad->precio_publico, 2) }} MX
                 </div>
-                <!-- <a href="{{ route('seminuevos.ver-unidad', ['tipo' => $id, 'id' => $unidad->id]) }}" class="car-button">
+                <a href="{{ route('seminuevos.ver-unidad', ['tipo' => $id, 'id' => $unidad->id]) }}" class="car-button">
                   Ver vehículo
-                </a> -->
+                </a>
               </div>
             </div>
           @empty
           @endforelse
           <div class="no-results" id="noResults" style="display: none;">
-            <h3>No encontramos vehículos</h3>
+            <h3>Unidad no disponible.</h3>
             <p>
-              Actualmente no hay vehículos disponibles.
+              Favor de ingresar otro número de serie para consultar disponibilidad.
             </p>
           </div>
         </div>
@@ -1029,7 +1029,7 @@
       </section>
     </main>
 
-    <!-- CATÁLOGO INFORMATIVO DE VEHÍCULOS
+    <!-- CATÁLOGO INFORMATIVO DE VEHÍCULOS -->
     <section class="catalog-section" id="cars">
       <div class="cars-grid">
         <div class="car-cards">
@@ -1153,7 +1153,7 @@
         </div>
 
       </div>
-    </section> -->
+    </section>
 
     <!-- FOOTER -->
     <footer class="footer" id="contacto">

@@ -1,334 +1,640 @@
 @extends('layouts.app')
 @push('scripts')
-	<script src="{{ asset('js/seminuevos/EditarSeminuevo.js') }}"></script>
+    <script src="{{ asset('js/seminuevos/EditarSeminuevo.js') }}"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}" />
 @endpush
 @section('title')
     Editar vehiculo
 @endsection
 @section('content')
-<!--begin::Card-->
-<div class="row">
-    <div class="col-lg-12">
-        <!--begin::Card-->
-        <div class="card card-custom gutter-b">
-            <div class="card-header">
-                <h3 class="card-title">Editar vehiculo</h3>
-                <div className="card-toolbar">
-                    <button type="button" id="end_process" class="btn btn-success mt-2">
-                        Terminar Proceso
-                    </button>
+    <style>
+        .vehiculo-container {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            font-family: inherit;
+            color: #252f4a;
+        }
+
+        /* PESTAÑAS */
+
+        .vehiculo-tabs {
+            display: flex;
+            gap: 32px;
+            border-bottom: 1px solid #e8edf3;
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .vehiculo-tabs .tab {
+            background: transparent;
+            border: none;
+            padding: 12px 0 16px;
+            font-size: 15px;
+            color: #78829d;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .vehiculo-tabs .tab.active {
+            color: #699b36;
+            font-weight: 600;
+        }
+
+        .vehiculo-tabs .tab.active::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #699b36;
+            border-radius: 5px;
+        }
+
+        /* RESUMEN */
+
+        .vehiculo-resumen {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 30px;
+            align-items: stretch;
+        }
+
+        .resumen-estatus,
+        .precio-card {
+            background: #f8fafc;
+            border: 1px solid #edf0f5;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .section-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #78829d;
+            margin-bottom: 17px;
+        }
+
+        .estatus-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+        }
+
+        .estatus-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            color: #78829d;
+        }
+
+        .estatus-item i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #d6dbe5;
+        }
+
+        .estatus-item.active {
+            color: #568d2d;
+            font-weight: 600;
+        }
+
+        .estatus-item.active i {
+            background: #6b9e38;
+        }
+
+        /* PRECIOS */
+
+        .precio-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .precio-card span {
+            color: #78829d;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .precio-card strong {
+            color: #252f4a;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .precio-card.destacado {
+            background: #f1f8ec;
+            border-color: #dcebd2;
+        }
+
+        .precio-card.destacado strong {
+            color: #609332;
+        }
+
+        /* INFORMACIÓN */
+
+        .info-section {
+            border: 1px solid #edf0f5;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 5px;
+            color: #252f4a;
+        }
+
+        .section-heading p {
+            margin: 0;
+            font-size: 13px;
+            color: #9aa3b5;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0 30px;
+        }
+
+        .info-item {
+            padding: 17px 0;
+            border-bottom: 1px solid #f0f2f6;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .info-item span {
+            font-size: 12px;
+            color: #9099ab;
+            font-weight: 500;
+        }
+
+        .info-item strong {
+            font-size: 14px;
+            font-weight: 600;
+            color: #344054;
+            overflow-wrap: anywhere;
+        }
+
+        /* DESCRIPCIÓN */
+
+        .descripcion-section {
+            background: #fbfcfe;
+        }
+
+        .descripcion-text {
+            color: #596579;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .vehiculo-resumen {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resumen-estatus {
+                grid-column: 1 / -1;
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 575px) {
+            .vehiculo-container {
+                padding: 15px;
+            }
+
+            .vehiculo-resumen,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resumen-estatus {
+                grid-column: auto;
+            }
+
+            .estatus-list {
+                flex-direction: column;
+            }
+
+            .info-section {
+                padding: 17px;
+            }
+        }
+    </style>
+    <!--begin::Card-->
+    <div class="row">
+        <div class="col-lg-12">
+            <!--begin::Card-->
+            <div class="card card-custom gutter-b">
+                <div class="card-header">
+                    <h3 class="card-title">Editar vehiculo</h3>
+                    <div className="card-toolbar">
+                        <button type="button" id="end_process" class="btn btn-success mt-2">
+                            Terminar Proceso
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <!--begin::Form-->
-            <input type="hidden" id="documentoEliminarPath" value="{{ route('seminuevos.deleteevidenciasem') }}">
-            <input type="hidden" id="documentoEliminarFotografiaPath" value="{{ route('seminuevos.deletefotoseminuevo') }}">
-            
-            <form class="form" action="{{ route('seminuevos.editvehiculovendido') }}" method="post" id="frmCliente" enctype="multipart/form-data">
-                @csrf
-                <input type='hidden' id='tipoArchivo' value='{{ $cadenaTipoDocumento }}'>
-                <input type="hidden" name="id_unidad" id="id_unidad" value="{{ $unidad->id }}">
-                <input type="hidden" name="op_apartado" value="{{ $unidad->op_apartado }}">
-                <div class="card-body">
-                    <!--begin::tabs-->
-                    <ul class="nav nav-tabs nav-tabs-line">
-                        <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_1">Información del vehiculo</a>
-                        </li>
+                <!--begin::Form-->
+                <input type="hidden" id="documentoEliminarPath" value="{{ route('seminuevos.deleteevidenciasem') }}">
+                <input type="hidden" id="documentoEliminarFotografiaPath"
+                    value="{{ route('seminuevos.deletefotoseminuevo') }}">
 
-                        <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#kt_tab_pane_3">Datos comprador</a>
-                        </li>
+                <form class="form" action="{{ route('seminuevos.editvehiculovendido') }}" method="post" id="frmCliente"
+                    enctype="multipart/form-data">
+                    @csrf
+                    <input type='hidden' id='tipoArchivo' value='{{ $cadenaTipoDocumento }}'>
+                    <input type="hidden" name="id_unidad" id="id_unidad" value="{{ $unidad->id }}">
+                    <input type="hidden" name="op_apartado" value="{{ $unidad->op_apartado }}">
+                    <div class="card-body">
+                        <!--begin::tabs-->
+                        <ul class="nav nav-tabs nav-tabs-line">
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_1">Información del vehiculo</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_2">Evidencias</a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#kt_tab_pane_3">Datos comprador</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_4">Fotografias</a>
-                        </li>
-                    </ul>
-                    <div class="tab-content mt-5" id="myTabContent">
-                        <div class="tab-pane fade mt-10" id="kt_tab_pane_1" role="tabpanel" aria-labelledby="kt_tab_pane_2">
-                            <div class="form-group row">
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_2">Evidencias</a>
+                            </li>
 
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_4">Fotografias</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content mt-5" id="myTabContent">
+                            <div class="tab-pane fade mt-10" id="kt_tab_pane_1" role="tabpanel"
+                                aria-labelledby="kt_tab_pane_2">
+                                <div class="form-group row">
+                                </div>
+                                <div class="vehiculo-container">
+                                    <!-- RESUMEN -->
+                                    <div class="vehiculo-resumen">
 
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-lg-6">
-                                    <label>Contrato</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->contrato }}</p>
-                                        <input type="hidden" name="contrato" id="contrato" class="form-control specialCharts" value="{{ $unidad->contrato }}" required onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
+                                        <div class="resumen-estatus">
+                                            <span class="section-label">Estatus del vehículo</span>
+
+                                            <div class="estatus-list">
+                                                <span
+                                                    class="estatus-item  @if($unidad->seminuevos_venta_estatus_id == 1) active @endif">
+                                                    <i></i> Pendiente
+                                                </span>
+
+                                                <span
+                                                    class="estatus-item @if($unidad->seminuevos_venta_estatus_id == 2) active @endif">
+                                                    <i></i> Disponible a venta
+                                                </span>
+
+                                                <span
+                                                    class="estatus-item @if($unidad->seminuevos_venta_estatus_id == 3) active @endif">
+                                                    <i></i> Apartado
+                                                </span>
+
+                                                <span
+                                                    class="estatus-item @if($unidad->seminuevos_venta_estatus_id == 4) active @endif">
+                                                    <i></i> Vendido
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- <div
+                                                class="precio-card @if($unidad->seminuevos_venta_estatus_id == 2) destacado @endif">
+                                                <span>Precio público</span>
+                                                <strong>${{ number_format($unidad->precio_publico, 2) }}</strong>
+                                            </div>
+
+                                            <div
+                                                class="precio-card  @if($unidad->seminuevos_venta_estatus_id == 1) destacado @endif">
+                                                <span>Precio cliente</span>
+                                                <strong>${{ number_format($unidad->precio_cliente, 2) }}</strong>
+                                            </div> -->
+
                                     </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <label>Contrato Act.</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->contrato_act }}</p>
-                                        <input type="hidden" name="contrato_act" id="contrato_act"  class="form-control specialCharts" value="{{ $unidad->contrato_act }}" required onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Economico</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->economico }}</p>
-                                        <input type="hidden" name="economico" id="economico"  class="form-control specialCharts" value="{{ $unidad->economico }}" required onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Serie</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->serie }}</p>
-                                        <input type="hidden" name="serie" id="serie" class="form-control specialCharts" value="{{ $unidad->serie }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Vehiculo</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->vehiculo }}</p>
-                                        <input type="hidden" name="vehiculo" id="vehiculo"  class="form-control specialCharts" value="{{ $unidad->vehiculo }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Modelo</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->modelo }}</p>
-                                        <input type="hidden" name="modelo" id="modelo" class="form-control specialCharts" value="{{ $unidad->modelo }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Placas</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->placas }}</p>
-                                        <input type="hidden" name="placas" id="placas" class="form-control specialCharts" value="{{ $unidad->placas }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Estado</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->estado }}</p>
-                                        <input type="hidden" name="estado" id="estado" class="form-control specialCharts" value="{{ $unidad->estado }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Transmision</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->transmision }}</p>
-                                        <input type="hidden" name="transmision" id="transmision" class="form-control specialCharts" value="{{ $unidad->transmision }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Kilometraje</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->kilometraje }}</p>
-                                        <input type="hidden" name="kilometraje" id="kilometraje" class="form-control specialCharts" value="{{ $unidad->kilometraje }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-4">
-                                    <label>Color</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->color }}</p>
-                                        <input type="hidden" name="color" id="color" class="form-control specialCharts" value="{{ $unidad->color }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Pasajeros</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->pasajeros }}</p>
-                                        <input type="hidden" name="pasajeros" id="pasajeros" class="form-control specialCharts" value="{{ $unidad->pasajeros }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Puertas</label>
-                                    <div class="input-group">
-                                        <p>{{ $unidad->puertas }}</p>
-                                        <input type="hidden" name="puertas" id="puertas" class="form-control specialCharts" value="{{ $unidad->puertas }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-group row">
-                                <label>Descripcion</label>
-                                <p>{{ $unidad->descripcion }}</p>
-                                <input type="hidden" name="descripcion" value="{{ $unidad->descripcion }}">
-                            </div>
-
-                        </div>
-                        <div class="tab-pane fade mt-10" id="kt_tab_pane_2" role="tabpanel" aria-labelledby="kt_tab_pane_2">
-                            <table class="table table-hover mb-6 table-responsive-sm" id="tblDocumentos">
-                                <thead>
-                                <tr>
-                                    <th scope="col">Documento</th>
-                                    <th scope="col">Tipo de Documento</th>
-                                    <th scope="col">Comentario</th>
-                                    <th scope="col">Usuario</th>
-                                    <th scope="col">Opción</th>
-                                </tr>
-                                </thead>
-                                <tbody id='tbodyDocumentos'>
-                                    @foreach($documentos_pago as $documento)
-                                        <tr id="trDocumento{{ $documento->id }}">
-                                            <td><a href="{{ route('archivo.evidenciapagoseminuevos', ['id'=>$documento->id]) }}" class="link-primary" target="_blank"> {{ $documento->seminuevosTipoPago->tipo_evidencia }} </a></td>
-                                            <td>{{ $documento->seminuevosTipoPago->tipo_evidencia }}</td>
-                                            <td>{{ $documento->monto }}</td>
-                                            <td>{{ $documento->userCreated->name }}</td>
-                                            <td>
-                                                @if(auth()->user()->id == $documento->iduserCreated)
-                                                    <a href='#' class='btn btn-sm btn-clean btn-hover-icon-success btn-icon hrefEliminarDocumento' data-id='{{ $documento->id }}' data-documento='{{ $documento->documento }}'  data-toggle='tooltip' data-theme='dark' title='Eliminar'>
-                                                        <i class='flaticon-delete'></i>
-                                                    </a>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-
-                            <div class="row form-group">
-                                <div class="col-lg-12">
-                                    <a href="#" class="btn btn-icon btn-outline-success btn-circle btn-sm mr-2 hrefAgregarOtro" data-toggle="tooltip" data-theme="dark" title="Agregar archivo">
-                                        <i class="flaticon2-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="tab-pane fade show active mt-10" id="kt_tab_pane_3" role="tabpanel" aria-labelledby="kt_tab_pane_3">
-                            <div class="row form-group">
-                                <div class="col-lg-6">
-                                    <label>Estatus</label>
-                                    <div class="radio-inline">
-
-                                        @foreach ($estatus as $est)
-                                            <label class="radio">
-                                                <input type="radio" @checked($unidad->seminuevos_venta_estatus_id == $est->id) name="seminuevos_venta_estatus_id"
-                                                    value="{{ $est->id }}" required />
-                                                <span></span>
-                                                {{ $est->nombre_estatus }}
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-6">
+                                    <!-- INFORMACIÓN GENERAL -->
                                     <div class="row">
                                         <div class="col-lg-6">
-                                            <label>Precio publico</label>
-                                            <input type="number" name="precio_publico" id="precio_publico" class="form-control specialCharts" value="{{ $unidad->precio_publico }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
+                                            <div class="info-section">
+
+                                                <div class="info-grid">
+
+                                                    <div class="info-item">
+                                                        <span>Contrato</span>
+                                                        <strong>{{ $unidad->contrato }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Contrato actual</span>
+                                                        <strong>{{ $unidad->contrato_act }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Económico</span>
+                                                        <strong>{{ $unidad->economico }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Serie / VIN</span>
+                                                        <strong>{{ $unidad->serie }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Vehículo</span>
+                                                        <strong>{{ $unidad->vehiculo }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Modelo</span>
+                                                        <strong>{{ $unidad->modelo }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Placas</span>
+                                                        <strong>{{ $unidad->placas }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Estado</span>
+                                                        <strong>{{ $unidad->estado }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Transmisión</span>
+                                                        <strong>{{ $unidad->transmision }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Kilometraje</span>
+                                                        <strong>{{ $unidad->kilometraje }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Color</span>
+                                                        <strong>{{ $unidad->color }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Pasajeros</span>
+                                                        <strong>{{ $unidad->pasajeros }}</strong>
+                                                    </div>
+
+                                                    <div class="info-item">
+                                                        <span>Puertas</span>
+                                                        <strong>{{ $unidad->puertas }}</strong>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
                                         </div>
                                         <div class="col-lg-6">
-                                            <label>Precio cliente</label>
-                                            <input type="number" name="precio_cliente" id="precio_cliente" class="form-control specialCharts" value="{{ $unidad->precio_cliente }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
+                                            <img src="{{ asset('img/seminuevos/asian.png') }}" style="width: 100%">
+                                        </div>
+                                    </div>
+
+                                    <!-- DESCRIPCIÓN -->
+                                    <div class="info-section descripcion-section">
+                                        <div class="section-heading">
+                                            <div>
+                                                <h3>Descripción</h3>
+                                                <p>Información adicional del vehículo</p>
+                                            </div>
+                                        </div>
+
+                                        <p class="descripcion-text">
+                                            {{ $unidad->descripcion }}
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="tab-pane fade mt-10" id="kt_tab_pane_2" role="tabpanel"
+                                aria-labelledby="kt_tab_pane_2">
+                                <table class="table table-hover mb-6 table-responsive-sm" id="tblDocumentos">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Documento</th>
+                                            <th scope="col">Tipo de Documento</th>
+                                            <th scope="col">Comentario</th>
+                                            <th scope="col">Usuario</th>
+                                            <th scope="col">Opción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id='tbodyDocumentos'>
+                                        @foreach($documentos_pago as $documento)
+                                            <tr id="trDocumento{{ $documento->id }}">
+                                                <td><a href="{{ route('archivo.evidenciapagoseminuevos', ['id' => $documento->id]) }}"
+                                                        class="link-primary" target="_blank">
+                                                        {{ $documento->seminuevosTipoPago->tipo_evidencia }} </a></td>
+                                                <td>{{ $documento->seminuevosTipoPago->tipo_evidencia }}</td>
+                                                <td>{{ $documento->monto }}</td>
+                                                <td>{{ $documento->userCreated->name }}</td>
+                                                <td>
+                                                    @if(auth()->user()->id == $documento->iduserCreated)
+                                                        <a href='#'
+                                                            class='btn btn-sm btn-clean btn-hover-icon-success btn-icon hrefEliminarDocumento'
+                                                            data-id='{{ $documento->id }}'
+                                                            data-documento='{{ $documento->documento }}' data-toggle='tooltip'
+                                                            data-theme='dark' title='Eliminar'>
+                                                            <i class='flaticon-delete'></i>
+                                                        </a>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+
+                                <div class="row form-group">
+                                    <div class="col-lg-12">
+                                        <a href="#"
+                                            class="btn btn-icon btn-outline-success btn-circle btn-sm mr-2 hrefAgregarOtro"
+                                            data-toggle="tooltip" data-theme="dark" title="Agregar archivo">
+                                            <i class="flaticon2-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="tab-pane fade show active mt-10" id="kt_tab_pane_3" role="tabpanel"
+                                aria-labelledby="kt_tab_pane_3">
+                                <div class="row form-group">
+                                    <div class="col-lg-6">
+                                        <label>Estatus</label>
+                                        <div class="radio-inline">
+
+                                            @foreach ($estatus as $est)
+                                                <label class="radio">
+                                                    <input type="radio" @checked($unidad->seminuevos_venta_estatus_id == $est->id)
+                                                        name="seminuevos_venta_estatus_id" value="{{ $est->id }}" required />
+                                                    <span></span>
+                                                    {{ $est->nombre_estatus }}
+                                                </label>
+                                            @endforeach
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <label>Precio publico</label>
+                                                <input type="number" name="precio_publico" id="precio_publico"
+                                                    class="form-control specialCharts" value="{{ $unidad->precio_publico }}"
+                                                    onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()" />
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <label>Precio cliente</label>
+                                                <input type="number" name="precio_cliente" id="precio_cliente"
+                                                    class="form-control specialCharts" value="{{ $unidad->precio_cliente }}"
+                                                    onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-lg-4">
+                                        <label>Nombre cliente</label>
+                                        <div class="input-group">
+                                            <input type="text" name="nombre_cliente" id="nombre_cliente"
+                                                class="form-control specialCharts" value="{{ $unidad->nombre_cliente }}"
+                                                onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <label>Correo cliente</label>
+                                        <div class="input-group">
+                                            <input type="text" name="correo_cliente" id="correo_cliente"
+                                                class="form-control specialCharts" value="{{ $unidad->correo_cliente }}"
+                                                onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <label>Telefono cliente</label>
+                                        <div class="input-group">
+                                            <input type="text" name="telefono_cliente" id="telefono_cliente"
+                                                class="form-control specialCharts" value="{{ $unidad->telefono_cliente }}"
+                                                onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()" />
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <div class="col-lg-4">
+                                        <label>Fecha apartado</label>
+                                        <div class="input-group">
+                                            <input type="datetime-local" name="fecha_apartado" id="fecha_apartado"
+                                                class="form-control specialCharts" value="{{ $unidad->fecha_apartado }}"
+                                                onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <label>Fecha pago</label>
+                                        <div class="input-group">
+                                            <input type="datetime-local" name="fecha_pago" id="fecha_pago"
+                                                class="form-control specialCharts" value="{{ $unidad->fecha_pago }}"
+                                                onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Nombre cliente</label>
-                                    <div class="input-group">
-                                        <input type="text" name="nombre_cliente" id="nombre_cliente" class="form-control specialCharts" value="{{ $unidad->nombre_cliente }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Correo cliente</label>
-                                    <div class="input-group">
-                                        <input type="text" name="correo_cliente" id="correo_cliente" class="form-control specialCharts" value="{{ $unidad->correo_cliente }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Telefono cliente</label>
-                                    <div class="input-group">
-                                        <input type="text" name="telefono_cliente" id="telefono_cliente" class="form-control specialCharts" value="{{ $unidad->telefono_cliente }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                            </div>
 
-
-                            <div class="form-group row">
-                                <div class="col-lg-4">
-                                    <label>Fecha apartado</label>
-                                    <div class="input-group">
-                                        <input type="datetime-local" name="fecha_apartado" id="fecha_apartado" class="form-control specialCharts" value="{{ $unidad->fecha_apartado }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <label>Fecha pago</label>
-                                    <div class="input-group">
-                                        <input type="datetime-local" name="fecha_pago" id="fecha_pago" class="form-control specialCharts" value="{{ $unidad->fecha_pago }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tab-pane fade mt-10" id="kt_tab_pane_4" role="tabpanel" aria-labelledby="kt_tab_pane_4">
-                            <table class="table table-hover mb-6 table-responsive-sm" id="tblDocumentosF">
-                                <thead>
-                                <tr>
-                                    <th scope="col">Fotografía</th>
-                                    <th scope="col">Opción</th>
-                                </tr>
-                                </thead>
-                                <tbody id='tbodyDocumentosF'>
-                                    @foreach($fotografias as $documento)
-                                        <tr id="trFotografia{{ $documento->id }}">
-                                            <td><a href="{{ route('archivo.fotografiaseminuevos', ['id'=>$documento->id]) }}" class="link-primary" target="_blank"> {{ $documento->fotografia }} </a></td>
-                                            <td>
-                                                <a href='#' class='btn btn-sm btn-clean btn-hover-icon-success btn-icon hrefEliminarFotografia' data-id='{{ $documento->id }}' data-documento='{{ $documento->fotografia }}'  data-toggle='tooltip' data-theme='dark' title='Eliminar'>
-                                                    <i class='flaticon-delete'></i>
-                                                </a>
-                                            </td>
+                            <div class="tab-pane fade mt-10" id="kt_tab_pane_4" role="tabpanel"
+                                aria-labelledby="kt_tab_pane_4">
+                                <table class="table table-hover mb-6 table-responsive-sm" id="tblDocumentosF">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Fotografía</th>
+                                            <th scope="col">Opción</th>
                                         </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody id='tbodyDocumentosF'>
+                                        @foreach($fotografias as $documento)
+                                            <tr id="trFotografia{{ $documento->id }}">
+                                                <td><a href="{{ route('archivo.fotografiaseminuevos', ['id' => $documento->id]) }}"
+                                                        class="link-primary" target="_blank"> {{ $documento->fotografia }} </a>
+                                                </td>
+                                                <td>
+                                                    <a href='#'
+                                                        class='btn btn-sm btn-clean btn-hover-icon-success btn-icon hrefEliminarFotografia'
+                                                        data-id='{{ $documento->id }}'
+                                                        data-documento='{{ $documento->fotografia }}' data-toggle='tooltip'
+                                                        data-theme='dark' title='Eliminar'>
+                                                        <i class='flaticon-delete'></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
 
-                            <div class="row form-group">
-                                <div class="col-lg-12">
-                                    <a href="#" class="btn btn-icon btn-outline-success btn-circle btn-sm mr-2 hrefAgregarOtroF" data-toggle="tooltip" data-theme="dark" title="Agregar archivo">
-                                        <i class="flaticon2-plus"></i>
-                                    </a>
+                                <div class="row form-group">
+                                    <div class="col-lg-12">
+                                        <a href="#"
+                                            class="btn btn-icon btn-outline-success btn-circle btn-sm mr-2 hrefAgregarOtroF"
+                                            data-toggle="tooltip" data-theme="dark" title="Agregar archivo">
+                                            <i class="flaticon2-plus"></i>
+                                        </a>
+                                    </div>
                                 </div>
+
                             </div>
 
                         </div>
+                        <!--end::tabs-->
 
                     </div>
-                    <!--end::tabs-->
-
-                </div>
-                <div class="card-footer">
-                    <div class="row">
-                        <div class="col-lg-6">
-                            <button type="button"  id="btnGuardar" class="btn btn-success"><i class="la la-plus"></i>Guardar</button>
-                            <a href="{{ route('seminuevos.vehiculosvendidos') }}"  class="btn btn-secondary"><i class="la la-arrow-left"></i>Regresar</a>
+                    <div class="card-footer">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <button type="button" id="btnGuardar" class="btn btn-success"><i
+                                        class="la la-plus"></i>Guardar</button>
+                                <a href="{{ route('seminuevos.vehiculosvendidos') }}" class="btn btn-secondary"><i
+                                        class="la la-arrow-left"></i>Regresar</a>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </form>
-            <!--end::Form-->
+                </form>
+                <!--end::Form-->
+            </div>
+            <!--end::Card-->
         </div>
-        <!--end::Card-->
     </div>
-</div>
-<!--end::Card-->
+    <!--end::Card-->
 
-<form method="post" id="enprocess_form" action="{{ route('seminuevos.finalizarproceso') }}" enctype="multipart/form-data">
-    @csrf
-    <input type="hidden" name="id" id="id_endproces" value="{{ $unidad->id }}">
-</form> 
+    <form method="post" id="enprocess_form" action="{{ route('seminuevos.finalizarproceso') }}"
+        enctype="multipart/form-data">
+        @csrf
+        <input type="hidden" name="id" id="id_endproces" value="{{ $unidad->id }}">
+    </form>
 
 @endsection
