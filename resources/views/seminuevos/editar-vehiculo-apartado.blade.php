@@ -836,11 +836,11 @@
                                         @endif
                                     </div>
                                     <!-- Aparta vehiculo -->
-                                    <div class="etapa {{ $unidad->op_apartado == 3 ? 'completado' : 'pendiente' }}">
+                                    <div class="etapa {{ $unidad->seminuevos_venta_estatus_id == 3 ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Vehículo apartado</h3>
 
-                                        @if ($unidad->op_apartado == 3)
+                                        @if ($unidad->seminuevos_venta_estatus_id == 3)
                                             <span class="estado">Completado</span>
                                             <p>{{ $unidad->fecha_apartado }}</p>
                                         @else
