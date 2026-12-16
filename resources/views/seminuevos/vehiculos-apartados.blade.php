@@ -172,6 +172,7 @@
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
+                                    <th>Fecha apartado</th>
                                   
                                 </tr>
                                 </thead>
@@ -248,6 +249,9 @@
                                                 @endif
                                             </td>
 
+                                            <td>
+                                                {{ $unid->fecha_apartado }}
+                                            </td>
 
                                         </tr>
                                     @endforeach
@@ -267,7 +271,7 @@
                                     {{-- <th>Estatus</th> --}}
                                     <th>Precio Publico</th>
                                     <th>Precio Cliente</th>
-                                  
+                                    <th>Fecha apartado</th>
                                 </tr>
                                 </tfoot>
 

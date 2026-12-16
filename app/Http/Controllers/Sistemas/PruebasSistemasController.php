@@ -46,6 +46,20 @@ class PruebasSistemasController extends Controller
     {
         $usuarios = User::where('id_status_delete', 1)->get();
 
+        $cliente = DB::connection('mysql_external')
+            ->table('clbCto')
+            ->first();
+            
+        try {
+
+            DB::connection('mysql_external')->getPdo();
+            return 'Conexión exitosa a la base externa';
+
+        } catch (\Exception $e) {
+            return $e->getMessage();
+        }
+
+        dd($clientes);
         return view('sistemas.pruebas.envio-correos', compact('usuarios'));
     }
 
