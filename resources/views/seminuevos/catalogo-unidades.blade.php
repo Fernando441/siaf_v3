@@ -1014,9 +1014,9 @@
           @empty
           @endforelse
           <div class="no-results" id="noResults" style="display: none;">
-            <h3>No encontramos vehículos</h3>
+            <h3>Unidad no disponible.</h3>
             <p>
-              Actualmente no hay vehículos disponibles.
+              Favor de ingresar otro número de serie para consultar disponibilidad.
             </p>
           </div>
         </div>
