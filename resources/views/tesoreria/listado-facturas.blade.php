@@ -19,7 +19,7 @@
 
                             <div class="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                                 <ul class="navi flex-column navi-hover py-2">
-
+                                    z
                                 </ul>
                             </div>
                         </div>
@@ -27,7 +27,83 @@
                 </div>
 
                 <input type="hidden" id="obtenerFoliosUrl" value="{{ route('tesoreria.obtener-folios') }}">
+                <!-- ESTADISTICAS -->
+                <div class="row dashboard-stats">
 
+
+
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                        <div class="stat-card stat-blue">
+                            <div class="stat-content">
+                                <div class="stat-value">
+                                    <span id="totalFolios"></span>
+                                </div>
+                                <div class="stat-label">
+                                    Total de Folios
+                                </div>
+                            </div>
+
+                            <div class="stat-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- TICKETS FINALIZADOS -->
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                        <div class="stat-card stat-cyan">
+                            <div class="stat-content">
+                                <div class="stat-value">
+                                    $ 216,657.33
+                                </div>
+                                <div class="stat-label">
+                                    Importe Total
+                                </div>
+                            </div>
+
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- TICKETS PENDIENTES -->
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                        <div class="stat-card stat-gold">
+                            <div class="stat-content">
+                                <div class="stat-value">
+                                    
+                                </div>
+                                <div class="stat-label">
+                                    Tickets Pendientes
+                                </div>
+                            </div>
+
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PORCENTAJE FINALIZADO -->
+                    <div class="col-xl-3 col-lg-6 col-md-6">
+                        <div class="stat-card stat-red">
+                            <div class="stat-content">
+                                <div class="stat-value">
+                                    
+                                </div>
+                                <div class="stat-label">
+                                    Tickets finalizados al
+                                </div>
+                            </div>
+
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- FIN ESTADISTICAS -->
                 <div class="row">
                     <div class="col-lg-12">
                         <table class="table table-hover" id="tablaFacturasVoBo">

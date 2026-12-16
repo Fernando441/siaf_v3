@@ -32,9 +32,6 @@ Route::get('/catalogo-unidad-apartado-editar/{unidad}', [App\Http\Controllers\Un
 Route::post('/catalogo-unidad-apartado-guardar', [App\Http\Controllers\Unidad\SeminuevosController::class, 'apartadoGuardar'])->name('seminuevos.catalogoApartadoGuardar')->middleware('permission:unidad-venta');
 Route::post('/catalogo-unidad-apartado-facturacion-guardar', [App\Http\Controllers\Unidad\SeminuevosController::class, 'apartadoFacturacionGuardar'])->name('seminuevos.catalogoApartadoFacturacionGuardar')->middleware('permission:unidad-venta');
 
-
-
-
 // V E H I C U L O S  D I S P O N I B L E S
 Route::get('/catalogo-vehiculos-disponibles', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vehiculosdisponibles'])->name('seminuevos.vehiculosdisponibles');
 Route::post('/cargamasiva-vehiculos', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'cargamasivaunidades'])->name('seminuevos.cargamasivaunidades');
@@ -68,3 +65,4 @@ Route::get('/excel-vehiculo-vendido', [App\Http\Controllers\Seminuevos\Seminuevo
 // C O N T A C T O
 Route::get('/catalogo-contacto', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'listadocontacto'])->name('seminuevos.listadocontacto');
 Route::post('/correo-contacto', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'correocontacto'])->name('seminuevos.correocontacto');
+Route::get('/agradecimiento-contacto/{id}', [App\Http\Controllers\Seminuevos\VentaSeminuevosClienteController::class, 'agradecimientoContacto'])->name('seminuevos.agradeciminetoContacto');
