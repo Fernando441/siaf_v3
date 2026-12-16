@@ -421,6 +421,46 @@
                 padding: 22px 15px;
             }
         }
+
+        .texto-entre-etapas1 {
+            position: absolute;
+            top: 220px;
+            left: 20%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #183153;
+        }
+
+        .texto-entre-etapas2 {
+            position: absolute;
+            top: 220px;
+            left: 41%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #183153;
+        }
+
+        .texto-entre-etapas3 {
+            position: absolute;
+            top: 220px;
+            left: 61%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #183153;
+        }
+
+        .texto-entre-etapas4 {
+            position: absolute;
+            top: 220px;
+            left: 81%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #183153;
+        }
     </style>
     @php
         $totalEtapas = 5;
@@ -729,12 +769,15 @@
                                 </table>
                             </div>
 
-                            <!-- LINEA DEL TIMEPO -->
+                            <!-- LINEA DEL TIEMPO -->
                             <div class="tab-pane fade mt-10" id="kt_tab_pane_5" role="tabpanel"
                                 aria-labelledby="kt_tab_pane_5">
+
                                 <h2>Seguimiento de venta</h2>
+
                                 <div class="timeline" style="--progreso: {{ $porcentaje }}%;">
-                                    <!-- Publicacion del vehiculo -->
+
+                                    <!-- Publicación del vehículo -->
                                     <div class="etapa {{ !is_null($unidad->created_at) ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Publicación del vehículo</h3>
@@ -746,11 +789,17 @@
                                             <span class="estado">Pendiente</span>
                                         @endif
                                     </div>
-                                    <!-- Aparta vehiculo -->
+                                    <!-- TEXTO ENTRE ETAPAS -->
+                                    <div class="texto-entre-etapas1">
+                                        {{ \Carbon\Carbon::parse($unidad->created_at)->diffInDays(\Carbon\Carbon::parse($unidad->fecha_apartado)) }}
+                                        días
+                                    </div>
+                                    <!-- Vehículo apartado -->
                                     <div
                                         class="etapa {{ $unidad->seminuevos_venta_estatus_id == 3 ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Vehículo apartado</h3>
+
 
                                         @if ($unidad->seminuevos_venta_estatus_id == 3)
                                             <span class="estado">Completado</span>
@@ -759,11 +808,17 @@
                                             <span class="estado">Pendiente</span>
                                         @endif
                                     </div>
-                                    <!-- Contacta a comprador -->
+                                    <!-- TEXTO ENTRE ETAPAS -->
+                                    <div class="texto-entre-etapas2">
+                                        {{ \Carbon\Carbon::parse($unidad->fecha_apartado)->diffInDays(\Carbon\Carbon::parse($unidad->fecha_correo_apartado)) }}
+                                        días
+                                    </div>
+                                    <!-- Contacto con el cliente -->
                                     <div
                                         class="etapa {{ !is_null($unidad->correo_apartado) ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Contacto con el cliente</h3>
+
 
                                         @if (!is_null($unidad->correo_apartado))
                                             <span class="estado">Completado</span>
@@ -772,10 +827,16 @@
                                             <span class="estado">Pendiente</span>
                                         @endif
                                     </div>
-                                    <!-- Realiza el pago -->
+                                    <!-- TEXTO ENTRE ETAPAS -->
+                                    <div class="texto-entre-etapas3">
+                                        {{ \Carbon\Carbon::parse($unidad->fecha_correo_apartado)->diffInDays(\Carbon\Carbon::parse($unidad->fecha_pago)) }}
+                                        días
+                                    </div>
+                                    <!-- Pago realizado -->
                                     <div class="etapa {{ !is_null($unidad->fecha_pago) ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Pago realizado</h3>
+
 
                                         @if (!is_null($unidad->fecha_pago))
                                             <span class="estado">Completado</span>
@@ -784,10 +845,16 @@
                                             <span class="estado">Pendiente</span>
                                         @endif
                                     </div>
-                                    <!-- Finaliza la compra -->
+                                    <!-- TEXTO ENTRE ETAPAS -->
+                                    <div class="texto-entre-etapas4">
+                                        {{ \Carbon\Carbon::parse($unidad->fecha_pago)->diffInDays(\Carbon\Carbon::parse($unidad->updated_at)) }}
+                                        días
+                                    </div>
+                                    <!-- Finaliza la venta -->
                                     <div class="etapa {{ !is_null($unidad->estatus_pago) ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Finaliza la venta</h3>
+
 
                                         @if (!is_null($unidad->estatus_pago))
                                             <span class="estado">Completado</span>
@@ -796,6 +863,7 @@
                                             <span class="estado">Pendiente</span>
                                         @endif
                                     </div>
+
                                 </div>
                             </div>
 
