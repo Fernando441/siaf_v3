@@ -244,7 +244,255 @@
                 padding: 17px;
             }
         }
+
+        /* LINEA DEL TIEMPO */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #263445;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+        }
+
+        h2 {
+            color: #183153;
+            margin-top: 0;
+        }
+
+        .subtitulo {
+            color: #7b8795;
+            margin-bottom: 30px;
+        }
+
+        .progreso-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .porcentaje {
+            color: #16a36a;
+            font-weight: bold;
+            font-size: 25px;
+        }
+
+        .barra {
+            height: 10px;
+            background: #e8edf2;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 55px;
+        }
+
+        .barra-avance {
+            width: 60%;
+            height: 100%;
+            background: #16a36a;
+        }
+
+        .timeline-contenedor {
+            overflow-x: auto;
+            padding: 10px 5px 25px;
+        }
+
+        .timeline {
+            display: flex;
+            min-width: 800px;
+            position: relative;
+            justify-content: space-between;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 17px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #e1e7ee;
+        }
+
+        .timeline::after {
+            content: "";
+            position: absolute;
+            top: 17px;
+            left: 0;
+            width: var(--progreso, 0%);
+            height: 3px;
+            background: #16a36a;
+            transition: width 0.5s ease;
+        }
+
+        .etapa {
+            position: relative;
+            width: 20%;
+            text-align: center;
+            padding: 0 10px;
+            z-index: 1;
+        }
+
+        .icono {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9eef4;
+            color: #8491a3;
+            font-weight: bold;
+            border: 3px solid white;
+        }
+
+        .completado .icono {
+            background: #16a36a;
+            color: white;
+        }
+
+        .actual .icono {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 0 0 5px #dceafe;
+        }
+
+        .etapa h3 {
+            font-size: 14px;
+            line-height: 1.4;
+            min-height: 40px;
+            margin: 0 0 10px;
+        }
+
+        .etapa p {
+            color: #8290a1;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .estado {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .completado .estado {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .actual .estado {
+            color: #1d4ed8;
+            background: #dbeafe;
+        }
+
+        .pendiente .estado {
+            color: #e63c37;
+            background: #edf1f5;
+        }
+
+        .vehiculo {
+            background: #f5f8fc;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .vehiculo strong {
+            color: #183153;
+        }
+
+        @media(max-width:600px) {
+            .contenedor {
+                padding: 22px 15px;
+            }
+        }
+
+        .texto-entre-etapas1 {
+            position: absolute;
+            top: 220px;
+            left: 20%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #183153;
+        }
+
+        .texto-entre-etapas2 {
+            position: absolute;
+            top: 220px;
+            left: 41%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #183153;
+        }
+
+        .texto-entre-etapas3 {
+            position: absolute;
+            top: 220px;
+            left: 61%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #183153;
+        }
+
+        .texto-entre-etapas4 {
+            position: absolute;
+            top: 220px;
+            left: 81%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #183153;
+        }
     </style>
+    @php
+        $totalEtapas = 5;
+        $etapasCompletadas = 0;
+
+        // 1. Publicación del vehículo
+        if (!is_null($unidad->created_at)) {
+            $etapasCompletadas++;
+        }
+
+        // 2. Vehículo apartado
+        if ($unidad->seminuevos_venta_estatus_id == 3) {
+            $etapasCompletadas++;
+        }
+
+        // 3. Contacto con el cliente
+        if (!is_null($unidad->correo_apartado)) {
+            $etapasCompletadas++;
+        }
+
+        // 4. Pago realizado
+        if (!is_null($unidad->fecha_pago)) {
+            $etapasCompletadas++;
+        }
+
+        // 5. Finaliza la venta
+        if (!is_null($unidad->estatus_pago)) {
+            $etapasCompletadas++;
+        }
+
+        $porcentaje = ($etapasCompletadas / $totalEtapas) * 100;
+    @endphp
     <!--begin::Card-->
     <div class="row">
         <div class="col-lg-12">
@@ -282,7 +530,10 @@
                             <li class="nav-item">
                                 <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_4">Fotografias</a>
                             </li>
-                            
+
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#kt_tab_pane_5">Seguimineto</a>
+                            </li>
                         </ul>
                         <div class="tab-content mt-5" id="myTabContent">
                             <div class="tab-pane fade show active mt-10" id="kt_tab_pane_1" role="tabpanel"
@@ -516,6 +767,104 @@
                                         @endforeach
                                     </tbody>
                                 </table>
+                            </div>
+
+                            <!-- LINEA DEL TIEMPO -->
+                            <div class="tab-pane fade mt-10" id="kt_tab_pane_5" role="tabpanel"
+                                aria-labelledby="kt_tab_pane_5">
+
+                                <h2>Seguimiento de venta</h2>
+
+                                <div class="timeline" style="--progreso: {{ $porcentaje }}%;">
+
+                                    <!-- Publicación del vehículo -->
+                                    <div class="etapa {{ !is_null($unidad->created_at) ? 'completado' : 'pendiente' }}">
+                                        <div class="icono">✓</div>
+                                        <h3>Publicación del vehículo</h3>
+
+                                        @if (!is_null($unidad->created_at))
+                                            <span class="estado">Completado</span>
+                                            <p>{{ $unidad->created_at }}</p>
+                                        @else
+                                            <span class="estado">Pendiente</span>
+                                        @endif
+                                    </div>
+                                    <!-- TEXTO ENTRE ETAPAS -->
+                                    <div class="texto-entre-etapas1">
+                                        {{ \Carbon\Carbon::parse($unidad->created_at)->diffInDays(\Carbon\Carbon::parse($unidad->fecha_apartado)) }}
+                                        días
+                                    </div>
+                                    <!-- Vehículo apartado -->
+                                    <div
+                                        class="etapa {{ $unidad->seminuevos_venta_estatus_id == 3 ? 'completado' : 'pendiente' }}">
+                                        <div class="icono">✓</div>
+                                        <h3>Vehículo apartado</h3>
+
+
+                                        @if ($unidad->seminuevos_venta_estatus_id == 3)
+                                            <span class="estado">Completado</span>
+                                            <p>{{ $unidad->fecha_apartado }}</p>
+                                        @else
+                                            <span class="estado">Pendiente</span>
+                                        @endif
+                                    </div>
+                                    <!-- TEXTO ENTRE ETAPAS -->
+                                    <div class="texto-entre-etapas2">
+                                        {{ \Carbon\Carbon::parse($unidad->fecha_apartado)->diffInDays(\Carbon\Carbon::parse($unidad->fecha_correo_apartado)) }}
+                                        días
+                                    </div>
+                                    <!-- Contacto con el cliente -->
+                                    <div
+                                        class="etapa {{ !is_null($unidad->correo_apartado) ? 'completado' : 'pendiente' }}">
+                                        <div class="icono">✓</div>
+                                        <h3>Contacto con el cliente</h3>
+
+
+                                        @if (!is_null($unidad->correo_apartado))
+                                            <span class="estado">Completado</span>
+                                            <p>{{ $unidad->fecha_correo_apartado }}</p>
+                                        @else
+                                            <span class="estado">Pendiente</span>
+                                        @endif
+                                    </div>
+                                    <!-- TEXTO ENTRE ETAPAS -->
+                                    <div class="texto-entre-etapas3">
+                                        {{ \Carbon\Carbon::parse($unidad->fecha_correo_apartado)->diffInDays(\Carbon\Carbon::parse($unidad->fecha_pago)) }}
+                                        días
+                                    </div>
+                                    <!-- Pago realizado -->
+                                    <div class="etapa {{ !is_null($unidad->fecha_pago) ? 'completado' : 'pendiente' }}">
+                                        <div class="icono">✓</div>
+                                        <h3>Pago realizado</h3>
+
+
+                                        @if (!is_null($unidad->fecha_pago))
+                                            <span class="estado">Completado</span>
+                                            <p>{{ $unidad->fecha_pago }}</p>
+                                        @else
+                                            <span class="estado">Pendiente</span>
+                                        @endif
+                                    </div>
+                                    <!-- TEXTO ENTRE ETAPAS -->
+                                    <div class="texto-entre-etapas4">
+                                        {{ \Carbon\Carbon::parse($unidad->fecha_pago)->diffInDays(\Carbon\Carbon::parse($unidad->updated_at)) }}
+                                        días
+                                    </div>
+                                    <!-- Finaliza la venta -->
+                                    <div class="etapa {{ !is_null($unidad->estatus_pago) ? 'completado' : 'pendiente' }}">
+                                        <div class="icono">✓</div>
+                                        <h3>Finaliza la venta</h3>
+
+
+                                        @if (!is_null($unidad->estatus_pago))
+                                            <span class="estado">Completado</span>
+                                            <p>{{ $unidad->updated_at }}</p>
+                                        @else
+                                            <span class="estado">Pendiente</span>
+                                        @endif
+                                    </div>
+
+                                </div>
                             </div>
 
                         </div>

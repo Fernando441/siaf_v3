@@ -424,25 +424,29 @@
     <!-- FUNCION PARA BARRA DE PROGRESO EN LINEA DEL TIEMPO -->
     @php
         $totalEtapas = 5;
-
         $etapasCompletadas = 0;
 
+        // 1. Publicación del vehículo
         if (!is_null($unidad->created_at)) {
             $etapasCompletadas++;
         }
 
-        if ($unidad->op_apartado == 3) {
+        // 2. Vehículo apartado
+        if ($unidad->seminuevos_venta_estatus_id == 3) {
             $etapasCompletadas++;
         }
 
+        // 3. Contacto con el cliente
         if (!is_null($unidad->correo_apartado)) {
             $etapasCompletadas++;
         }
 
+        // 4. Pago realizado
         if (!is_null($unidad->fecha_pago)) {
             $etapasCompletadas++;
         }
 
+        // 5. Finaliza la venta
         if (!is_null($unidad->estatus_pago)) {
             $etapasCompletadas++;
         }
@@ -529,16 +533,16 @@
                                         </div>
 
                                         <!-- <div
-                                                                                                class="precio-card @if($unidad->seminuevos_venta_estatus_id == 2) destacado @endif">
-                                                                                                <span>Precio público</span>
-                                                                                                <strong>${{ number_format($unidad->precio_publico, 2) }}</strong>
-                                                                                            </div>
+                                                                                                            class="precio-card @if($unidad->seminuevos_venta_estatus_id == 2) destacado @endif">
+                                                                                                            <span>Precio público</span>
+                                                                                                            <strong>${{ number_format($unidad->precio_publico, 2) }}</strong>
+                                                                                                        </div>
 
-                                                                                            <div
-                                                                                                class="precio-card  @if($unidad->seminuevos_venta_estatus_id == 1) destacado @endif">
-                                                                                                <span>Precio cliente</span>
-                                                                                                <strong>${{ number_format($unidad->precio_cliente, 2) }}</strong>
-                                                                                            </div> -->
+                                                                                                        <div
+                                                                                                            class="precio-card  @if($unidad->seminuevos_venta_estatus_id == 1) destacado @endif">
+                                                                                                            <span>Precio cliente</span>
+                                                                                                            <strong>${{ number_format($unidad->precio_cliente, 2) }}</strong>
+                                                                                                        </div> -->
 
                                     </div>
 
@@ -836,7 +840,8 @@
                                         @endif
                                     </div>
                                     <!-- Aparta vehiculo -->
-                                    <div class="etapa {{ $unidad->seminuevos_venta_estatus_id == 3 ? 'completado' : 'pendiente' }}">
+                                    <div
+                                        class="etapa {{ $unidad->seminuevos_venta_estatus_id == 3 ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Vehículo apartado</h3>
 
