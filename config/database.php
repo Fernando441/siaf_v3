@@ -91,6 +91,19 @@ return [
             'prefix_indexes' => true,
         ],
 
+        'mysql_external' => [
+            'driver' => 'mysql',
+            'host' => env('DB_EXTERNAL_HOST', 'servidor.mx'),
+            'port' => env('DB_EXTERNAL_PORT', '3306'),
+            'database' => env('DB_EXTERNAL_DATABASE'),
+            'username' => env('DB_EXTERNAL_USERNAME'),
+            'password' => env('DB_EXTERNAL_PASSWORD'),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+        ],
+
     ],
 
     /*

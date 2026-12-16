@@ -271,7 +271,7 @@ class SeminuevosAdminController extends Controller
 
     public function vehiculosapartados()
     {
-        $vehiculos_apartados = SeminuevosVenta::where('seminuevos_venta_estatus_id', 3)->get();
+        $vehiculos_apartados = SeminuevosVenta::where('seminuevos_venta_estatus_id', 3)->orderby('fecha_apartado', 'DESC')->get();
         // $apartadosvencidos = SeminuevosVenta::where('fecha_apartado', '<=', now()->subDays(1))
         //     ->where('seminuevos_venta_estatus_id', 3)
         //     ->get();

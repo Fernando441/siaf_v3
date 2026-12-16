@@ -266,6 +266,11 @@
                                         <input type="datetime-local" name="fecha_pago" id="fecha_pago" class="form-control specialCharts" value="{{ $unidad->fecha_pago }}"  onKeyUp="document.getElementById(this.id).value=document.getElementById(this.id).value.toUpperCase()"/>
                                     </div>
                                 </div>
+
+                                <div class="col-lg-4">
+                                    <label style="font-size: 22px; color: red;">Carga Masiva</label>
+                                </div>
+
                             </div>
                         </div>
 

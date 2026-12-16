@@ -159,27 +159,28 @@
                                     id="enviarCorreoApartadoSeminuevos"
                                     value="{{ route('seminuevos.estatuscorreoapartado') }}">
 
-                                <!--begin: Datatable-->
-                                <table class="table table-hover table-checkable" id="kdatatable_vehiculos_disponibles">
-                                    <thead>
-                                        <tr>
 
-                                            <th class="text-center">Opciones</th>
-                                            <th>No. Serie</th>
-                                            <th>Económico</th>
-                                            <th>Vehiculo</th>
-                                            <th>Modelo</th>
-                                            <th>Placas</th>
-                                            <th>Estado</th>
-                                            <th>Contrato</th>
-                                            <th>Contrato Act.</th>
-                                            {{-- <th>Estatus</th> --}}
-                                            <th>Precio Publico</th>
-                                            <th>Precio Cliente</th>
+                            <!--begin: Datatable-->
+                            <table class="table table-hover table-checkable mt-2" id="kdatatable_vehiculos_disponibles">
+                                <thead>
+                                <tr>
+                                    <th class="text-center">Opciones</th>
+                                    <th>No. Serie</th>
+                                    <th>Económico</th>
+                                    <th>Vehiculo</th>
+                                    <th>Modelo</th>
+                                    <th>Placas</th>
+                                    <th>Estado</th>
+                                    <th>Contrato</th>
+                                    <th>Contrato Act.</th>
+                                    {{-- <th>Estatus</th> --}}
+                                    <th>Precio Publico</th>
+                                    <th>Precio Cliente</th>
+                                    <th>Fecha apartado</th>
+                                  
+                                </tr>
+                                </thead>
 
-
-                                        </tr>
-                                    </thead>
 
                                     <tbody>
                                         @foreach($vehiculos_apartados as $unid)
@@ -269,7 +270,7 @@
                                                         ${{  number_format($unid->precio_cliente, 2, '.', ',') }}
                                                     @endif
                                                 </td>
-
+                                                <td>{{ $unid->fecha_apartado }}</td>
 
                                             </tr>
                                         @endforeach
