@@ -978,12 +978,12 @@
         
         <!-- BUSCADOR POR NUMERO DE SERIE -->
         <div class="search-panel">
-          <!-- <input type="text" id="busqueda" placeholder="Buscar por número de serie...">
+          <input type="text" id="busqueda" placeholder="Buscar por número de serie...">
           <button type="button" onclick="buscarAutos()">
             Buscar vehículo
-          </button> -->
+          </button>
           
-          <img src="{{ asset('img/seminuevos/Mantenimiento.png') }}">
+          <!-- <img src="{{ asset('img/seminuevos/Mantenimiento.png') }}"> -->
         </div>
         <!-- TARJETAS DE VEHICULOS -->
         <div class="cars-grid" id="carsGrid">
@@ -1006,9 +1006,9 @@
                 <div class="car-prices">
                   ${{ number_format($unidad->precio_publico, 2) }} MX
                 </div>
-                <!-- <a href="{{ route('seminuevos.ver-unidad', ['tipo' => $id, 'id' => $unidad->id]) }}" class="car-button">
+                <a href="{{ route('seminuevos.ver-unidad', ['tipo' => $id, 'id' => $unidad->id]) }}" class="car-button">
                   Ver vehículo
-                </a> -->
+                </a>
               </div>
             </div>
           @empty
