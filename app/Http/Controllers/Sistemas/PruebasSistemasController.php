@@ -31,6 +31,7 @@ use Mpdf\Mpdf;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\PruebasCorreo;
+use App\Models\Tablero\Calendario;
 
 class PruebasSistemasController extends Controller
 {
@@ -89,7 +90,22 @@ class PruebasSistemasController extends Controller
 
     public function calendario(Request $request)
     {
+        $notas = Calendario::orderBy('fecha')->get()->keyBy('fecha')->map(function ($nota) {
+                    return [
+                        'title' => $nota->titulo,
+                        'description' => $nota->descripcion,
+                        'group' => $nota->grupo
+                    ];
+                });
+
+        return response()->json($notas);
+
        return view('sistemas.pruebas.calendario-dinamico'); 
+    }
+
+    public function addnota(Request $request)
+    {
+
     }
 
 }

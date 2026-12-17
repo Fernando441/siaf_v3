@@ -30,3 +30,4 @@
     	Route::get('/envio-correos', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'enviocorros'])->name('sistemas.enviocorros'); 
     	Route::post('/send-mail', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'senmail'])->name('sistemas.senmail');
         Route::get('/calendario', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'calendario'])->name('sistemas.calendario'); 
+        Route::post('/add-nota-calendario', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'addnota'])->name('sistemas.addnota'); 
