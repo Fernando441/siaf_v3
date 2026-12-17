@@ -30,3 +30,7 @@
     	Route::get('/envio-correos', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'enviocorros'])->name('sistemas.enviocorros'); 
     	Route::post('/send-mail', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'senmail'])->name('sistemas.senmail');
         Route::get('/calendario', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'calendario'])->name('sistemas.calendario'); 
+        Route::get('/calendario-index', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'calendarioindex'])->name('sistemas.calendarioindex');
+        Route::post('/add-nota-calendario', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'addnota'])->name('sistemas.addnota'); 
+        Route::delete('/delete-calendario/{fecha}', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'deletenota'])->name('sistemas.deletenota');
+        Route::post('/destroy-calendario', [App\Http\Controllers\Sistemas\PruebasSistemasController::class, 'destroynota'])->name('sistemas.destroynota'); 

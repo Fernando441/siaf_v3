@@ -230,11 +230,12 @@
                                                         class="btn btn-sm btn-clean btn-hover-icon-success btn-icon"
                                                         title="Ver registro" data-theme="dark" data-toggle="tooltip"
                                                         data-placement="top"> <i class="flaticon-eye"></i></a>
-
-                                                    <a href="{{ route('seminuevos.editarvehiculoapartado', $unid->id) }}"
+                                                    @if (in_array("399", Session::get('permisos')))
+                                                        <a href="{{ route('seminuevos.editarvehiculoapartado', $unid->id) }}"
                                                         class="btn btn-sm btn-clean btn-hover-icon-success btn-icon"
                                                         title="Editar registro" data-theme="dark" data-toggle="tooltip"
                                                         data-placement="top"><i class="flaticon-edit"></i></a>
+                                                    @endif
                                                 </td>
                                                 <td>{{ $unid->serie }}</td>
                                                 <td>{{ $unid->economico }}</td>

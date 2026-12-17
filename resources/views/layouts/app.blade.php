@@ -260,20 +260,29 @@
                             @else
 
 
-                                @if (in_array("367", Session::get('permisos')))
-                                    <li id="menuSolicitudesGPS" class="menu-item menu-item-active" aria-haspopup="true">
-                                        <a href="{{ route('solicitud.listadoProveedor') }}" class="menu-link">
-                                            <i class="flaticon-list menu-icon"></i>
-                                            <span class="menu-text">Solicitudes GPS</span>
-                                        </a>
-                                    </li>
-                                @else
+                                    @if (in_array("367", Session::get('permisos')))
+                                        <li id="menuSolicitudesGPS" class="menu-item menu-item-active" aria-haspopup="true">
+                                            <a href="{{ route('solicitud.listadoProveedor') }}" class="menu-link">
+                                                <i class="flaticon-list menu-icon"></i>
+                                                <span class="menu-text">Solicitudes GPS</span>
+                                            </a>
+                                        </li>
+                                    @else
+                                    
                                     <li id="menuHome" class="menu-item menu-item-active" aria-haspopup="true">
                                         <a href="{{ route('tablero.show') }}" class="menu-link">
                                             <i class="flaticon-pie-chart-1 menu-icon"></i>
                                             <span class="menu-text">Tablero</span>
                                         </a>
                                     </li>
+
+                                    <li id="menuHome" class="menu-item menu-item-active" aria-haspopup="true">
+                                        <a href="{{ route('sistemas.calendario') }}" class="menu-link">
+                                            <i class="flaticon-calendar menu-icon"></i>
+                                            <span class="menu-text">Calendario</span>
+                                        </a>
+                                    </li>
+
 
                                     @php
                                         $notificaciones = \App\Models\Tickets\TicketsUsuario::where('users_id', auth()->user()->id)
