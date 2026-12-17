@@ -796,12 +796,12 @@
                                     </div>
                                     <!-- Vehículo apartado -->
                                     <div
-                                        class="etapa {{ in_array($unidad->seminuevos_venta_estatus_id, [3,4]) ? 'completado' : 'pendiente' }}">
+                                        class="etapa {{ in_array($unidad->seminuevos_venta_estatus_id, [3, 4]) ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Vehículo apartado</h3>
 
 
-                                        @if (in_array($unidad->seminuevos_venta_estatus_id, [3,4]))
+                                        @if (in_array($unidad->seminuevos_venta_estatus_id, [3, 4]))
                                             <span class="estado">Completado</span>
                                             <p>{{ $unidad->fecha_apartado }}</p>
                                         @else
@@ -851,12 +851,12 @@
                                         días
                                     </div>
                                     <!-- Finaliza la venta -->
-                                    <div class="etapa {{ !is_null($unidad->estatus_pago) ? 'completado' : 'pendiente' }}">
+                                    <div
+                                        class="etapa {{ (!is_null($unidad->estatus_pago) && $unidad->estatus_pago != 0) ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Finaliza la venta</h3>
 
-
-                                        @if (!is_null($unidad->estatus_pago))
+                                        @if (!is_null($unidad->estatus_pago) && $unidad->estatus_pago != 0)
                                             <span class="estado">Completado</span>
                                             <p>{{ $unidad->updated_at }}</p>
                                         @else

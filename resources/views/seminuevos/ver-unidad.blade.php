@@ -815,7 +815,7 @@
 
 
         <!-- Botón principal CTA -->
-        <!-- <button class="cta-btn" id="openInterestModal" type="button">Me interesa</button> -->
+        <button class="cta-btn" id="openInterestModal" type="button">Me interesa</button>
 
         <!-- Nota legal -->
         <p class="disclaimer">
