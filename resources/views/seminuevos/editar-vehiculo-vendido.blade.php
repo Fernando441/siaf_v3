@@ -420,6 +420,7 @@
                 padding: 22px 15px;
             }
         }
+
         .texto-entre-etapas1 {
             position: absolute;
             top: 220px;
@@ -576,16 +577,16 @@
                                         </div>
 
                                         <!-- <div
-                                                            class="precio-card @if($unidad->seminuevos_venta_estatus_id == 2) destacado @endif">
-                                                            <span>Precio público</span>
-                                                            <strong>${{ number_format($unidad->precio_publico, 2) }}</strong>
-                                                        </div>
+                                                                class="precio-card @if($unidad->seminuevos_venta_estatus_id == 2) destacado @endif">
+                                                                <span>Precio público</span>
+                                                                <strong>${{ number_format($unidad->precio_publico, 2) }}</strong>
+                                                            </div>
 
-                                                        <div
-                                                            class="precio-card  @if($unidad->seminuevos_venta_estatus_id == 1) destacado @endif">
-                                                            <span>Precio cliente</span>
-                                                            <strong>${{ number_format($unidad->precio_cliente, 2) }}</strong>
-                                                        </div> -->
+                                                            <div
+                                                                class="precio-card  @if($unidad->seminuevos_venta_estatus_id == 1) destacado @endif">
+                                                                <span>Precio cliente</span>
+                                                                <strong>${{ number_format($unidad->precio_cliente, 2) }}</strong>
+                                                            </div> -->
 
                                     </div>
 
@@ -887,12 +888,12 @@
                                     </div>
                                     <!-- Vehículo apartado -->
                                     <div
-                                        class="etapa {{ in_array($unidad->seminuevos_venta_estatus_id, [3,4]) ? 'completado' : 'pendiente' }}">
+                                        class="etapa {{ in_array($unidad->seminuevos_venta_estatus_id, [3, 4]) ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Vehículo apartado</h3>
 
 
-                                        @if (in_array($unidad->seminuevos_venta_estatus_id, [3,4]))
+                                        @if (in_array($unidad->seminuevos_venta_estatus_id, [3, 4]))
                                             <span class="estado">Completado</span>
                                             <p>{{ $unidad->fecha_apartado }}</p>
                                         @else
@@ -938,8 +939,12 @@
                                     </div>
                                     <!-- TEXTO ENTRE ETAPAS -->
                                     <div class="texto-entre-etapas4">
-                                        {{ \Carbon\Carbon::parse($unidad->fecha_pago)->diffInDays(\Carbon\Carbon::parse($unidad->updated_at)) }}
-                                        días
+                                        @if(is_null($unidad->estatus_pago) || $unidad->estatus_pago == 0)
+                                            0 días
+                                        @else
+                                            {{ \Carbon\Carbon::parse($unidad->fecha_pago)->diffInDays(\Carbon\Carbon::parse($unidad->updated_at)) }}
+                                            días
+                                        @endif
                                     </div>
                                     <!-- Finaliza la venta -->
                                     <div
