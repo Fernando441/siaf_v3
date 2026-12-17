@@ -847,8 +847,12 @@
                                     </div>
                                     <!-- TEXTO ENTRE ETAPAS -->
                                     <div class="texto-entre-etapas4">
-                                        {{ \Carbon\Carbon::parse($unidad->fecha_pago)->diffInDays(\Carbon\Carbon::parse($unidad->updated_at)) }}
-                                        días
+                                        @if(is_null($unidad->estatus_pago) || $unidad->estatus_pago == 0)
+                                            0 días
+                                        @else
+                                            {{ \Carbon\Carbon::parse($unidad->fecha_pago)->diffInDays(\Carbon\Carbon::parse($unidad->updated_at)) }}
+                                            días
+                                        @endif
                                     </div>
                                     <!-- Finaliza la venta -->
                                     <div
