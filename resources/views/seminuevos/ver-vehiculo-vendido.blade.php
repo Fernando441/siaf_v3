@@ -796,12 +796,12 @@
                                     </div>
                                     <!-- Vehículo apartado -->
                                     <div
-                                        class="etapa {{ $unidad->seminuevos_venta_estatus_id == 3 ? 'completado' : 'pendiente' }}">
+                                        class="etapa {{ in_array($unidad->seminuevos_venta_estatus_id, [3,4]) ? 'completado' : 'pendiente' }}">
                                         <div class="icono">✓</div>
                                         <h3>Vehículo apartado</h3>
 
 
-                                        @if ($unidad->seminuevos_venta_estatus_id == 3)
+                                        @if (in_array($unidad->seminuevos_venta_estatus_id, [3,4]))
                                             <span class="estado">Completado</span>
                                             <p>{{ $unidad->fecha_apartado }}</p>
                                         @else
