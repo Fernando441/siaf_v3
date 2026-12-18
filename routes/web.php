@@ -47,5 +47,13 @@ Route::post('/pendiente-evidencia', [App\Http\Controllers\Tablero\TableroControl
 
 //Route::get('show', [TicketsController::class, 'cargarCategorias'])->name('show');
 
+// Calendario
+    Route::get('/calendario', [App\Http\Controllers\Tablero\CalendarioController::class, 'calendario'])->name('tablero.calendario'); 
+    Route::get('/calendario-index', [App\Http\Controllers\Tablero\CalendarioController::class, 'calendarioindex'])->name('tablero.calendarioindex');
+    Route::post('/add-nota-calendario', [App\Http\Controllers\Tablero\CalendarioController::class, 'addnota'])->name('tablero.addnota'); 
+    Route::delete('/delete-calendario/{fecha}', [App\Http\Controllers\Tablero\CalendarioController::class, 'deletenota'])->name('tablero.deletenota');
+    Route::post('/destroy-calendario', [App\Http\Controllers\Tablero\CalendarioController::class, 'destroynota'])->name('tablero.destroynota');
+
+
 
 require __DIR__.'/auth.php';

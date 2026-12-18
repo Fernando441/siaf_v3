@@ -461,7 +461,7 @@
 
 
 	<div class="row mt-3">
-		<div class="col-lg-8">
+		<div class="col-lg-12">
 			<div class="card card-custom">
 				<div class="card-header">
 					<div class="card-title">
@@ -568,7 +568,7 @@
 		</div>
 
 
-		<div class="col-lg-4">
+{{-- 		<div class="col-lg-4">
 			<div class="card">
 
 				<div id="calendario">
@@ -668,9 +668,9 @@
 				</div>
 			</div>
 
-		</div>
+		</div> --}}
 	</div>
-	{{-- END Direccion Comercial
+	{{-- END Direccion Comercial --}}
 
 
 	{{-- Modal Pendientes --}}

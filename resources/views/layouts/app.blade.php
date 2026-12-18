@@ -277,7 +277,7 @@
                                     </li>
 
                                     <li id="menuHome" class="menu-item menu-item-active" aria-haspopup="true">
-                                        <a href="{{ route('sistemas.calendario') }}" class="menu-link">
+                                        <a href="{{ route('tablero.calendario') }}" class="menu-link">
                                             <i class="flaticon-calendar menu-icon"></i>
                                             <span class="menu-text">Calendario</span>
                                         </a>

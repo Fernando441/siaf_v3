@@ -23,3 +23,7 @@ Route::post('/terminado-tickets', [App\Http\Controllers\Tablero\TicketController
 //CATALOGO HISTORIAL DE TICKETS
 Route::get('/catalogo-historial-tickets', [App\Http\Controllers\Tablero\TicketController::class, 'historialtickets'])->name('tickets.historial-tickets');
 Route::get('/ver-historial-tickets/{id_tickets}', [App\Http\Controllers\Tablero\TicketController::class, 'verhistorialtickets'])->name('tickets.ver-historial-tickets');
+
+
+// Tablero Calendario 
+

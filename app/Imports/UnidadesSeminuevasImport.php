@@ -49,15 +49,15 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
             
             $unidad = SeminuevosVenta::where('serie', $row['serie'])->first();
             //Unidades disponibles 
-                // $precio_cliente = $row['precio_cliente'] ?? '';
-                // $precio_cliente = $precio_cliente !== ''
-                //     ? number_format((float) str_replace(['$', '.', ' '], '', $precio_cliente), 2, '.', '')
-                //     : '0.00';
+                $precio_cliente = $row['precio_cliente'] ?? '';
+                $precio_cliente = $precio_cliente !== ''
+                    ? number_format((float) str_replace(['$', '.', ' '], '', $precio_cliente), 2, '.', '')
+                    : '0.00';
 
-                // $precio_publico = $row['precio_publico'] ?? '';
-                // $precio_publico = $precio_publico !== ''
-                //     ? number_format((float) str_replace(['$', '.', ' '], '', $precio_publico), 2, '.', '')
-                //     : '0.00';
+                $precio_publico = $row['precio_publico'] ?? '';
+                $precio_publico = $precio_publico !== ''
+                    ? number_format((float) str_replace(['$', '.', ' '], '', $precio_publico), 2, '.', '')
+                    : '0.00';
             //END Unidades disponibles 
 
 
@@ -73,13 +73,9 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                     'placas' => $row['placas'],
                     'estado' => $row['estado'],
                     'transmision' => $row['transmision'],
-                    'precio_publico' => 0,
-                    'precio_cliente' => 0,
-                    'seminuevos_venta_estatus_id' => 3,
-
-                    'op_apartado' => 1, 
-                    'estatus_pago' => 0, 
-                    'nombre_cliente' => $row['nombre_cliente'],
+                    'precio_publico' => $precio_publico,
+                    'precio_cliente' => $precio_cliente,
+                    'seminuevos_venta_estatus_id' => 1,
 
                     'iduserCreated' =>auth()->user()->id,
                     'iduserUpdated' =>auth()->user()->id,
