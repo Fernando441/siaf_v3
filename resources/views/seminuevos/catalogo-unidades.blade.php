@@ -965,7 +965,7 @@
     <main>
       <section class="featured" id="vehiculos">
         <div class="featured-header">
-          <!-- <div>
+          <div>
             <div class="featured-subtitle">
               CONSULTA NUESTRO INVENTARIO..
             </div>
@@ -973,7 +973,7 @@
             <p class="featured-description">
               Encuentra el vehículo ideal para ti.
             </p>
-          </div> -->
+          </div>
         </div>
         
         <!-- BUSCADOR POR NUMERO DE SERIE -->
@@ -1030,7 +1030,7 @@
     </main>
 
     <!-- CATÁLOGO INFORMATIVO DE VEHÍCULOS -->
-    <!-- <section class="catalog-section" id="cars">
+    <section class="catalog-section" id="cars">
       <div class="cars-grid">
         <div class="car-cards">
           <div class="car-image">
@@ -1153,7 +1153,7 @@
         </div>
 
       </div>
-    </section> -->
+    </section>
 
     <!-- FOOTER -->
     <footer class="footer" id="contacto">
