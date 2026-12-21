@@ -12,6 +12,8 @@
 		Route::post('/desactivar-segmento', [App\Http\Controllers\Segmento\SegmentosController::class, 'desactivarsegmento'])->name('segmento.desactivarsegmento');
 		Route::get('/catalogo-segmentos-inactivos', [App\Http\Controllers\Segmento\SegmentosController::class, 'catalogosegmentosinactivos'])->name('segmento.catalogosegmentosinactivos');
 		Route::post('/activar-segmento', [App\Http\Controllers\Segmento\SegmentosController::class, 'activarsegmento'])->name('segmento.activarsegmento');
+		Route::get('/ver-segmento/{segmento}', [App\Http\Controllers\Segmento\SegmentosController::class, 'versegmento'])->name('segmento.versegmento');
+		Route::post('/carga-masiva-segmento', [App\Http\Controllers\Segmento\SegmentosController::class, 'cargamasivasegmento'])->name('segmento.cargamasivasegmento');
 
 	// Listado de tipo de vehiculos
 		Route::get('/catalogo-tipovehiculos', [App\Http\Controllers\Segmento\TipoVehiculoController::class, 'listadotipovehiculos'])->name('tipovehiculo.catalotipovehiculo');

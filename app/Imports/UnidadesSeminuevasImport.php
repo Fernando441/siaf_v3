@@ -48,6 +48,7 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
             //END Unidaddes vendidas
             
             $unidad = SeminuevosVenta::where('serie', $row['serie'])->first();
+            // dd($unidad);
             //Unidades disponibles 
                 $precio_cliente = $row['precio_cliente'] ?? '';
                 $precio_cliente = $precio_cliente !== ''
@@ -75,7 +76,7 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                     'transmision' => $row['transmision'],
                     'precio_publico' => $precio_publico,
                     'precio_cliente' => $precio_cliente,
-                    'seminuevos_venta_estatus_id' => 1,
+                    'seminuevos_venta_estatus_id' => 2,
 
                     'iduserCreated' =>auth()->user()->id,
                     'iduserUpdated' =>auth()->user()->id,
@@ -83,7 +84,7 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                     'updated_at' =>date('Y-m-d H:i:s')
                 ];
                 // dd($data);
-                // SeminuevosVenta::insert($data);
+                SeminuevosVenta::insert($data);
 
             }else{
                 // $data_upd = [
@@ -106,23 +107,26 @@ class UnidadesSeminuevasImport implements ToCollection, WithHeadingRow
                 // $fecha = Carbon::createFromFormat('d/m/Y', $row['fecha_apartado'])
                 //     ->setTime(10, 22, 0)
                 //     ->format('Y-m-d H:i:s');
-                $fecha = Carbon::createFromFormat('!d/m/Y', trim($row['fecha_apartado']))
-                    ->setTime(10, 22, 0)
-                    ->format('Y-m-d H:i:s');
+                // $fecha = Carbon::createFromFormat('!d/m/Y', trim($row['fecha_apartado']))
+                //     ->setTime(10, 22, 0)
+                //     ->format('Y-m-d H:i:s');
 
-                $data_upd = [
-                    'op_masivo' => 1,
-                    'seminuevos_venta_estatus_id' => 3,
-                    'nombre_cliente' => $row['nombre_cliente'],
-                    'correo_cliente' => $row['correo_cliente'],
-                    // 'telefono_cliente' => $row['telefono_cliente'],
-                    'fecha_apartado'=> $fecha,
-                    'iduserUpdated' =>auth()->user()->id,
-                    'updated_at' =>date('Y-m-d H:i:s')
-                ];
+                // $data_upd = [
+                //     'op_masivo' => 1,
+                //     'seminuevos_venta_estatus_id' => 3,
+                //     'nombre_cliente' => $row['nombre_cliente'],
+                //     'correo_cliente' => $row['correo_cliente'],
+                //     // 'telefono_cliente' => $row['telefono_cliente'],
+                //     'fecha_apartado'=> $fecha,
+                //     'iduserUpdated' =>auth()->user()->id,
+                //     'updated_at' =>date('Y-m-d H:i:s')
+                // ];
                 // dd($data_upd);
 
-                SeminuevosVenta::where('id', $unidad->id)->update($data_upd);
+
+                // SeminuevosVenta::where('id', $unidad->id)->delete();
+
+                // SeminuevosVenta::where('id', $unidad->id)->update($data_upd);
             }
         }
 

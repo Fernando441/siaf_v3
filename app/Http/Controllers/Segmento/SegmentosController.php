@@ -28,6 +28,13 @@ use App\Models\Segmento\Radio;
 use App\Models\Segmento\TipoVehiculo;
 use App\Models\Segmento\Transmision;
 use App\Models\Segmento\Segmento;
+use App\Models\Segmento\ModalidadDireccion;
+use App\Models\Segmento\Traccion;
+use App\Models\Segmento\Version;
+use App\Models\Segmento\RendimientoCombustible;
+use App\Models\Unidad\MarcaUnidad;
+use App\Models\Unidad\ModeloUnidad;
+use App\Imports\SegmentosImport;
 
 use App\Models\User;
 use App\Models\Rol;
@@ -382,8 +389,15 @@ class SegmentosController extends Controller
         $transmision = Transmision::where('id_status_delete', 1)->get();
         $direccion = Direccion::where('id_status_delete', 1)->get();
         $segmentos = Segmento::where('id_status_delete', 1)->get();
+        $modalidad_direccion = ModalidadDireccion::where('id_status_delete', 1)->get();
+        $traccion = Traccion::where('id_status_delete', 1)->get();
+        $version = Version::where('id_status_delete', 1)->get();
+        $rendimiento_combustible = RendimientoCombustible::where('id_status_delete', 1)->get();
+        $marca = MarcaUnidad::where('id_status_delete', 1)->get();
+        $modelo = ModeloUnidad::where('id_status_delete', 1)->get();
+
         // dd($tipovehiculo);
-        return view('segmentos.crear-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion'));
+        return view('segmentos.crear-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion', 'modalidad_direccion', 'traccion', 'version', 'rendimiento_combustible', 'marca', 'modelo'));
     }
 
     public function guardarsegmento(Request $request)
@@ -409,6 +423,13 @@ class SegmentosController extends Controller
             'direccion_id' => $request->direccion,
             'blindaje_id' => $request->blindaje,
             'en_inventario_id' => $request->en_inventario,
+            'modalidad_direccion_id' => $request->modalidad_direccion,
+            'traccion_id' => $request->traccion,
+            'rendimiento_combustible_id' => $request->rendimiento_combustible, 
+            'version_id' => $request->version, 
+            'modelo_unidad_id' => $request->modelo, 
+            'marca_unidad_id' => $request->marca, 
+            'year_unidad' => $request->year_unidad,   
             'iduserCreated' => auth()->user()->id,
             'iduserUpdated' => auth()->user()->id,
             'created_at' => date('Y-m-d H:i:s'),
@@ -441,9 +462,15 @@ class SegmentosController extends Controller
         $tipovehiculo = TipoVehiculo::where('status_delete', 1)->get();
         $transmision = Transmision::where('id_status_delete', 1)->get();
         $direccion = Direccion::where('id_status_delete', 1)->get();
+        $modalidad_direccion = ModalidadDireccion::where('id_status_delete', 1)->get();
+        $traccion = Traccion::where('id_status_delete', 1)->get();
+        $version = Version::where('id_status_delete', 1)->get();
+        $rendimiento_combustible = RendimientoCombustible::where('id_status_delete', 1)->get();
+        $marca = MarcaUnidad::where('id_status_delete', 1)->get();
+        $modelo = ModeloUnidad::where('id_status_delete', 1)->get();
         $segmento_info = Segmento::where('id', $segmento)->get();
 
-        return view('segmentos.editar-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion', 'segmento_info'));
+        return view('segmentos.editar-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion', 'segmento_info', 'modalidad_direccion', 'traccion', 'version', 'rendimiento_combustible', 'marca', 'modelo'));
     }
 
     public function modificarsegmento(Request $request)
@@ -469,6 +496,13 @@ class SegmentosController extends Controller
             'direccion_id' => $request->direccion,
             'blindaje_id' => $request->blindaje,
             'en_inventario_id' => $request->en_inventario,
+            'modalidad_direccion_id' => $request->modalidad_direccion,
+            'traccion_id' => $request->traccion,
+            'rendimiento_combustible_id' => $request->rendimiento_combustible, 
+            'version_id' => $request->version, 
+            'modelo_unidad_id' => $request->modelo, 
+            'marca_unidad_id' => $request->marca, 
+            'year_unidad' => $request->year_unidad,
             'iduserCreated' => auth()->user()->id,
             'iduserUpdated' => auth()->user()->id,
             'created_at' => date('Y-m-d H:i:s'),
@@ -538,5 +572,41 @@ class SegmentosController extends Controller
 
         session()->flash('success', 'El segmento se activo correctamente');
         return redirect()->route('segmento.catalogosegmentosinactivos');
+    }
+
+    public function versegmento($segmento)
+    {
+        $accesorio = Accesorios::where('id_status_delete', 1)->get();
+        $blindaje = Blindaje::where('id_status_delete', 1)->get();
+        $capacidad = Capacidad::where('id_status_delete', 1)->get();
+        $carroceria = Carroceria::where('id_status_delete', 1)->get();
+        $cilindro = Cilindro::where('id_status_delete', 1)->get();
+        $eninventario = EnInventario::where('id_status_delete', 1)->get();
+        $espejoslaterales = EspejosLaterales::where('id_status_delete', 1)->get();
+        $gps = Gps::where('id_status_delete', 1)->get();
+        $lantarefaccion = LantaRefaccion::where('id_status_delete', 1)->get();
+        $motor = Motor::where('id_status_delete', 1)->get();
+        $nocilindro = NoCilindro::where('id_status_delete', 1)->get();
+        $pasajero = Pasajero::where('id_status_delete', 1)->get();
+        $potencia = Potencia::where('id_status_delete', 1)->get();
+        $puerta = Puerta::where('id_status_delete', 1)->get();
+        $radio = Radio::where('id_status_delete', 1)->get();
+        $tipovehiculo = TipoVehiculo::where('status_delete', 1)->get();
+        $transmision = Transmision::where('id_status_delete', 1)->get();
+        $direccion = Direccion::where('id_status_delete', 1)->get();
+        $modalidad_direccion = ModalidadDireccion::where('id_status_delete', 1)->get();
+        $traccion = Traccion::where('id_status_delete', 1)->get();
+        $version = Version::where('id_status_delete', 1)->get();
+        $rendimiento_combustible = RendimientoCombustible::where('id_status_delete', 1)->get();
+        $marca = MarcaUnidad::where('id_status_delete', 1)->get();
+        $modelo = ModeloUnidad::where('id_status_delete', 1)->get();
+        $segmento_info = Segmento::where('id', $segmento)->get();
+
+        return view('segmentos.ver-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion', 'segmento_info', 'modalidad_direccion', 'traccion', 'version', 'rendimiento_combustible', 'marca', 'modelo'));
+    }
+
+    public function cargamasivasegmento(Request $request)
+    {
+        dd($request);
     }
 }

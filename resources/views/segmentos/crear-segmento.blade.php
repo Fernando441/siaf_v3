@@ -21,115 +21,146 @@
                     <div class="card-body">
 
                         <div class="form-group row">
-                            <div class="col-lg-6">
-                                <label>Tipo de vehículo</label>
+
+                            <div class="col-lg-5">
+                                <img src="{{ asset('img/segmentos/segmentos.png') }}" style="width: 100%;">
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="row form-group">
+                                    <div class="col-lg-6">
+                                        <label>Tipo de vehículo</label>
+                                        <div class="input-group">
+                                            <select class="form-control" id="tipo_vehiculo" name="tipo_vehiculo"  required >
+                                                <option value="">Selecciona una opción</option>
+                                                @foreach($tipovehiculo as $ub)
+                                                    <option value="{{ $ub->id }}" >{{ $ub->tipo_vehiculo }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Puertas</label>
+                                        <div class="input-group">
+                                            <select class="form-control" id="puertas" name="puertas"  required >
+                                                <option value="">Selecciona una opción</option>
+                                                @foreach($puerta as $ub)
+                                                    <option value="{{ $ub->id }}" >{{ $ub->puertas }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div> 
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col-lg-6">
+                                        <label>Carrocería</label>
+                                        <div class="input-group">
+                                            <select class="form-control" id="carroceria" name="carroceria"  required >
+                                                <option value="">Selecciona una opción</option>
+                                                @foreach($carroceria as $ub)
+                                                    <option value="{{ $ub->id }}" >{{ $ub->carroceria }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>No. Cilindros</label>
+                                        <div class="input-group">
+                                            <select class="form-control" id="no_cilindros" name="no_cilindros"  required >
+                                                <option value="">Selecciona una opción</option>
+                                                @foreach($nocilindro as $ub)
+                                                    <option value="{{ $ub->id }}" >{{ $ub->no_cilindro }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row form-group">
+                                    <div class="col-lg-6">
+                                        <label>Pasajeros</label>
+                                        <div class="input-group">
+                                            <select class="form-control" id="pasajeros" name="pasajeros"  required >
+                                                <option value="">Selecciona una opción</option>
+                                                @foreach($pasajero as $ub)
+                                                    <option value="{{ $ub->id }}" >{{ $ub->segmento_pasajerocol }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <label>Motor</label>
+                                        <div class="input-group">
+                                            <select class="form-control" id="motor" name="motor"  required >
+                                                <option value="">Selecciona una opción</option>
+                                                @foreach($motor as $ub)
+                                                    <option value="{{ $ub->id }}" >{{ $ub->motor }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-lg-4">
+                                <label>Marca</label>
                                 <div class="input-group">
-                                    <select class="form-control" id="tipo_vehiculo" name="tipo_vehiculo"  required >
+                                    <select class="form-control" id="marca" name="marca"  required>
                                         <option value="">Selecciona una opción</option>
-                                        @foreach($tipovehiculo as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->tipo_vehiculo }}</option>
+                                        @foreach($marca as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->nombre_marca }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-6">
-                                <label>Puertas</label>
+                            <div class="col-lg-4">
+                                <label>Submarca</label>
                                 <div class="input-group">
-                                    <select class="form-control" id="puertas" name="puertas"  required >
+                                    <select class="form-control" id="modelo" name="modelo"  required>
                                         <option value="">Selecciona una opción</option>
-                                        @foreach($puerta as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->puertas }}</option>
+                                        @foreach($modelo as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->nombre_modelo }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <label>Modelo</label>
+                                <input type="number" class="form-control specialCharts" name="year_unidad">
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-lg-4">
+                                <label>Version</label>
+                                <div class="input-group">
+                                    <select class="form-control" id="version" name="version">
+                                        <option value="">Selecciona una opción</option>
+                                        @foreach($version as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->version }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <label>Rendimiento combustible</label>
+                                <div class="input-group">
+                                    <select class="form-control" id="rendimiento_combustible" name="rendimiento_combustible">
+                                        <option value="">Selecciona una opción</option>
+                                        @foreach($version as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->rendimiento_combustible }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
                         </div>
+
+
                         <div class="form-group row">
-                            <div class="col-lg-6">
-                                <label>Carrocería</label>
-                                <div class="input-group">
-                                    <select class="form-control" id="carroceria" name="carroceria"  required >
-                                        <option value="">Selecciona una opción</option>
-                                        @foreach($carroceria as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->carroceria }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <label>No. Cilindros</label>
-                                <div class="input-group">
-                                    <select class="form-control" id="no_cilindros" name="no_cilindros"  required >
-                                        <option value="">Selecciona una opción</option>
-                                        @foreach($nocilindro as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->no_cilindro }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group row">
- {{--                            <div class="col-lg-6">
-                                <label>Cilindros</label>
-                                <div class="input-group">
-                                    <select class="form-control" id="cilindros" name="cilindros"  required >
-                                        <option value="">Selecciona una opción</option>
-                                        @foreach($cilindro as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->cilindro }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div> --}}
-                            <div class="col-lg-6">
-                                <label>Pasajeros</label>
-                                <div class="input-group">
-                                    <select class="form-control" id="pasajeros" name="pasajeros"  required >
-                                        <option value="">Selecciona una opción</option>
-                                        @foreach($pasajero as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->segmento_pasajerocol }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <label>Motor</label>
-                                <div class="input-group">
-                                    <select class="form-control" id="motor" name="motor"  required >
-                                        <option value="">Selecciona una opción</option>
-                                        @foreach($motor as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->motor }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-lg-6">
-                                <label>Llanta de refacción</label>
-                                <div class="input-group">
-                                    <select class="form-control" id="llanta_refaccion" name="llanta_refaccion"  required >
-                                        <option value="">Selecciona una opción</option>
-                                        @foreach($lantarefaccion as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->llanta_refaccion }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <label>Espejos Laterales</label>
-                                <div class="checkbox-inline">
-                                    @foreach($espejoslaterales as $ub)
-                                        <label class="checkbox">
-                                            <input type="checkbox" name="espejos_laterales[]" value="{{ $ub->id }}"/>
-                                            <span></span>
-                                            {{ $ub->espejos_laterales }}
-                                        </label>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-lg-6">
+                            <div class="col-lg-8">
                                 <label>Accesorios</label>
                                 <div class="checkbox-inline">
                                     @foreach($accesorio as $ub)
@@ -141,7 +172,33 @@
                                     @endforeach
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
+                                <label>Llanta de refacción</label>
+                                <div class="input-group">
+                                    <select class="form-control" id="llanta_refaccion" name="llanta_refaccion"  required >
+                                        <option value="">Selecciona una opción</option>
+                                        @foreach($lantarefaccion as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->llanta_refaccion }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-4">
+                                <label>Espejos Laterales</label>
+                                <div class="checkbox-inline">
+                                    @foreach($espejoslaterales as $ub)
+                                        <label class="checkbox">
+                                            <input type="checkbox" name="espejos_laterales[]" value="{{ $ub->id }}"/>
+                                            <span></span>
+                                            {{ $ub->espejos_laterales }}
+                                        </label>
+                                    @endforeach
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
                                 <label>Potencia</label>
                                 <div class="input-group">
                                     <select class="form-control" id="potencia" name="potencia">
@@ -152,9 +209,7 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
                                 <label>Transmisión</label>
                                 <div class="input-group">
                                     <select class="form-control" id="transmision" name="transmision"  required >
@@ -165,7 +220,10 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-lg-4">
                                 <label>Radio</label>
                                 <div class="input-group">
                                     <select class="form-control" id="radio" name="radio"  required >
@@ -176,9 +234,7 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
                                 <label>Dirección</label>
                                 <div class="input-group">
                                     <select class="form-control" id="direccion" name="direccion">
@@ -189,7 +245,20 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
+                                <label>Modalidad de dirección</label>
+                                <div class="input-group">
+                                    <select class="form-control" id="modalidad_direccion" name="modalidad_direccion">
+                                        <option value="">Selecciona una opción</option>
+                                        @foreach($modalidad_direccion as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->modalidad_direccion }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-4">
                                 <label>Blindaje</label>
                                 <div class="input-group">
                                     <select class="form-control" id="blindaje" name="blindaje">
@@ -200,9 +269,7 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
                                 <label>Capacidad</label>
                                 <div class="input-group">
                                     <select class="form-control" id="capacidad" name="capacidad">
@@ -213,7 +280,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
                                 <label>Gps</label>
                                 <div class="input-group">
                                     <select class="form-control" id="gps" name="gps" >
@@ -225,8 +292,31 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="form-group row">
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
+                                <label>Tracción</label>
+                                <div class="input-group">
+                                    <select class="form-control" id="traccion" name="traccion"  required >
+                                        <option value="">Selecciona una opción</option>
+                                        @foreach($traccion as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->traccion }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <label>Tracción</label>
+                                <div class="input-group">
+                                    <select class="form-control" id="traccion" name="traccion"  required >
+                                        <option value="">Selecciona una opción</option>
+                                        @foreach($traccion as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->traccion }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
                                 <label>En inventario</label>
                                 <div class="input-group">
                                     <select class="form-control" id="en_inventario" name="en_inventario"  required >
@@ -238,6 +328,7 @@
                                 </div>
                             </div>
                         </div>
+
 
                         <!--end::tabs-->
 

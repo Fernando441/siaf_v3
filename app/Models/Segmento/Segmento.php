@@ -55,7 +55,7 @@ class Segmento extends Model
     /**
      * @var array
      */
-    protected $fillable = ['id_status_delete', 'tipo_vehiculo_id', 'puerta_id', 'carroceria_id', 'no_cilindro_id', 'cilindro_id', 'pasajero_id', 'motor_id', 'capacidad_id', 'llanta_refaccion_id', 'potencia_id', 'transmision_id', 'gps_id', 'radio_id', 'direccion_id', 'blindaje_id', 'en_inventario_id', 'iduserCreated', 'iduserUpdated', 'created_at', 'updated_at', 'espejos_laterales', 'accesorios', 'motivo_desactivar'];
+    protected $fillable = ['id_status_delete', 'tipo_vehiculo_id', 'puerta_id', 'carroceria_id', 'no_cilindro_id', 'cilindro_id', 'pasajero_id', 'motor_id', 'capacidad_id', 'llanta_refaccion_id', 'potencia_id', 'transmision_id', 'gps_id', 'radio_id', 'direccion_id', 'blindaje_id', 'en_inventario_id', 'iduserCreated', 'iduserUpdated', 'created_at', 'updated_at', 'espejos_laterales', 'accesorios', 'motivo_desactivar', 'modalidad_direccion_id', 'traccion_id', 'version_id', 'rendimiento_combustible_id', 'marca_unidad_id', 'modelo_unidad_id', 'year_unidad', 'seguridad_minima'];
 
 
     public function siafStatus()
@@ -87,7 +87,7 @@ class Segmento extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function segmentoPuertum()
+    public function segmentoPuerta()
     {
         return $this->belongsTo('App\Models\Segmento\Puerta', 'puerta_id');
     }
@@ -147,7 +147,7 @@ class Segmento extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function segmentoPotencium()
+    public function segmentoPotencia()
     {
         return $this->belongsTo('App\Models\Segmento\Potencia', 'potencia_id');
     }
@@ -163,7 +163,7 @@ class Segmento extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function segmentoCarrocerium()
+    public function segmentoCarroceria()
     {
         return $this->belongsTo('App\Models\Segmento\Carroceria', 'carroceria_id');
     }
@@ -189,7 +189,7 @@ class Segmento extends Model
      */
     public function segmentoDireccion()
     {
-        return $this->belongsTo('App\Models\Segmento\SegmentoDireccion', 'direccion_id');
+        return $this->belongsTo('App\Models\Segmento\Direccion', 'direccion_id');
     }
 
     /**
@@ -208,4 +208,33 @@ class Segmento extends Model
         return $this->belongsTo('App\Models\Segmento\Pasajero', 'pasajero_id');
     }
 
+    public function segmentoModelo()
+    {
+        return $this->belongsTo('App\Models\Unidad\ModeloUnidad', 'modelo_unidad_id');
+    }
+    
+    public function segmentoMarca()
+    {
+        return $this->belongsTo('App\Models\Unidad\MarcaUnidad', 'marca_unidad_id');
+    }
+
+    public function segmentoRendimientoCombustible()
+    {
+        return $this->belongsTo('App\Models\Segmento\RendimientoCombustible', 'rendimiento_combustible_id');
+    }
+    
+    public function segmentoVersion()
+    {
+        return $this->belongsTo('App\Models\Segmento\Version', 'version_id');
+    }
+    
+    public function segmentoTraccion()
+    {
+        return $this->belongsTo('App\Models\Segmento\Traccion', 'traccion_id');
+    }
+    
+    public function segmentoModalidadDireccion()
+    {
+        return $this->belongsTo('App\Models\Segmento\ModalidadDireccion', 'modalidad_direccion_id');
+    }
 }

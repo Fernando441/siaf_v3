@@ -59,7 +59,7 @@ var Tabla = function() {
 
                         if (full.permisos.includes(61) && full.permisos.includes(63)  && full.permisos.includes(64)){
                            return `
-                                <a href="" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
+                                <a href="/segmento/ver-segmento/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
                                     <span class="svg-icon svg-icon-md">
                                         <i class="flaticon-eye"></i>
                                     </span>
@@ -79,7 +79,7 @@ var Tabla = function() {
 
                         if (full.permisos.includes(61) && full.permisos.includes(63)){
                            return `
-                                <a href="" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
+                                <a href="/segmento/ver-segmento/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
                                     <span class="svg-icon svg-icon-md">
                                         <i class="flaticon-eye"></i>
                                     </span>
@@ -94,7 +94,7 @@ var Tabla = function() {
 
                         if (full.permisos.includes(61)   && full.permisos.includes(64)){
                            return `
-                                <a href="" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
+                                <a href="/segmento/ver-segmento/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
                                     <span class="svg-icon svg-icon-md">
                                         <i class="flaticon-eye"></i>
                                     </span>
@@ -109,7 +109,7 @@ var Tabla = function() {
 
                        if (full.permisos.includes(61)){
                            return `
-                                <a href="" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
+                                <a href="/segmento/ver-segmento/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
                                     <span class="svg-icon svg-icon-md">
                                         <i class="flaticon-eye"></i>
                                     </span>
@@ -272,4 +272,40 @@ $(".activar-segmentos").click(function() {
             )
         }
     });
+});
+
+
+$("#carga_masiva_cli").click(function () {
+
+  var num_carga = document.getElementById("num_carga").value;
+  if (num_carga == 0) {
+    document.getElementById("num_carga").value = 1;
+    $("#div_cargamasiva").show();
+  }
+
+  if (num_carga == 1) {
+    var op = 0;
+    document.getElementById("num_carga").value = 0;
+    $("#div_cargamasiva").hide();
+  }
+
+});
+
+
+$("#send_carga").click(function () {
+
+  var file_carga = document.getElementById("file_carga").value;
+
+  if (file_carga == "") {
+    Swal.fire("Para continuar debes agregar un archivo .csv");
+  } else {
+    Swal.fire({
+      position: "top-center",
+      icon: "success",
+      title: "Espere un momento, la información esta siendo procesada",
+      showConfirmButton: false
+    });
+    document.getElementById("submit_carga").submit();
+  }
+
 });

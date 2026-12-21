@@ -39,6 +39,11 @@
                                 @if (in_array("62", Session::get('permisos'))) 
                                 	<a href="{{ route('segmento.crearsegmento') }}" class="btn btn-light-primary font-weight-bolder mr-3 ml-3">
                                     <i class="la la-plus"></i>Nuevo</a>
+
+                                    <a href="#" id="carga_masiva_cli" class="btn btn-light-primary font-weight-bolder mr-3 ml-3">
+                                    	<i class="la la-plus"></i>carga masiva
+                                    </a>
+
                                 @endif
                                 <!--end::Button-->
 
@@ -175,6 +180,51 @@
 	                              </form>
 	                            </div>
 	                        </div>
+
+                               {{-- Carga masiva --}}
+                                <input type="hidden" id="num_carga" value="0">
+                                <div class="card card-custom gutter-b oculto" id="div_cargamasiva">
+                                    <div class="card-header">
+                                        <div class="card-title">
+                                            <h3 class="card-label">
+                                                <small>Carga masiva de vehículos</small>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <a href="/layout/Carga Masiva Segmentos.csv">Layout para la carga masiva</a>
+                                        <div class="row">
+                                            <div class="col-lg-10">
+                                                <form class="form" action="{{ route('segmento.cargamasivasegmento') }}"
+                                                    method="post" id="submit_carga" enctype="multipart/form-data"
+                                                    content="text/html; charset=utf-8">
+                                                    @csrf
+
+                                                    {{-- <input type="hidden" name="licitacion_id" value=""> --}}
+                                                    <div class="row">
+                                                        <div class="col-lg-12  form-group">
+                                                            {{-- <label>Carga Masiva</label> --}}
+                                                            <div class='custom-file mt-2'>
+                                                                <input type='file' class='custom-file-input' id='file_carga'
+                                                                    name='file_carga' required />
+                                                                <label class='custom-file-label'
+                                                                    for='foto"+contadorFotografia+"'>Selecciona un
+                                                                    archivo</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+
+                                            <div class="col-lg-2 mt-2 form-group">
+                                                <button type="button" id="send_carga" class="btn btn-primary">Subir</button>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                {{-- END Carga masiva --}}
 
                             <!--begin: Datatable-->
                             <table class="table table-hover table-checkable" id="kdatatable_segmento">

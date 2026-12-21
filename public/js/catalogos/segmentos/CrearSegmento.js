@@ -134,6 +134,35 @@ var Modulo = function() {
             allowClear: true
         });
 
+        $("#modalidad_direccion").select2({
+            placeholder: "Seleccione una opción",
+            allowClear: true
+        });
+        
+        $("#traccion").select2({
+            placeholder: "Seleccione una opción",
+            allowClear: true
+        });
+        
+        $("#marca").select2({
+            placeholder: "Seleccione una opción",
+            allowClear: true
+        });
+
+        $("#modelo").select2({
+            placeholder: "Seleccione una opción",
+            allowClear: true
+        });
+        
+        $("#version").select2({
+            placeholder: "Seleccione una opción",
+            allowClear: true
+        });
+        
+        $("#rendimiento_combustible").select2({
+            placeholder: "Seleccione una opción",
+            allowClear: true
+        });
 
     };
 

@@ -255,6 +255,9 @@ var Principal = (function () {
                 case "segmento.catalogosegmentosinactivos":
                     $("#menuListadoSegmentos").addClass("menu-item-open");
                     break;
+                case "segmento.versegmento":
+                    $("#menuListadoSegmentos").addClass("menu-item-open");
+                    break;
             }
         }
 
