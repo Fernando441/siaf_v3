@@ -789,6 +789,7 @@
         <div class="title-row" style="margin-top: 20px;">
           <div>
             <h1>{{$ver_unidad->vehiculo}}</h1>
+            <h1 style ="color: #e95151">No. Contrato: {{$ver_unidad->contrato}}</h1>
             <p class="subtitle">{{$ver_unidad->kilometraje}}</p>
             <p class="subtitle">{{$ver_unidad->estado}}</p>
           </div>

@@ -975,14 +975,14 @@
             </p>
           </div>
         </div>
-        
+
         <!-- BUSCADOR POR NUMERO DE SERIE -->
         <div class="search-panel">
           <input type="text" id="busqueda" placeholder="Buscar por número de serie...">
           <button type="button" onclick="buscarAutos()">
             Buscar vehículo
           </button>
-          
+
           <!-- <img src="{{ asset('img/seminuevos/Mantenimiento.png') }}"> -->
         </div>
         <!-- TARJETAS DE VEHICULOS -->
@@ -1028,130 +1028,310 @@
         </div>
       </section>
     </main>
-
     <!-- CATÁLOGO INFORMATIVO DE VEHÍCULOS -->
     <section class="catalog-section" id="cars">
       <div class="cars-grid">
-        <div class="car-cards">
-          <div class="car-image">
-            <img src="{{ asset('img/seminuevos/aveo.jpg') }}" alt="Chevrolet Aveo">
-            <span class="car-tag">CHEVROLET</span>
-          </div>
-          <div class="car-info">
-            <span class="car-category">SEDÁN</span>
-            <h3>CHEVROLET AVEO</h3>
-            <div class="car-details">
-              <span>MODELOS</span>
-              <strong>2020 - 2024</strong>
+        @if ($id == 2472087)
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/aveo.jpg') }}" alt="Chevrolet Aveo">
+              <span class="car-tag">CHEVROLET</span>
             </div>
-            <div class="car-price">
-              <span>RANGO DE PRECIOS</span>
-              <strong>$99,630 <small>MXN</small></strong>
-              <p>Hasta $164,160 MXN</p>
+            <div class="car-info">
+              <span class="car-category">SEDÁN</span>
+              <h3>CHEVROLET AVEO</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2020 - 2021</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="car-cards">
-          <div class="car-image">
-            <img src="{{ asset('img/seminuevos/onix.png') }}" alt="Chevrolet Onix">
-            <span class="car-tag">CHEVROLET</span>
-          </div>
-          <div class="car-info">
-            <span class="car-category">SEDÁN</span>
-            <h3>CHEVROLET ONIX</h3>
-            <div class="car-details">
-              <span>MODELOS</span>
-              <strong>2023</strong>
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/RAM 1500.png') }}" alt="Chevrolet Onix">
+              <span class="car-tag">RAM</span>
             </div>
-            <div class="car-price">
-              <span>RANGO DE PRECIOS</span>
-              <strong>$199,000 <small>MXN</small></strong>
-              <p>Hasta $210,000 MXN</p>
+            <div class="car-info">
+              <span class="car-category">PICKUP</span>
+              <h3>RAM 1500</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2021</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="car-cards">
-          <div class="car-image">
-            <img src="{{ asset('img/seminuevos/mg5.png') }}" alt="MG 5">
-            <span class="car-tag">MG</span>
-          </div>
-          <div class="car-info">
-            <span class="car-category">SEDÁN</span>
-            <h3>MG 5</h3>
-            <div class="car-details">
-              <span>MODELOS</span>
-              <strong>2022 - 2024</strong>
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/CHEVROLET SILVERADO.png') }}" alt="MG 5">
+              <span class="car-tag">CHEVROLET</span>
             </div>
-            <div class="car-price">
-              <span>RANGO DE PRECIOS</span>
-              <strong>$125,460 <small>MXN</small></strong>
-              <p>Hasta $194,000 MXN</p>
+            <div class="car-info">
+              <span class="car-category">PICKUP</span>
+              <h3>CHEVROLET SILVERADO</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2020</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="car-cards">
-          <div class="car-image">
-            <img src="{{ asset('img/seminuevos/versa.jpg') }}" alt="Nissan Versa">
-            <span class="car-tag">NISSAN</span>
-          </div>
-          <div class="car-info">
-            <span class="car-category">SEDÁN</span>
-            <h3>NISSAN VERSA</h3>
-            <div class="car-details">
-              <span>MODELOS</span>
-              <strong>2020 - 2024</strong>
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/NISSAN NP300.jpg') }}" alt="Nissan Versa">
+              <span class="car-tag">NISSAN</span>
             </div>
-            <div class="car-price">
-              <span>RANGO DE PRECIOS</span>
-              <strong>$131,220 <small>MXN</small></strong>
-              <p>Hasta $235,000 MXN</p>
+            <div class="car-info">
+              <span class="car-category">PICKUP</span>
+              <h3>NISSAN NP300</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2020</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="car-cards">
-          <div class="car-image">
-            <img src="{{ asset('img/seminuevos/sentra.png') }}" alt="Nissan Sentra">
-            <span class="car-tag">NISSAN</span>
-          </div>
-          <div class="car-info">
-            <span class="car-category">SEDÁN</span>
-            <h3>NISSAN SENTRA</h3>
-            <div class="car-details">
-              <span>MODELOS</span>
-              <strong>2023</strong>
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/NISSAN FRONTIER.jpg') }}" alt="Nissan Sentra">
+              <span class="car-tag">NISSAN</span>
             </div>
-            <div class="car-price">
-              <span>PRECIO DISPONIBLE</span>
-              <strong>$290,000 <small>MXN</small></strong>
-              <p>Precio de referencia</p>
+            <div class="car-info">
+              <span class="car-category">PICKUP</span>
+              <h3>NISSAN FRONTIER</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2021 - 2023</strong>
+              </div>
+              <div class="car-price">
+                <span>PRECIO DISPONIBLE</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="car-cards">
-          <div class="car-image">
-            <img src="{{ asset('img/seminuevos/logan.png') }}" alt="Renault Logan">
-            <span class="car-tag">RENAULT</span>
-          </div>
-          <div class="car-info">
-            <span class="car-category">SEDÁN</span>
-            <h3>RENAULT LOGAN</h3>
-            <div class="car-details">
-              <span>MODELOS</span>
-              <strong>2023 - 2024</strong>
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/KYMCO 300 R.png') }}" alt="Renault Logan">
+              <span class="car-tag">KYMCO</span>
             </div>
-            <div class="car-price">
-              <span>RANGO DE PRECIOS</span>
-              <strong>$185,000 <small>MXN</small></strong>
-              <p>Hasta $195,000 MXN</p>
+            <div class="car-info">
+              <span class="car-category">CUATRIMOTO</span>
+              <h3>KYMCO 300 R</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2021 - 2026</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
             </div>
           </div>
-        </div>
 
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/YAMAHA FZ25.jpg') }}" alt="Renault Logan">
+              <span class="car-tag">YAMAHA</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">MOTOCICLETA</span>
+              <h3>YAMAHA FZ25</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2021</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/FORD F-350.jpg') }}" alt="Renault Logan">
+              <span class="car-tag">FORD</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">PICKUP</span>
+              <h3>FORD F-350</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2020</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/NISSAN URVAN.jpg') }}" alt="Renault Logan">
+              <span class="car-tag">NISSAN</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">VAGONETA</span>
+              <h3>NISSAN URVAN</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2021</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$0 <small>MXN</small></strong>
+                <p>Hasta $0 MXN</p>
+              </div>
+            </div>
+          </div>
+        @else
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/aveo.jpg') }}" alt="Chevrolet Aveo">
+              <span class="car-tag">CHEVROLET</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">SEDÁN</span>
+              <h3>CHEVROLET AVEO</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2020 - 2024</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$99,630 <small>MXN</small></strong>
+                <p>Hasta $164,160 MXN</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/onix.png') }}" alt="Chevrolet Onix">
+              <span class="car-tag">CHEVROLET</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">SEDÁN</span>
+              <h3>CHEVROLET ONIX</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2023</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$199,000 <small>MXN</small></strong>
+                <p>Hasta $210,000 MXN</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/mg5.png') }}" alt="MG 5">
+              <span class="car-tag">MG</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">SEDÁN</span>
+              <h3>MG 5</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2022 - 2024</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$125,460 <small>MXN</small></strong>
+                <p>Hasta $194,000 MXN</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/versa.jpg') }}" alt="Nissan Versa">
+              <span class="car-tag">NISSAN</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">SEDÁN</span>
+              <h3>NISSAN VERSA</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2020 - 2024</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$131,220 <small>MXN</small></strong>
+                <p>Hasta $235,000 MXN</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/sentra.png') }}" alt="Nissan Sentra">
+              <span class="car-tag">NISSAN</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">SEDÁN</span>
+              <h3>NISSAN SENTRA</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2023</strong>
+              </div>
+              <div class="car-price">
+                <span>PRECIO DISPONIBLE</span>
+                <strong>$290,000 <small>MXN</small></strong>
+                <p>Precio de referencia</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-cards">
+            <div class="car-image">
+              <img src="{{ asset('img/seminuevos/logan.png') }}" alt="Renault Logan">
+              <span class="car-tag">RENAULT</span>
+            </div>
+            <div class="car-info">
+              <span class="car-category">SEDÁN</span>
+              <h3>RENAULT LOGAN</h3>
+              <div class="car-details">
+                <span>MODELOS</span>
+                <strong>2023 - 2024</strong>
+              </div>
+              <div class="car-price">
+                <span>RANGO DE PRECIOS</span>
+                <strong>$185,000 <small>MXN</small></strong>
+                <p>Hasta $195,000 MXN</p>
+              </div>
+            </div>
+          </div>
+        @endif
       </div>
     </section>
 
