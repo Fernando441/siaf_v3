@@ -54,48 +54,61 @@
 
                                 </div>
                                 <div class="col-lg-7">
-                                    <div class="row form-group">
-                                        <div class="col-lg-6">
-                                            <label>Tipo de vehículo</label>
-                                            <div class="input-group">
-                                                <p>{{ $info->segmentoTipoVehiculo?->tipo_vehiculo ?? ''  }}</p>
+
+                                    <div class="card card-custom">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Informacion del segmento</h3>
+                                            <div class="card-toolbar">
                                             </div>
                                         </div>
-                                        <div class="col-lg-6">
-                                            <label>Puertas</label>
-                                            <div class="input-group">
-                                                <p>{{ $info->segmentoPuerta?->puertas ?? ''  }}</p>
+                                        <div class="card-body">
+                                            <div class="row form-group">
+                                                <div class="col-lg-6">
+                                                    <label>Tipo de vehículo</label>
+                                                    <div class="input-group">
+                                                        <p>{{ $info->segmentoTipoVehiculo?->tipo_vehiculo ?? ''  }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label>Puertas</label>
+                                                    <div class="input-group">
+                                                        <p>{{ $info->segmentoPuerta?->puertas ?? ''  }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row form-group">
+                                                <div class="col-lg-6">
+                                                    <label>Carrocería</label>
+                                                    <div class="input-group">
+                                                        <p>{{ $info->segmentoCarroceria?->carroceria ?? ''  }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label>No. Cilindros</label>
+                                                    <div class="input-group">
+                                                        <p>{{ $info->segmentoNoCilindro?->no_cilindro ?? ''  }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row form-group">
+                                                <div class="col-lg-6">
+                                                    <label>Pasajeros</label>
+                                                    <div class="input-group">
+                                                        <p>{{ $info->segmentoPasajero?->segmento_pasajerocol ?? ''  }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <label>Motor</label>
+                                                    <div class="input-group">
+                                                        <p>{{ $info->segmentoMotor?->motor ?? ''  }}</p>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
+
                                     </div>
-                                    <div class="row form-group">
-                                        <div class="col-lg-6">
-                                            <label>Carrocería</label>
-                                            <div class="input-group">
-                                                <p>{{ $info->segmentoCarroceria?->carroceria ?? ''  }}</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <label>No. Cilindros</label>
-                                            <div class="input-group">
-                                                <p>{{ $info->segmentoNoCilindro?->no_cilindro ?? ''  }}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row form-group">
-                                        <div class="col-lg-6">
-                                            <label>Pasajeros</label>
-                                            <div class="input-group">
-                                                <p>{{ $info->segmentoPasajero?->segmento_pasajerocol ?? ''  }}</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <label>Motor</label>
-                                            <div class="input-group">
-                                                <p>{{ $info->segmentoMotor?->motor ?? ''  }}</p>
-                                            </div>
-                                        </div>
-                                    </div>
+
+
                                 </div>
                             </div>
                                 @php
@@ -238,6 +251,12 @@
                                     <label>Tracción</label>
                                     <div class="input-group">
                                         <p>{{ $info->segmentoTraccion?->traccion ?? '' }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <label>Tipo de hibrido</label>
+                                    <div class="input-group">
+                                        <p>{{ $info->segmentoTipoHibrido?->tipo_hibrido ?? '' }}</p>
                                     </div>
                                 </div>
                                 <div class="col-lg-4">

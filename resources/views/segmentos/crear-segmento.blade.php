@@ -150,7 +150,7 @@
                                 <div class="input-group">
                                     <select class="form-control" id="rendimiento_combustible" name="rendimiento_combustible">
                                         <option value="">Selecciona una opción</option>
-                                        @foreach($version as $ub)
+                                        @foreach($rendimiento_combustible as $ub)
                                             <option value="{{ $ub->id }}" >{{ $ub->rendimiento_combustible }}</option>
                                         @endforeach
                                     </select>
@@ -306,12 +306,12 @@
                                 </div>
                             </div>
                             <div class="col-lg-4">
-                                <label>Tracción</label>
+                                <label>Tipo de hibrido</label>
                                 <div class="input-group">
-                                    <select class="form-control" id="traccion" name="traccion"  required >
+                                    <select class="form-control" id="tipo_hibrido_id" name="tipo_hibrido_id"  required >
                                         <option value="">Selecciona una opción</option>
-                                        @foreach($traccion as $ub)
-                                            <option value="{{ $ub->id }}" >{{ $ub->traccion }}</option>
+                                        @foreach($tipo_hibrido as $ub)
+                                            <option value="{{ $ub->id }}" >{{ $ub->tipo_hibrido }}</option>
                                         @endforeach
                                     </select>
                                 </div>

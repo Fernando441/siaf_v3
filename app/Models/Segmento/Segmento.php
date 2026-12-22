@@ -55,7 +55,7 @@ class Segmento extends Model
     /**
      * @var array
      */
-    protected $fillable = ['id_status_delete', 'tipo_vehiculo_id', 'puerta_id', 'carroceria_id', 'no_cilindro_id', 'cilindro_id', 'pasajero_id', 'motor_id', 'capacidad_id', 'llanta_refaccion_id', 'potencia_id', 'transmision_id', 'gps_id', 'radio_id', 'direccion_id', 'blindaje_id', 'en_inventario_id', 'iduserCreated', 'iduserUpdated', 'created_at', 'updated_at', 'espejos_laterales', 'accesorios', 'motivo_desactivar', 'modalidad_direccion_id', 'traccion_id', 'version_id', 'rendimiento_combustible_id', 'marca_unidad_id', 'modelo_unidad_id', 'year_unidad', 'seguridad_minima'];
+    protected $fillable = ['id_status_delete', 'tipo_vehiculo_id', 'puerta_id', 'carroceria_id', 'no_cilindro_id', 'cilindro_id', 'pasajero_id', 'motor_id', 'capacidad_id', 'llanta_refaccion_id', 'potencia_id', 'transmision_id', 'gps_id', 'radio_id', 'direccion_id', 'blindaje_id', 'en_inventario_id', 'iduserCreated', 'iduserUpdated', 'created_at', 'updated_at', 'espejos_laterales', 'accesorios', 'motivo_desactivar', 'modalidad_direccion_id', 'traccion_id', 'version_id', 'rendimiento_combustible_id', 'marca_unidad_id', 'modelo_unidad_id', 'year_unidad', 'seguridad_minima', 'tipo_hibrido_id'];
 
 
     public function siafStatus()
@@ -236,5 +236,10 @@ class Segmento extends Model
     public function segmentoModalidadDireccion()
     {
         return $this->belongsTo('App\Models\Segmento\ModalidadDireccion', 'modalidad_direccion_id');
+    }
+    
+    public function segmentoTipoHibrido()
+    {
+        return $this->belongsTo('App\Models\Segmento\TipoHibrido', 'tipo_hibrido_id');
     }
 }

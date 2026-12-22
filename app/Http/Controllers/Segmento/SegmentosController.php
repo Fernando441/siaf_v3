@@ -34,6 +34,8 @@ use App\Models\Segmento\Version;
 use App\Models\Segmento\RendimientoCombustible;
 use App\Models\Unidad\MarcaUnidad;
 use App\Models\Unidad\ModeloUnidad;
+use App\Models\Segmento\TipoHibrido;
+use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\SegmentosImport;
 
 use App\Models\User;
@@ -81,8 +83,8 @@ class SegmentosController extends Controller
         $searchValue = $search_arr['value']; // Search value
 
         // Total records
-        $totalRecords = Pasajero::select('count(*) as allcount')->count();
-        $totalRecordswithFilter = Pasajero::select('count(*) as allcount')->where('id', 'like', '%' . $searchValue . '%')->count();
+        $totalRecords = Segmento::select('count(*) as allcount')->count();
+        $totalRecordswithFilter = Segmento::select('count(*) as allcount')->where('id', 'like', '%' . $searchValue . '%')->count();
 
         /* Getting the first element of the array. */
         $order_arr = $columnIndex_arr[0];
@@ -115,13 +117,15 @@ class SegmentosController extends Controller
             'sc.carroceria',
             'sm.motor',
             'st.transmision',
-            'sp.puertas'
+            'sp.puertas',
+            'mu.nombre_marca'
         )
             ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "segmentos.tipo_vehiculo_id")
             ->leftjoin("segmento_carroceria as sc", "sc.id", "segmentos.carroceria_id")
             ->leftjoin("segmento_motor as sm", "sm.id", "segmentos.motor_id")
             ->leftjoin("segmento_transmision as st", "st.id", "segmentos.transmision_id")
             ->leftjoin("segmento_puerta as sp", "sp.id", "segmentos.puerta_id")
+            ->leftjoin("marca_unidad as mu", "mu.id", "segmentos.marca_unidad_id")
             ->where('segmentos.id_status_delete', 1)
             ->orderBy($order_column_name, $order_column_dir)
             ->skip($start)
@@ -151,13 +155,15 @@ class SegmentosController extends Controller
                         'sc.carroceria',
                         'sm.motor',
                         'st.transmision',
-                        'sp.puertas'
+                        'sp.puertas',
+                        'mu.nombre_marca'
                     )
                         ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "segmentos.tipo_vehiculo_id")
                         ->leftjoin("segmento_carroceria as sc", "sc.id", "segmentos.carroceria_id")
                         ->leftjoin("segmento_motor as sm", "sm.id", "segmentos.motor_id")
                         ->leftjoin("segmento_transmision as st", "st.id", "segmentos.transmision_id")
                         ->leftjoin("segmento_puerta as sp", "sp.id", "segmentos.puerta_id")
+                        ->leftjoin("marca_unidad as mu", "mu.id", "segmentos.marca_unidad_id")
                         ->where('segmentos.id_status_delete', 1)
                         ->where("segmentos.tipo_vehiculo_id", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -186,13 +192,15 @@ class SegmentosController extends Controller
                         'sc.carroceria',
                         'sm.motor',
                         'st.transmision',
-                        'sp.puertas'
+                        'sp.puertas',
+                        'mu.nombre_marca'
                     )
                         ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "segmentos.tipo_vehiculo_id")
                         ->leftjoin("segmento_carroceria as sc", "sc.id", "segmentos.carroceria_id")
                         ->leftjoin("segmento_motor as sm", "sm.id", "segmentos.motor_id")
                         ->leftjoin("segmento_transmision as st", "st.id", "segmentos.transmision_id")
                         ->leftjoin("segmento_puerta as sp", "sp.id", "segmentos.puerta_id")
+                        ->leftjoin("marca_unidad as mu", "mu.id", "segmentos.marca_unidad_id")
                         ->where('segmentos.id_status_delete', 1)
                         ->where("segmentos.carroceria_id", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -221,13 +229,15 @@ class SegmentosController extends Controller
                         'sc.carroceria',
                         'sm.motor',
                         'st.transmision',
-                        'sp.puertas'
+                        'sp.puertas',
+                        'mu.nombre_marca'
                     )
                         ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "segmentos.tipo_vehiculo_id")
                         ->leftjoin("segmento_carroceria as sc", "sc.id", "segmentos.carroceria_id")
                         ->leftjoin("segmento_motor as sm", "sm.id", "segmentos.motor_id")
                         ->leftjoin("segmento_transmision as st", "st.id", "segmentos.transmision_id")
                         ->leftjoin("segmento_puerta as sp", "sp.id", "segmentos.puerta_id")
+                        ->leftjoin("marca_unidad as mu", "mu.id", "segmentos.marca_unidad_id")
                         ->where('segmentos.id_status_delete', 1)
                         ->where("segmentos.motor_id", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -256,13 +266,15 @@ class SegmentosController extends Controller
                         'sc.carroceria',
                         'sm.motor',
                         'st.transmision',
-                        'sp.puertas'
+                        'sp.puertas',
+                        'mu.nombre_marca'
                     )
                         ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "segmentos.tipo_vehiculo_id")
                         ->leftjoin("segmento_carroceria as sc", "sc.id", "segmentos.carroceria_id")
                         ->leftjoin("segmento_motor as sm", "sm.id", "segmentos.motor_id")
                         ->leftjoin("segmento_transmision as st", "st.id", "segmentos.transmision_id")
                         ->leftjoin("segmento_puerta as sp", "sp.id", "segmentos.puerta_id")
+                        ->leftjoin("marca_unidad as mu", "mu.id", "segmentos.marca_unidad_id")
                         ->where('segmentos.id_status_delete', 1)
                         ->where("segmentos.transmision_id", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -291,13 +303,15 @@ class SegmentosController extends Controller
                         'sc.carroceria',
                         'sm.motor',
                         'st.transmision',
-                        'sp.puertas'
+                        'sp.puertas',
+                        'mu.nombre_marca'
                     )
                         ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "segmentos.tipo_vehiculo_id")
                         ->leftjoin("segmento_carroceria as sc", "sc.id", "segmentos.carroceria_id")
                         ->leftjoin("segmento_motor as sm", "sm.id", "segmentos.motor_id")
                         ->leftjoin("segmento_transmision as st", "st.id", "segmentos.transmision_id")
                         ->leftjoin("segmento_puerta as sp", "sp.id", "segmentos.puerta_id")
+                        ->leftjoin("marca_unidad as mu", "mu.id", "segmentos.marca_unidad_id")
                         ->where('segmentos.id_status_delete', 1)
                         ->where("segmentos.puerta_id", '=', $valor)
                         ->orderBy($order_column_name, $order_column_dir)
@@ -325,13 +339,15 @@ class SegmentosController extends Controller
                 'sc.carroceria',
                 'sm.motor',
                 'st.transmision',
-                'sp.puertas'
+                'sp.puertas',
+                'mu.nombre_marca'
             )
                 ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "segmentos.tipo_vehiculo_id")
                 ->leftjoin("segmento_carroceria as sc", "sc.id", "segmentos.carroceria_id")
                 ->leftjoin("segmento_motor as sm", "sm.id", "segmentos.motor_id")
                 ->leftjoin("segmento_transmision as st", "st.id", "segmentos.transmision_id")
                 ->leftjoin("segmento_puerta as sp", "sp.id", "segmentos.puerta_id")
+                ->leftjoin("marca_unidad as mu", "mu.id", "segmentos.marca_unidad_id")
                 ->where('segmentos.id_status_delete', 1)
                 ->orderBy($order_column_name, $order_column_dir)
                 ->skip($start)
@@ -353,6 +369,7 @@ class SegmentosController extends Controller
                 "motor_id" => $record->motor,
                 "transmision_id" => $record->transmision,
                 "puerta_id" => $record->puertas,
+                "marca_id" => $record->nombre_marca,
                 "permisos" => $permiso_array,
                 'acciones' => null,
             );
@@ -395,9 +412,10 @@ class SegmentosController extends Controller
         $rendimiento_combustible = RendimientoCombustible::where('id_status_delete', 1)->get();
         $marca = MarcaUnidad::where('id_status_delete', 1)->get();
         $modelo = ModeloUnidad::where('id_status_delete', 1)->get();
+        $tipo_hibrido = TipoHibrido::where('id_status_delete', 1)->get();
 
         // dd($tipovehiculo);
-        return view('segmentos.crear-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion', 'modalidad_direccion', 'traccion', 'version', 'rendimiento_combustible', 'marca', 'modelo'));
+        return view('segmentos.crear-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion', 'modalidad_direccion', 'traccion', 'version', 'rendimiento_combustible', 'marca', 'modelo', 'tipo_hibrido'));
     }
 
     public function guardarsegmento(Request $request)
@@ -429,7 +447,8 @@ class SegmentosController extends Controller
             'version_id' => $request->version, 
             'modelo_unidad_id' => $request->modelo, 
             'marca_unidad_id' => $request->marca, 
-            'year_unidad' => $request->year_unidad,   
+            'year_unidad' => $request->year_unidad, 
+            'tipo_hibrido_id' => $request->tipo_hibrido_id,   
             'iduserCreated' => auth()->user()->id,
             'iduserUpdated' => auth()->user()->id,
             'created_at' => date('Y-m-d H:i:s'),
@@ -468,9 +487,10 @@ class SegmentosController extends Controller
         $rendimiento_combustible = RendimientoCombustible::where('id_status_delete', 1)->get();
         $marca = MarcaUnidad::where('id_status_delete', 1)->get();
         $modelo = ModeloUnidad::where('id_status_delete', 1)->get();
+        $tipo_hibrido = TipoHibrido::where('id_status_delete', 1)->get();
         $segmento_info = Segmento::where('id', $segmento)->get();
 
-        return view('segmentos.editar-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion', 'segmento_info', 'modalidad_direccion', 'traccion', 'version', 'rendimiento_combustible', 'marca', 'modelo'));
+        return view('segmentos.editar-segmento', compact('accesorio', 'blindaje', 'capacidad', 'carroceria', 'cilindro', 'eninventario', 'espejoslaterales', 'gps', 'lantarefaccion', 'motor', 'nocilindro', 'pasajero', 'potencia', 'puerta', 'radio', 'tipovehiculo', 'transmision', 'direccion', 'segmento_info', 'modalidad_direccion', 'traccion', 'version', 'rendimiento_combustible', 'marca', 'modelo', 'tipo_hibrido'));
     }
 
     public function modificarsegmento(Request $request)
@@ -503,6 +523,7 @@ class SegmentosController extends Controller
             'modelo_unidad_id' => $request->modelo, 
             'marca_unidad_id' => $request->marca, 
             'year_unidad' => $request->year_unidad,
+            'tipo_hibrido_id' => $request->tipo_hibrido_id, 
             'iduserCreated' => auth()->user()->id,
             'iduserUpdated' => auth()->user()->id,
             'created_at' => date('Y-m-d H:i:s'),
@@ -607,6 +628,9 @@ class SegmentosController extends Controller
 
     public function cargamasivasegmento(Request $request)
     {
-        dd($request);
+        Excel::import(new SegmentosImport(), $request->file('file_carga'));
+
+        session()->flash('success', 'Se importó correctamente el archivo.');
+        return redirect()->route('segmento.catalogosegmentos');
     }
 }
