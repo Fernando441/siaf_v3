@@ -34,13 +34,14 @@ var Tabla = function() {
                 },
                 data: {
                     columnsDef: [
-                        'id', 'tipo_vehiculo_id', 'carroceria' ,'motor', 'transmision', 'puertas', 'permisos','acciones'],
+                        'id', 'tipo_vehiculo_id', 'carroceria' ,'motor', 'transmision', 'puertas', 'marca_id', 'permisos','acciones'],
                 },
 
             },
             columns: [
                 { data: 'id', orderable: true},
                 { data: 'tipo_vehiculo_id', orderable: true },
+                { data: 'marca_id', orderable: true },
                 { data: 'carroceria', orderable: true },
                 { data: 'motor_id', orderable: true },
                 { data: 'transmision_id', orderable: true },

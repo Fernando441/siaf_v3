@@ -232,6 +232,7 @@
                                 <tr>
 			    					<th>No.</th>
 			    					<th>Tipo de vehículo</th>
+			    					<th>Marca</th>
 			    					<th>Carrocería</th>
 			    					<th>Motor</th>
 			    					<th>Transmisión</th>
@@ -247,6 +248,7 @@
                                 <tr>
 	    							<th>No.</th>
 			    					<th>Tipo de vehículo</th>
+			    					<th>Marca</th>
 			    					<th>Carrocería</th>
 			    					<th>Motor</th>
 			    					<th>Transmisión</th>

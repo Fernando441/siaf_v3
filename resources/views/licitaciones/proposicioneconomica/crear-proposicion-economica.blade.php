@@ -1,6 +1,9 @@
 @extends('layouts.app')
 @push('scripts')
     <script src="{{ asset('js/licitaciones/proposicioneconomica/CrearProposicion.js') }}"></script>
+    <script>
+        window.segmentosIniciales = @json($op == 1 ? $data : []);
+    </script>
 @endpush
 @section('title')
     Agregar propuesta económica
@@ -259,30 +262,29 @@ box-shadow: 0px 7px 5px -2px rgba(174,251,117,0.74);
                         </div>
 
 
-                        <table class="table table-hover table-checkable" id="kdatatable_proposicion_economica">
+                        <table class="table table-hover table-checkable table-responsive" id="kdatatable_proposicion_economica">
                             <thead>
                                 <tr>
-                                    <th>No.</th>
-                                    <th>Tipo de vehículo</th>
-                                    <th>Carrocería</th>
-                                    <th>Motor</th>
-                                    <th>Transmisión</th>
-                                    <th>Puertas</th>
+                                    {{-- <th>No.</th> --}}
                                     <th class="text-center">Opciones</th>
+                                    <th>Tipo de vehículo</th>
+                                    <th>Marca</th>
+                                    <th>Submarca</th>
+                                    <th>Modelo</th>
+                                    <th>Version</th>
+                                    <th>Carrocería</th>
+                                    <th>Combustuble</th>
+                                    <th>Transmisión</th>
+                                    <th>No. Cilindros</th>
+                                    <th>No. Puertas</th>
+                                    
                                 </tr>
                             </thead>
 
                             <tbody>
                                 @foreach ($segmento as $unid)
                                     <tr>
-                                        <td>{{ $unid->id }}</td>
-                                        <td>{{ $unid->tipo_vehiculo }}</td>
-                                        <td>{{ $unid->carroceria }}</td>
-                                        <td>{{ $unid->motor }}</td>
-                                        <td>{{ $unid->transmision }}</td>
-                                        <td>{{ $unid->puertas }}</td>
-
-                                        <td class="text-center">
+   {{--                                      <td class="text-center">
                                             @if ($op == 1)
                                                 @if (in_array($unid->id, $data))
                                                     <div class="checkbox-inline">
@@ -310,20 +312,58 @@ box-shadow: 0px 7px 5px -2px rgba(174,251,117,0.74);
                                                     </label>
                                                 </div>
                                             @endif
+                                        </td> --}}
+
+                                        <td class="text-center">
+                                            <div class="checkbox-inline">
+                                                <label class="checkbox">
+                                                        <input
+                                                            type="checkbox"
+                                                            class="checkbox-segmento"
+                                                            value="{{ $unid->id }}"
+                                                            @if($op == 1 && in_array($unid->id, $data))
+                                                                checked
+                                                            @endif
+                                                        />
+                                                    <span></span>
+                                                </label>
+                                            </div>
                                         </td>
+
+
+
+                                        {{-- <td>{{ $unid->id }}</td> --}}
+                                        <td>{{ $unid->tipo_vehiculo }}</td>
+                                        <td>{{ $unid->nombre_marca }}</td>
+                                        <td>{{ $unid->nombre_modelo }}</td>
+                                        <td>{{ $unid->year_unidad }}</td>
+                                        <td>{{ $unid->version }}</td>
+                                        <td>{{ $unid->carroceria }}</td>
+                                        <td>{{ $unid->motor }}</td>
+                                        <td>{{ $unid->transmision }}</td>
+                                        <td>{{ $unid->no_cilindro }}</td>
+                                        <td>{{ $unid->puertas }}</td>
+
+
                                     </tr>
                                 @endforeach
                             </tbody>
 
                             <tfoot>
                                 <tr>
-                                    <th>No.</th>
-                                    <th>Tipo de vehículo</th>
-                                    <th>Carrocería</th>
-                                    <th>Motor</th>
-                                    <th>Transmisión</th>
-                                    <th>Puertas</th>
+                                    {{-- <th>No.</th> --}}
                                     <th class="text-center">Opciones</th>
+                                    <th>Tipo de vehículo</th>
+                                    <th>Marca</th>
+                                    <th>Submarca</th>
+                                    <th>Modelo</th>
+                                    <th>Version</th>
+                                    <th>Carrocería</th>
+                                    <th>Combustuble</th>
+                                    <th>Transmisión</th>
+                                    <th>No. Cilindros</th>
+                                    <th>No. Puertas</th>
+                                    
                                 </tr>
                             </tfoot>
 

@@ -135,13 +135,23 @@ class ProposicionEconomicaController extends Controller
             'sc.carroceria',
             'sm.motor',
             'st.transmision',
-            'sp.puertas'
+            'sp.puertas',
+            'mu.nombre_marca',
+            'mou.nombre_modelo',
+            'segmentos.year_unidad',
+            'sv.version',
+            'snc.no_cilindro'
         )
             ->leftjoin("segmento_tipo_vehiculo as tv", "tv.id", "segmentos.tipo_vehiculo_id")
             ->leftjoin("segmento_carroceria as sc", "sc.id", "segmentos.carroceria_id")
             ->leftjoin("segmento_motor as sm", "sm.id", "segmentos.motor_id")
             ->leftjoin("segmento_transmision as st", "st.id", "segmentos.transmision_id")
             ->leftjoin("segmento_puerta as sp", "sp.id", "segmentos.puerta_id")
+            ->leftjoin("marca_unidad as mu", "mu.id", "segmentos.marca_unidad_id")
+            ->leftjoin("modelo_unidad as mou", "mou.id", "segmentos.modelo_unidad_id")
+            ->leftjoin("segmento_version as sv", "sv.id", "segmentos.version_id") 
+            ->leftjoin("segmento_no_cilindro as snc", "snc.id", "segmentos.no_cilindro_id") 
+            
             ->where('segmentos.id_status_delete', 1)
             ->get();
 
@@ -192,7 +202,7 @@ class ProposicionEconomicaController extends Controller
 
     public function guardarproposicioneconomica(Request $request)
     {
-
+        // dd($request);
         if ($request->op == 0) {
             $data = [
                 'licitacion_id' => $request->licitacion_id,
