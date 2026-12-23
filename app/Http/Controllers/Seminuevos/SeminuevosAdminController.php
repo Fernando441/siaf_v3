@@ -69,155 +69,143 @@ class SeminuevosAdminController extends Controller
         return view('seminuevos.vehiculos-disponibles', compact('vehiculos_pendientes', 'total_vehiculos', 'vendido_cliente', 'vendido_publico', 'vendido_cliente_monto', 'vendido_publico_monto'));
     }
 
-    public function disponiblesdatatable(Request $request)
-    {
-        $user = User::where('id', auth()->user()->id)->first();
-        $permisos = RolPermiso::where('role_id', $user->role)->get();
-        $permiso_array = array();
-        foreach ($permisos as $key => $value) {
-            $permiso_array[] = $value->permission_id;
+public function disponiblesdatatable(Request $request)
+{
+    $user = User::find(auth()->id());
+
+    $permiso_array = RolPermiso::where('role_id', $user->role)
+        ->pluck('permission_id')
+        ->toArray();
+
+    $draw = $request->get('draw');
+    $start = (int) $request->get('start', 0);
+    $rowperpage = (int) $request->get('length', 10);
+
+    $columnIndex_arr = $request->get('order', []);
+    $columnName_arr = $request->get('columns', []);
+    $search_arr = $request->get('search', []);
+
+    $searchValue = $search_arr['value'] ?? '';
+
+    // Columnas permitidas para ordenar
+    $columnasOrdenables = [
+        'no_serie' => 'serie',
+        'economico' => 'economico',
+        'vehiculo' => 'vehiculo',
+        'modelo' => 'modelo',
+        'placas' => 'placas',
+        'estado' => 'estado',
+        'contrato' => 'contrato',
+        'contrato_act' => 'contrato_act',
+        'precio_publico' => 'precio_publico',
+        'precio_cliente' => 'precio_cliente',
+    ];
+
+    $order_arr = $columnIndex_arr[0] ?? [];
+
+    $order_column_index = $order_arr['column'] ?? 0;
+    $order_dir = $order_arr['dir'] ?? 'desc';
+
+    $columnaSolicitada = $columnName_arr[$order_column_index]['data'] ?? 'no_serie';
+
+    $order_column_name = $columnasOrdenables[$columnaSolicitada] ?? 'serie';
+    $order_column_dir = $order_dir === 'asc' ? 'asc' : 'desc';
+
+    // Consulta base
+    $query = SeminuevosVenta::where(function ($q) {
+        $q->where('seminuevos_venta_estatus_id', 1)
+          ->orWhere('seminuevos_venta_estatus_id', 2);
+    });
+
+    // Total de registros sin filtros
+    $totalRecords = (clone $query)->count();
+
+    // Filtros por columna
+    foreach ($columnName_arr as $columna) {
+
+        $valor = trim($columna['search']['value'] ?? '');
+
+        if ($valor === '') {
+            continue;
         }
 
+        switch ($columna['data']) {
 
-        $draw = $request->get('draw');
-        $start = $request->get("start");
-        $rowperpage = $request->get("length"); // Rows display per page
+            case 'no_serie':
+                $query->where('serie', '=', $valor);
+                break;
 
-        $columnIndex_arr = $request->get('order');
-        $columnName_arr = $request->get('columns');
-        $search_arr = $request->get('search');
-        $searchValue = $search_arr['value']; // Search value
+            case 'contrato':
+                $query->where('contrato', '=', $valor);
+                break;
 
-        // Total records
-        $totalRecords = SeminuevosVenta::select('count(*) as allcount')->where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)->count();
-        $totalRecordswithFilter = SeminuevosVenta::select('count(*) as allcount')->where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)->where('id', 'like', '%' . $searchValue . '%')->count();
+            case 'contrato_act':
+                $query->where('contrato_act', '=', $valor);
+                break;
 
-        /* Getting the first element of the array. */
-        $order_arr = $columnIndex_arr[0];
+            case 'placas':
+                $query->where('placas', '=', $valor);
+                break;
 
-        /* Getting the column index of the column that is being sorted. */
-        $order_column_index = $order_arr['column'];
+            case 'estado':
+                $query->where('estado', '=', $valor);
+                break;
 
-        /* Getting the direction of the sort. */
-        $order_dir = $order_arr['dir'];
-
-        /* Getting the column name from the array of columns. */
-        $order_column_name = $columnName_arr[$order_column_index]['data'];
-        $order_column_dir = $order_dir;
-
-        $order_column_dir = $order_column_dir == 'asc' ? 'asc' : 'desc';
-
-        $records = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)
-            ->orderBy($order_column_name, $order_column_dir)
-            ->skip($start)
-            ->take($rowperpage);
-
-
-        $valor = "No";
-        // Bandera para varlidar si no hay filtros   $valor = "No";
-        foreach ($columnName_arr as $indice => $columna) {
-            if ($columna['data'] == 'serie') {
-                if (!empty($columna['search']['value'])) {
-                    $valor = trim($columna['search']['value']);
-
-                    $records = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)
-                        ->where("seminuevos_venta.serie", '=', $valor)
-                        ->orderBy($order_column_name, $order_column_dir)
-                        ->skip($start)
-                        ->take($rowperpage)
-                        ->get();
-                }
-            }
-            if ($columna['data'] == 'contrato') {
-                if (!empty($columna['search']['value'])) {
-                    $valor = trim($columna['search']['value']);
-
-                    $records = $records = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)
-                        ->where("seminuevos_venta.contrato", '=', $valor)
-                        ->orderBy($order_column_name, $order_column_dir)
-                        ->skip($start)
-                        ->take($rowperpage)
-                        ->get();
-                }
-            }
-            if ($columna['data'] == 'contrato_act') {
-                if (!empty($columna['search']['value'])) {
-                    $valor = trim($columna['search']['value']);
-
-                    $records = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)
-                        ->where("seminuevos_venta.contrato_act", '=', $valor)
-                        ->orderBy($order_column_name, $order_column_dir)
-                        ->skip($start)
-                        ->take($rowperpage)
-                        ->get();
-                }
-            }
-            if ($columna['data'] == 'estado') {
-                if (!empty($columna['search']['value'])) {
-                    $valor = trim($columna['search']['value']);
-
-                    $records = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)
-                        ->where("seminuevos_venta.estado", '=', $valor)
-                        ->orderBy($order_column_name, $order_column_dir)
-                        ->skip($start)
-                        ->take($rowperpage)
-                        ->get();
-                }
-            }
-            if ($columna['data'] == 'vehiculo') {
-                if (!empty($columna['search']['value'])) {
-                    $valor = trim($columna['search']['value']);
-
-                    $records = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)
-                        ->where("seminuevos_venta.vehiculo", '=', $valor)
-                        ->orderBy($order_column_name, $order_column_dir)
-                        ->skip($start)
-                        ->take($rowperpage)
-                        ->get();
-                }
-            }
+            case 'vehiculo':
+                $query->where('vehiculo', '=', $valor);
+                break;
         }
-
-        if ($valor == "No") {
-            $records = SeminuevosVenta::where('seminuevos_venta_estatus_id', 1)->orwhere('seminuevos_venta_estatus_id', 2)
-                ->orderBy($order_column_name, $order_column_dir)
-                ->skip($start)
-                ->take($rowperpage)
-                ->get();
-        } else {
-            $totalRecords = count($records);
-            $totalRecordswithFilter = count($records);
-        }
-
-        $data_arr = array();
-        $pro = "";
-        foreach ($records as $record) {
-
-            $data_arr[] = array(
-                "id" => $record->id,
-                "no_serie" => $record->serie,
-                "economico" => $record->economico,
-                "vehiculo" => $record->vehiculo,
-                "placas" => $record->placas,
-                "estado" => $record->estado,
-                "contrato" => $record->contrato,
-                "contrato_act" => $record->contrato_act,
-                "precio_publico" => $record->precio_publico,
-                "precio_cliente" => $record->precio_cliente,
-                "permisos" => $permiso_array,
-                'acciones' => null,
-            );
-        }
-
-        $response = array(
-            "draw" => intval($draw),
-            "iTotalRecords" => $totalRecords,
-            "iTotalDisplayRecords" => $totalRecordswithFilter,
-            "aaData" => $data_arr
-        );
-
-        return response()->json($response);        
     }
+
+    // Búsqueda general
+    if ($searchValue !== '') {
+        $query->where(function ($q) use ($searchValue) {
+            $q->where('serie', 'like', "%{$searchValue}%")
+              ->orWhere('economico', 'like', "%{$searchValue}%")
+              ->orWhere('vehiculo', 'like', "%{$searchValue}%")
+              ->orWhere('modelo', 'like', "%{$searchValue}%")
+              ->orWhere('placas', 'like', "%{$searchValue}%");
+        });
+    }
+
+    // Total después de filtros
+    $totalRecordswithFilter = (clone $query)->count();
+
+    // Obtener registros
+    $records = $query
+        ->orderBy($order_column_name, $order_column_dir)
+        ->skip($start)
+        ->take($rowperpage)
+        ->get();
+
+    $data_arr = [];
+
+    foreach ($records as $record) {
+
+        $data_arr[] = [
+            "id" => $record->id,
+            "no_serie" => $record->serie,
+            "economico" => $record->economico,
+            "vehiculo" => $record->vehiculo,
+            "modelo" => $record->modelo,
+            "placas" => $record->placas,
+            "estado" => $record->estado,
+            "contrato" => $record->contrato,
+            "contrato_act" => $record->contrato_act,
+            "precio_publico" => $record->precio_publico,
+            "precio_cliente" => $record->precio_cliente,
+            "permisos" => $permiso_array,
+            "acciones" => null,
+        ];
+    }
+
+    return response()->json([
+        "draw" => intval($draw),
+        "recordsTotal" => $totalRecords,
+        "recordsFiltered" => $totalRecordswithFilter,
+        "data" => $data_arr
+    ]);
+}
 
     public function cargamasivaunidades(Request $request)
     {
@@ -249,6 +237,7 @@ class SeminuevosAdminController extends Controller
 
     public function editvehiculo(Request $request)
     {
+
         $unidad = SeminuevosVenta::where('id', $request->id_unidad)->first();
         $data_upd = [
             'seminuevos_venta_estatus_id' => $request->seminuevos_venta_estatus_id,
@@ -474,7 +463,7 @@ class SeminuevosAdminController extends Controller
 
     public function editvehiculoapartado(Request $request)
     {
-
+        // dd($request);
         $data_upd = [
             'seminuevos_venta_estatus_id' => $request->seminuevos_venta_estatus_id,
             'contrato' => $request->contrato,

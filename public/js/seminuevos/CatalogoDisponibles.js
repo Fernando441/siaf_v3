@@ -7,7 +7,7 @@ var Tabla = function() {
 
     var initTable1 = function() {
         // begin first table
-        var table = $('#kdatatable_vehiculos_disponibles').DataTable({
+        var table = $('#kdatatable_disponibles').DataTable({
             responsive: true,
             // Pagination settings
             dom: `<'row'<'col-sm-12'tr>>
@@ -34,22 +34,23 @@ var Tabla = function() {
                 },
                 data: {
                     columnsDef: [
-                       'id', 'no_serie', 'economico', 'vehiculo' ,'placas', 'estado', 'contrato', 'contrato_act', 'precio_publico', 'precio_cliente', 'permisos','acciones'],
+                       'id', 'no_serie', 'economico', 'vehiculo', 'modelo' ,'placas', 'estado', 'contrato', 'contrato_act', 'precio_publico', 'precio_cliente', 'permisos','acciones'],
                 },
 
             },
             columns: [
-                
+                { data: 'acciones', responsivePriority: -1},
                 { data: 'no_serie', orderable: true},
                 { data: 'economico', orderable: true },
                 { data: 'vehiculo', orderable: true },
+                { data: 'modelo', orderable: true },
                 { data: 'placas', orderable: true },
                 { data: 'estado', orderable: true },
                 { data: 'contrato', orderable: true },
                 { data: 'contrato_act', orderable: true },
                 { data: 'precio_publico', orderable: true },
                 { data: 'precio_cliente', orderable: true },
-                { data: 'acciones', responsivePriority: -1},
+                
                 
             ],
 
@@ -57,19 +58,19 @@ var Tabla = function() {
                 {
 
                     width: '100px',
-                    targets: -1,
-                    title: 'Opciones',
+                    targets: -11,
+                    title: 'opciones',
                     orderable: false,
                     render: function(data, type, full, meta) {
 
                         if (full.permisos.includes(397) && full.permisos.includes(395) ){
                            return `
-                                <a href="/segmento/ver-segmento/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
+                                <a href="/seminuevos/ver-vehiculo-disponible/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver vehiculo" data-theme="dark" data-toggle="tooltip" data-placement="top">
                                     <span class="svg-icon svg-icon-md">
                                         <i class="flaticon-eye"></i>
                                     </span>
                                 </a>
-                                <a href="/segmento/editar-segmento/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
+                                <a href="/seminuevos/editar-vehiculo-disponible/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Editar vehiculo" data-theme="dark" data-toggle="tooltip" data-placement="top">
                                     <span class="svg-icon svg-icon-md">
                                         <i class="flaticon-edit"></i>
                                     </span>
@@ -79,7 +80,7 @@ var Tabla = function() {
 
                        if (full.permisos.includes(395)){
                            return `
-                                <a href="/segmento/ver-segmento/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver segmento" data-theme="dark" data-toggle="tooltip" data-placement="top">
+                                <a href="/seminuevos/ver-vehiculo-disponible/`+full.id+`" class="btn btn-sm btn-clean btn-hover-icon-success btn-icon" title="Ver vehiculo" data-theme="dark" data-toggle="tooltip" data-placement="top">
                                     <span class="svg-icon svg-icon-md">
                                         <i class="flaticon-eye"></i>
                                     </span>
@@ -91,6 +92,15 @@ var Tabla = function() {
                 }
 
             ],
+
+            error: function(xhr, error, thrown) {
+
+                console.error("Error DataTables:", error);
+                console.error("Detalle:", thrown);
+                console.error("Código HTTP:", xhr.status);
+                console.error("Respuesta Laravel:", xhr.responseText);
+
+            },
 
             buttons: [
                 {extend: "excel", className: "invisible"},
