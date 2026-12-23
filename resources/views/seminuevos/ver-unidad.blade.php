@@ -734,6 +734,14 @@
     .btn-regresar:hover {
       background-color: #3ed11e;
     }
+
+    img.img-auto {
+      width: 700px !important;
+      height: 600px !important;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
   </style>
 
 
@@ -743,8 +751,8 @@
     <div class="gallery-column">
       <div class="main-image-wrapper">
         @if ($ver_unidad->vehiculo == 'VERSA SENSE TM' || $ver_unidad->vehiculo == 'VERSA SENSE CVT' || $ver_unidad->vehiculo == ' VERSA SENSE TM')
-          <img src="{{ asset('img/seminuevos/versa.jpg') }}">
-          <span class="car-tag">DISPONIBLE</span>
+          <img src="{{ asset('img/seminuevos/versa.jpg') }}" class="img-auto">
+
 
         @elseif (
             in_array($ver_unidad->vehiculo, [
@@ -756,12 +764,12 @@
               'AVEO LS MANUAL A'
             ])
           )
-          <img src="{{ asset('img/seminuevos/aveo.jpg') }}">
-          <span class="car-tag">DISPONIBLE</span>
+          <img src="{{ asset('img/seminuevos/aveo.jpg') }}" class="img-auto">
+
 
         @elseif ($ver_unidad->vehiculo == 'LOGAN INTENS TM')
-          <img src="{{ asset('img/seminuevos/logan.png') }}">
-          <span class="car-tag">DISPONIBLE</span>
+          <img src="{{ asset('img/seminuevos/logan.png') }}" class="img-auto">
+
 
         @elseif (
             in_array($ver_unidad->vehiculo, [
@@ -769,12 +777,12 @@
               'MG5 SEDAN COM EXCITE 1.5 LTS AT'
             ])
           )
-          <img src="{{ asset('img/seminuevos/mg5.png') }}">
-          <span class="car-tag">DISPONIBLE</span>
+          <img src="{{ asset('img/seminuevos/mg5.png') }}" class="img-auto">
+
 
         @elseif ($ver_unidad->vehiculo == 'ONIX LS PAQ A')
-          <img src="{{ asset('img/seminuevos/onix.png') }}">
-          <span class="car-tag">DISPONIBLE</span>
+          <img src="{{ asset('img/seminuevos/onix.png') }}" class="img-auto">
+
         @endif
 
         <!-- <img src="{{ asset('img/seminuevos/asian.png') }}"> -->
@@ -785,7 +793,7 @@
 
         {{-- <span class="image-counter">1 / 9</span> --}}
       </div>
-      <h1 style="color: #e95151">Representativa</h1>
+      <h4 style="color: #e95151;">Imagen de referencia de la unidad</h4>
       <!-- Miniaturas -->
       {{-- <div class="thumbnails-row">
         <button class="thumb-item active">
