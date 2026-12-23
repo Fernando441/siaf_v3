@@ -387,22 +387,26 @@
                                           </div>
                                           <div class="col-lg-4 mb-lg-0 mb-6">
                                             <label>Contrato:</label>
-                                            <input type="text" class="form-control datatable-input"data-col-index="2" />
+                                            <input type="text" class="form-control datatable-input"data-col-index="7" />
                                           </div>
                                           <div class="col-lg-4 mb-lg-0 mb-6">
                                             <label>Contrato Act.:</label>
-                                            <input type="text" class="form-control datatable-input"data-col-index="3" />
+                                            <input type="text" class="form-control datatable-input"data-col-index="8" />
                                           </div>
                                         </div>
 
                                         <div class="row mb-6">
                                           <div class="col-lg-4 mb-lg-0 mb-6">
-                                            <label>Estado:</label>
-                                            <input type="text" class="form-control datatable-input"data-col-index="4" />
+                                            <label>Placas:</label>
+                                            <input type="text" class="form-control datatable-input"data-col-index="5" />
                                           </div>
+{{--                                           <div class="col-lg-4 mb-lg-0 mb-6">
+                                            <label>Estado:</label>
+                                            <input type="text" class="form-control datatable-input"data-col-index="6" />
+                                          </div> --}}
                                           <div class="col-lg-4 mb-lg-0 mb-6">
                                             <label>Vehiculo:</label>
-                                            <input type="text" class="form-control datatable-input"data-col-index="5" />
+                                            <input type="text" class="form-control datatable-input"data-col-index="3" />
                                           </div>
                                         </div>
 
@@ -422,7 +426,7 @@
 
                                 <!--begin: Datatable-->
                                 <table class="table table-hover table-checkable seminuevos_tab"
-                                    id="kdatatable_vehiculos_disponibles">
+                                    id="kdatatable_disponibles">
                                     <thead>
                                         <tr>
                                             <th class="text-center">Opciones</th>

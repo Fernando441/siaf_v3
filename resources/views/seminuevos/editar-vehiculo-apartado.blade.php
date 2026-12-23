@@ -775,66 +775,79 @@
                                                     <div class="info-item">
                                                         <span>Contrato</span>
                                                         <strong>{{ $unidad->contrato }}</strong>
+                                                        <input type="hidden" name="contrato" value="{{ $unidad->contrato }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Contrato actual</span>
                                                         <strong>{{ $unidad->contrato_act }}</strong>
+                                                        <input type="hidden" name="contrato_act" value="{{ $unidad->contrato_act }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Económico</span>
                                                         <strong>{{ $unidad->economico }}</strong>
+                                                        <input type="hidden" name="economico" value="{{ $unidad->economico }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Serie / VIN</span>
                                                         <strong>{{ $unidad->serie }}</strong>
+                                                        <input type="hidden" name="serie" value="{{ $unidad->serie }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Vehículo</span>
                                                         <strong>{{ $unidad->vehiculo }}</strong>
+                                                        <input type="hidden" name="vehiculo" value="{{ $unidad->vehiculo }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Modelo</span>
                                                         <strong>{{ $unidad->modelo }}</strong>
+                                                        <input type="hidden" name="modelo" value="{{ $unidad->modelo }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Placas</span>
                                                         <strong>{{ $unidad->placas }}</strong>
+                                                        <input type="hidden" name="modelo" value="{{ $unidad->modelo }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Estado</span>
                                                         <strong>{{ $unidad->estado }}</strong>
+                                                        <input type="hidden" name="placas" value="{{ $unidad->placas }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Transmisión</span>
                                                         <strong>{{ $unidad->transmision }}</strong>
+                                                        <input type="hidden" name="transmision" value="{{ $unidad->transmision }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Kilometraje</span>
                                                         <strong>{{ $unidad->kilometraje }}</strong>
+                                                        <input type="hidden" name="kilometraje" value="{{ $unidad->kilometraje }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Color</span>
                                                         <strong>{{ $unidad->color }}</strong>
+                                                        <input type="hidden" name="color" value="{{ $unidad->color }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Pasajeros</span>
                                                         <strong>{{ $unidad->pasajeros }}</strong>
+                                                        <input type="hidden" name="pasajeros" value="{{ $unidad->pasajeros }}">
                                                     </div>
 
                                                     <div class="info-item">
                                                         <span>Puertas</span>
                                                         <strong>{{ $unidad->puertas }}</strong>
+                                                        <input type="hidden" name="puertas" value="{{ $unidad->puertas }}">
                                                     </div>
 
                                                 </div>
