@@ -6,6 +6,7 @@
 
 @push('scripts')
     <script src="{{ asset('js/seminuevos/CatalogoSeminuevos.js') }}"></script>
+    <script src="{{ asset('js/seminuevos/CatalogoDisponibles.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="{{ asset('js/seminuevos/GraficasSeminuevos.js') }}"></script>
     <script>
@@ -18,6 +19,7 @@
             modal.modal("show");
         });
     </script>
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
 @endpush
 
 @section('content')
@@ -78,6 +80,10 @@
 
                                 <div class="card-toolbar">
                                     <div class="card-toolbar">
+                                        <a class="btn btn-link-primary font-weight-bold mr-2 busqueda" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                            Busqueda
+                                        </a>
+
                                         {{-- <button type="button" id="descarga_excel" class="btn btn-success">Descargar
                                             Excel</button> --}}
                                         <a href="{{ route('seminuevos.descargadisponiblesexcel') }}" class="btn btn-success">
@@ -370,6 +376,50 @@
                                 </div>
                                 {{-- END Carga masiva --}}
 
+                                <div class="collapse" id="collapseExample">
+                                    <div class="card card-body">
+                                      <!--begin: Search Form-->
+                                      <form class="mb-15">
+                                        <div class="row mb-6">
+                                          <div class="col-lg-4 mb-lg-0 mb-6">
+                                            <label>Serie:</label>
+                                                <input type="text" class="form-control datatable-input"data-col-index="1" />
+                                          </div>
+                                          <div class="col-lg-4 mb-lg-0 mb-6">
+                                            <label>Contrato:</label>
+                                            <input type="text" class="form-control datatable-input"data-col-index="2" />
+                                          </div>
+                                          <div class="col-lg-4 mb-lg-0 mb-6">
+                                            <label>Contrato Act.:</label>
+                                            <input type="text" class="form-control datatable-input"data-col-index="3" />
+                                          </div>
+                                        </div>
+
+                                        <div class="row mb-6">
+                                          <div class="col-lg-4 mb-lg-0 mb-6">
+                                            <label>Estado:</label>
+                                            <input type="text" class="form-control datatable-input"data-col-index="4" />
+                                          </div>
+                                          <div class="col-lg-4 mb-lg-0 mb-6">
+                                            <label>Vehiculo:</label>
+                                            <input type="text" class="form-control datatable-input"data-col-index="5" />
+                                          </div>
+                                        </div>
+
+                                        <div class="row mt-8">
+                                          <div class="col-lg-12">
+                                            <button class="btn btn-primary btn-primary--icon" id="kt_search">
+                                              <span><i class="la la-search"></i><span>Buscar</span></span>
+                                            </button>&#160;&#160;
+                                            <button class="btn btn-secondary btn-secondary--icon" id="kt_reset">
+                                              <span><i class="la la-close"></i><span>Limpiar</span></span>
+                                            </button>
+                                          </div>
+                                        </div>
+                                      </form>
+                                    </div>
+                                </div>
+
                                 <!--begin: Datatable-->
                                 <table class="table table-hover table-checkable seminuevos_tab"
                                     id="kdatatable_vehiculos_disponibles">
@@ -384,7 +434,6 @@
                                             <th>Estado</th>
                                             <th>Contrato</th>
                                             <th>Contrato Act.</th>
-                                            {{-- <th>Estatus</th> --}}
                                             <th>Precio Publico</th>
                                             <th>Precio Cliente</th>
 
@@ -392,7 +441,7 @@
                                     </thead>
 
                                     <tbody>
-                                        @foreach($vehiculos_pendientes as $unid)
+{{--                                         @foreach($vehiculos_pendientes as $unid)
                                             <tr>
                                                 <td class="text-center">
                                                     <button rel-path="{{ route('seminuevos.pdfseminuevo', $unid->id) }}"
@@ -417,20 +466,11 @@
                                                 <td>{{ $unid->vehiculo }}</td>
                                                 <td>{{ $unid->modelo }}</td>
                                                 <td class="user-cell">
-                                                    {{-- <img src="{{ asset('img/seminuevos/car1.jpg') }}"> --}}
                                                     <span>{{ $unid->placas }}</span>
                                                 </td>
                                                 <td>{{ $unid->estado }}</td>
                                                 <td>{{ $unid->contrato }}</td>
                                                 <td>{{ $unid->contrato_act }}</td>
-                                                {{-- <td>
-                                                    @if($unid->seminuevos_venta_estatus_id == 1)
-                                                    Venta Cliente
-                                                    @else
-                                                    Venta Publico
-                                                    @endif
-
-                                                </td> --}}
                                                 <td>
                                                     @if($unid->seminuevos_venta_estatus_id == 2)
                                                         <span class="label font-weight-bold monto_venta_publico label-inline"
@@ -452,7 +492,7 @@
 
 
                                             </tr>
-                                        @endforeach
+                                        @endforeach --}}
                                     </tbody>
 
                                     <tfoot>
@@ -466,7 +506,6 @@
                                             <th>Estado</th>
                                             <th>Contrato</th>
                                             <th>Contrato Act.</th>
-                                            {{-- <th>Estatus</th> --}}
                                             <th>Precio Publico</th>
                                             <th>Precio Cliente</th>
 
@@ -478,7 +517,7 @@
 
                                 <input type="hidden" id="datatable_i18n"
                                     value="{{ asset('/js/datatables/i18n/es-mx.json') }}">
-
+                                <input type="hidden" id="disponiblesdatatable" value="{{ route('seminuevos.disponiblesdatatable') }}">
 
 
                             </div>

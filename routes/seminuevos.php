@@ -34,6 +34,7 @@ Route::post('/catalogo-unidad-apartado-facturacion-guardar', [App\Http\Controlle
 
 // V E H I C U L O S  D I S P O N I B L E S
 Route::get('/catalogo-vehiculos-disponibles', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'vehiculosdisponibles'])->name('seminuevos.vehiculosdisponibles');
+Route::post('/disponibles-sem-datatable', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'disponiblesdatatable'])->name('seminuevos.disponiblesdatatable');
 Route::post('/cargamasiva-vehiculos', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'cargamasivaunidades'])->name('seminuevos.cargamasivaunidades');
 Route::get('/editar-vehiculo-disponible/{id}', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editarvehiculo'])->name('seminuevos.editarvehiculo');
 Route::post('/edit-vehiculo', [App\Http\Controllers\Seminuevos\SeminuevosAdminController::class, 'editvehiculo'])->name('seminuevos.editvehiculo');

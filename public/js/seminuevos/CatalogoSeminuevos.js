@@ -1,33 +1,3 @@
-$("#kdatatable_vehiculos_disponibles").DataTable({
-  processing: true,
-
-  deferRender: true,
-
-  pageLength: 25,
-
-  lengthMenu: [10, 25, 50, 100],
-
-  searchDelay: 500,
-
-  stateSave: true,
-
-  language: {
-    lengthMenu: 'Mostrar _MENU_',
-    url: $('#datatable_i18n').val()
-  },
-
-  dom:
-    "<'row'" +
-    "<'col-sm-6 d-flex align-items-center justify-content-start'l>" +
-    "<'col-sm-6 d-flex align-items-center justify-content-end'f>" +
-    ">" +
-    "<'table-responsive'tr>" +
-    "<'row'" +
-    "<'col-sm-12 col-md-5 d-flex align-items-center justify-content-center justify-content-md-start'i>" +
-    "<'col-sm-12 col-md-7 d-flex align-items-center justify-content-center justify-content-md-end'p>" +
-    ">"
-});
-
 
 $("#kdatatable_contactos_pendientes").DataTable({
   processing: true,
