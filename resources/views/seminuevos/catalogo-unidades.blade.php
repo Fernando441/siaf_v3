@@ -989,10 +989,46 @@
         <div class="cars-grid" id="carsGrid">
           @forelse($catalogo_unidades as $unidad)
             <div class="car-card" data-serie="{{ $unidad->serie }}">
+
               <div class="car-image">
-                <img src="{{ asset('img/seminuevos/asian.png') }}">
-                <span class="car-tag">DISPONIBLE</span>
+
+                @if ($unidad->vehiculo == 'VERSA SENSE TM' || $unidad->vehiculo == 'VERSA SENSE CVT' || $unidad->vehiculo == ' VERSA SENSE TM')
+                  <img src="{{ asset('img/seminuevos/versa.jpg') }}">
+                  <span class="car-tag">DISPONIBLE</span>
+
+                @elseif (
+                    in_array($unidad->vehiculo, [
+                      'AVEO 4 PTAS PAQ D LS',
+                      'AVEO LS PAQ A TM',
+                      'AVEO LS PAQ B AT',
+                      'AVEO LS PAQ K TM',
+                      ' AVEO 4 PUERTAS LS PAQ A',
+                      'AVEO LS MANUAL A'
+                    ])
+                  )
+                  <img src="{{ asset('img/seminuevos/aveo.jpg') }}">
+                  <span class="car-tag">DISPONIBLE</span>
+
+                @elseif ($unidad->vehiculo == 'LOGAN INTENS TM')
+                  <img src="{{ asset('img/seminuevos/logan.png') }}">
+                  <span class="car-tag">DISPONIBLE</span>
+
+                @elseif (
+                    in_array($unidad->vehiculo, [
+                      'MG5 SEDAN COM EXCITE 1.5 LTS',
+                      'MG5 SEDAN COM EXCITE 1.5 LTS AT'
+                    ])
+                  )
+                  <img src="{{ asset('img/seminuevos/mg5.png') }}">
+                  <span class="car-tag">DISPONIBLE</span>
+
+                @elseif ($unidad->vehiculo == 'ONIX LS PAQ A')
+                  <img src="{{ asset('img/seminuevos/onix.png') }}">
+                  <span class="car-tag">DISPONIBLE</span>
+                @endif
+
               </div>
+
               <div class="car-info">
                 <h3>
                   {{ $unidad->vehiculo }}
