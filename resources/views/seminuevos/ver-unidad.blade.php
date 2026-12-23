@@ -13,8 +13,6 @@
 <body>
 
   <style>
-    
-
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #ffffff;
@@ -262,7 +260,7 @@
       justify-content: center;
     }
 
-    
+
     /* Botón Principal */
     .back-btn {
       width: 10%;
@@ -306,7 +304,7 @@
       text-decoration: underline;
     }
 
-    
+
 
     /* Responsivo */
     @media (max-width: 960px) {
@@ -744,17 +742,52 @@
     <!-- Columna Izquierda: Galería de imágenes -->
     <div class="gallery-column">
       <div class="main-image-wrapper">
-        <img src="{{ asset('img/seminuevos/asian.png') }}">
+        @if ($ver_unidad->vehiculo == 'VERSA SENSE TM' || $ver_unidad->vehiculo == 'VERSA SENSE CVT' || $ver_unidad->vehiculo == ' VERSA SENSE TM')
+          <img src="{{ asset('img/seminuevos/versa.jpg') }}">
+          <span class="car-tag">DISPONIBLE</span>
 
-        <button class="nav-arrow next-btn" aria-label="Siguiente imagen">
+        @elseif (
+            in_array($ver_unidad->vehiculo, [
+              'AVEO 4 PTAS PAQ D LS',
+              'AVEO LS PAQ A TM',
+              'AVEO LS PAQ B AT',
+              'AVEO LS PAQ K TM',
+              ' AVEO 4 PUERTAS LS PAQ A',
+              'AVEO LS MANUAL A'
+            ])
+          )
+          <img src="{{ asset('img/seminuevos/aveo.jpg') }}">
+          <span class="car-tag">DISPONIBLE</span>
+
+        @elseif ($ver_unidad->vehiculo == 'LOGAN INTENS TM')
+          <img src="{{ asset('img/seminuevos/logan.png') }}">
+          <span class="car-tag">DISPONIBLE</span>
+
+        @elseif (
+            in_array($ver_unidad->vehiculo, [
+              'MG5 SEDAN COM EXCITE 1.5 LTS',
+              'MG5 SEDAN COM EXCITE 1.5 LTS AT'
+            ])
+          )
+          <img src="{{ asset('img/seminuevos/mg5.png') }}">
+          <span class="car-tag">DISPONIBLE</span>
+
+        @elseif ($ver_unidad->vehiculo == 'ONIX LS PAQ A')
+          <img src="{{ asset('img/seminuevos/onix.png') }}">
+          <span class="car-tag">DISPONIBLE</span>
+        @endif
+
+        <!-- <img src="{{ asset('img/seminuevos/asian.png') }}"> -->
+
+        <!-- <button class="nav-arrow next-btn" aria-label="Siguiente imagen">
           {{-- <i class="fa-solid fa-chevron-right"></i> --}}
-        </button>
+        </button> -->
 
         {{-- <span class="image-counter">1 / 9</span> --}}
       </div>
-
+      <h1 style="color: #e95151">Representativa</h1>
       <!-- Miniaturas -->
-{{--       <div class="thumbnails-row">
+      {{-- <div class="thumbnails-row">
         <button class="thumb-item active">
           <img src="{{ asset('img/seminuevos/car1.jpg') }}">
         </button>
@@ -789,7 +822,7 @@
         <div class="title-row" style="margin-top: 20px;">
           <div>
             <h1>{{$ver_unidad->vehiculo}}</h1>
-            <h1 style ="color: #e95151">No. Contrato: {{$ver_unidad->contrato}}</h1>
+            <h1 style="color: #e95151">No. Contrato: {{$ver_unidad->contrato}}</h1>
             <p class="subtitle">{{$ver_unidad->kilometraje}}</p>
             <p class="subtitle">{{$ver_unidad->estado}}</p>
           </div>
@@ -806,7 +839,8 @@
         <div class="price-box cash-box">
           <div class="price-header">
             <div class="price-amount">
-              <span class="currency">$</span>{{  number_format($ver_unidad->precio_publico, 2, '.', ',') }}<sup class="asterisk"></sup>
+              <span class="currency">$</span>{{  number_format($ver_unidad->precio_publico, 2, '.', ',') }}<sup
+                class="asterisk"></sup>
               {{-- <i class="fa-solid fa-circle-info info-icon"></i> --}}
             </div>
             <span class="price-label">Precio de contado</span>
@@ -914,7 +948,8 @@
         </button>
       </div>
 
-      <form class="interest-form" id="interestForm" action="{{ route('seminuevos.guardarFormulario', ['id' => $tipo]) }}" method="post">
+      <form class="interest-form" id="interestForm"
+        action="{{ route('seminuevos.guardarFormulario', ['id' => $tipo]) }}" method="post">
         @csrf
         <input type="hidden" name="id" value="{{$ver_unidad->id}}">
         <div class="form-group">
